@@ -1,0 +1,2029 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Crack SQL — Data2Dashboard (D2D)</title>
+<meta name="description" content="Practice 420 real-world PostgreSQL exercises across seven domains. Explain your reasoning, write SQL, and verify the result in the app." />
+<meta name="theme-color" content="#0a0f1d" />
+<meta name="google-site-verification" content="2-3K6tNqJWw7yJzxpLZgWm3-KvfLDH6yxlU7oWAOc1U" />
+<link rel="canonical" href="https://crack-sql.ai.studio/" />
+
+<!-- App Favicon & Icons -->
+<link rel="icon" type="image/x-icon" href="favicon.ico" />
+<link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png" />
+<link rel="shortcut icon" href="favicon.ico" />
+
+<!-- Open Graph -->
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://thinkandcracksql.netlify.app/" />
+<meta property="og:title" content="Crack SQL — Data2Dashboard (D2D)" />
+<meta property="og:description" content="420 exercises across seven domains. Think first, write PostgreSQL, and verify the result in the app." />
+<meta property="og:image" content="https://thinkandcracksql.netlify.app/icon-512.png" />
+<meta property="og:image:width" content="512" />
+<meta property="og:image:height" content="512" />
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Crack SQL — Think Like a Data Engineer, Not Just a SQL Developer" />
+<meta name="twitter:description" content="Think first, write PostgreSQL, and verify the result across seven real-world domains." />
+<meta name="twitter:image" content="https://thinkandcracksql.netlify.app/icon-512.png" />
+
+<!-- PWA -->
+<link rel="manifest" href="./manifest.json" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="Crack SQL" />
+
+<!-- Fonts (Typography matching image.png) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,400&family=Plus+Jakarta+Sans:wght@500;600;700;800;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,400&family=Plus+Jakarta+Sans:wght@500;600;700;800;900&display=swap" rel="stylesheet"></noscript>
+
+<!-- Supabase (accounts + progress sync) -->
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+
+<link rel="stylesheet" href="./styles.css">
+<script type="module" src="./js/app.js"></script>
+</head>
+<body>
+
+<!-- Splash Screen -->
+<div id="splashScreen" class="splash-screen">
+  <div class="splash-content">
+    <div class="splash-logo"><img src="public/logo.png" width="76" height="76" decoding="async" alt="Crack SQL" class="splash-logo-img" /></div>
+    <div class="splash-watermark">Data2Dashboard</div>
+    <div class="splash-title">Crack SQL</div>
+    <div class="splash-tagline">Think Like a Data Engineer, Not Just a SQL Developer</div>
+    <div class="splash-spinner"></div>
+    <div style="margin-top: 20px; font-size: 12px; opacity: 0.88; letter-spacing: 0.04em;">
+      <span style="font-weight: 500; color: #38bdf8; opacity: 0.85;">Powered by</span> <strong style="font-weight: 850; color: #2dd4bf; opacity: 0.95;">D2D</strong>
+    </div>
+  </div>
+</div>
+
+<!-- Onboarding Modal -->
+<div id="onboarding" class="modal-backdrop" style="display:none;">
+  <div class="modal-dialog">
+    <div class="modal-header">
+      <div class="modal-badge">Data Engineering Framework</div>
+      <button class="modal-close-btn" onclick="closeOnboarding()">✕</button>
+    </div>
+    <h2 style="margin: 8px 0 12px; font-size: 22px;">How to Crack Any SQL Problem</h2>
+    <p class="small" style="font-size: 13px; margin-bottom: 16px;">Most learners jump straight into SELECT statements and get stuck in syntax errors. Crack SQL enforces the 4-step thinking method used by senior data engineers:</p>
+    <div class="onboard-step">
+      <div class="onboard-num">1</div>
+      <div>
+        <div class="onboard-title">Target Goal</div>
+        <div class="onboard-desc">Clarify what output metric or business entity is requested.</div>
+      </div>
+    </div>
+    <div class="onboard-step">
+      <div class="onboard-num">2</div>
+      <div>
+        <div class="onboard-title">Data Sources & Joins</div>
+        <div class="onboard-desc">Identify which tables hold the data and how foreign keys connect.</div>
+      </div>
+    </div>
+    <div class="onboard-step">
+      <div class="onboard-num">3</div>
+      <div>
+        <div class="onboard-title">Logic Steps & Transformations</div>
+        <div class="onboard-desc">Outline filters (WHERE), aggregations (GROUP BY), CTEs, or window functions.</div>
+      </div>
+    </div>
+    <div class="onboard-step">
+      <div class="onboard-num">4</div>
+      <div>
+        <div class="onboard-title">Sanity Check</div>
+        <div class="onboard-desc">Verify edge cases: nulls, grain duplicates, zero counts, and sorting.</div>
+      </div>
+    </div>
+    <div style="margin-top: 20px;">
+      <button class="action primary" style="width: 100%; padding: 14px; font-size: 15px;" onclick="closeOnboarding()">Start Practicing</button>
+    </div>
+  </div>
+</div>
+
+<!-- Compare with Expert Modal -->
+<div id="compareModal" class="modal-backdrop" hidden>
+  <div class="modal-dialog modal-large">
+    <div class="modal-header">
+      <div class="modal-badge">Reasoning Comparison</div>
+      <button class="modal-close-btn" onclick="closeCompare()">✕</button>
+    </div>
+    <h2 style="margin: 8px 0 16px; font-size: 20px;">Your Thinking vs. Expert Data Engineer</h2>
+    
+    <div class="compare-columns">
+      <div class="compare-card user-plan">
+        <div class="compare-col-header">👤 Your Plan</div>
+        <div id="userThinkingCompare" class="compare-content"></div>
+      </div>
+      <div class="compare-card expert-plan">
+        <div class="compare-col-header">💡 Expert Data Engineer Reasoning</div>
+        <div id="expertThinkingCompare" class="compare-content"></div>
+      </div>
+    </div>
+    
+    <div style="margin-top: 14px;">
+      <div style="font-weight: 800; font-size: 12px; margin-bottom: 8px; color: var(--muted); text-transform: uppercase; letter-spacing: .5px;">Business Logic Checklist</div>
+      <div id="compareChecklist" class="compare-checklist-grid"></div>
+    </div>
+    
+    <div style="margin-top: 16px;">
+      <div style="font-weight: 800; font-size: 12px; margin-bottom: 6px; color: var(--muted); text-transform: uppercase; letter-spacing: .5px;">Scenario Solution Logic</div>
+      <div id="expertPseudoCompare" class="pseudo" style="max-height: 140px; overflow-y: auto;"></div>
+    </div>
+    
+    <div style="margin-top: 18px; text-align: right;">
+      <button class="action primary" onclick="closeCompare()">Done Reviewing</button>
+    </div>
+  </div>
+</div>
+
+<!-- Paywall Modal (₹49 Course Unlock after 5 Free Challenges) -->
+<div id="paywallModal" class="modal-backdrop" hidden>
+  <div class="modal-dialog" style="max-width: 480px; text-align: center;">
+    <div class="modal-header">
+      <div class="modal-badge" style="background:#fef3c7;color:#92400e;font-weight:800;">⭐ Premium Unlock</div>
+      <button class="modal-close-btn" onclick="closePaywallModal()">✕</button>
+    </div>
+
+    <div style="padding: 16px 6px 10px;">
+      <div style="font-size: 36px; margin-bottom: 8px;">🎉</div>
+      <h2 style="margin: 0 0 8px; font-size: 20px; font-weight: 900; color: var(--ink);">
+        You've completed your 5 free SQL thinking challenges!
+      </h2>
+      <p style="margin: 0 0 16px; font-size: 14.5px; color: var(--muted); line-height: 1.5;">
+        Unlock the complete Think and Crack SQL learning journey for ₹49.
+      </p>
+
+      <div style="background: var(--glass-fill-strong); border: 1px solid var(--glass-border-strong); border-radius: 16px; padding: 18px; margin-bottom: 18px; box-shadow: var(--shadow-soft);">
+        <div style="font-size: 12px; font-weight: 800; color: var(--accent-cyan); text-transform: uppercase; letter-spacing: 0.6px;">Premium Unlock</div>
+        <div style="font-size: 32px; font-weight: 900; color: var(--ink); margin: 6px 0;">₹49</div>
+        <div style="font-size: 12px; color: var(--muted); font-weight: 600;">All 420 Scenarios across 7 Domains + Contest Eligibility at 18</div>
+      </div>
+
+      <div style="margin-bottom: 14px;">
+        <button id="paywallPayBtn" class="action primary" onclick="payCourseUnlockWithRazorpay()" style="width: 100%; padding: 14px; font-size: 16px; font-weight: 800; border-radius: 10px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px;">
+          <span>Pay ₹49</span>
+        </button>
+      </div>
+
+      <div id="paywallNotice" style="display:none; padding: 10px 12px; border-radius: 8px; font-size: 13px; margin-bottom: 14px; text-align: left; line-height: 1.5;"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Complete Profile Setup Modal (Name, Mobile & WhatsApp Consent) -->
+<div id="profileSetupModal" class="modal-backdrop" hidden style="z-index: 100000; background: rgba(4,9,20,0.82); backdrop-filter: blur(6px);">
+  <div class="modal-dialog" style="max-width: 440px; border-radius: 20px; padding: 22px 20px;">
+    <div class="modal-header" style="border-bottom: 1px solid var(--line); padding-bottom: 12px; margin-bottom: 14px;">
+      <div>
+        <div style="font-weight: 800; font-size: 18px; color: var(--ink);" id="profileSetupModalTitle">Welcome to Crack SQL</div>
+        <div style="font-size: 12px; color: var(--muted);" id="profileSetupModalSubtitle">Complete your learner profile to continue</div>
+      </div>
+    </div>
+    
+    <div>
+      <!-- Account Gmail ID (Read-only retrieved from authenticated account) -->
+      <div style="background: rgba(9, 17, 34, 0.85); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; font-size: 12.5px; color: var(--muted); margin-bottom: 14px; overflow-wrap: anywhere;">
+        <span style="font-weight: 700; color: var(--ink);">Gmail ID:</span> <span id="profileSetupGmailDisplay" style="color: #5eead4; font-weight: 600;">—</span>
+      </div>
+
+      <!-- Username / Full Name field (Shown when username is missing) -->
+      <div id="profileSetupUsernameWrapper" style="margin-bottom: 14px;">
+        <label for="profileSetupUsernameInput" style="display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px;">
+          Username / Full Name <span style="color: #f87171;">*</span>
+        </label>
+        <input 
+          type="text" 
+          id="profileSetupUsernameInput" 
+          placeholder="e.g. Sundar" 
+          maxlength="30"
+          autocomplete="off"
+          spellcheck="false"
+          style="width: 100%; padding: 11px 13px; border: 1px solid var(--glass-border-strong); border-radius: 12px; font-size: 16px; font-weight: 600; color: var(--ink); background: rgba(7, 11, 24, 0.78); box-sizing: border-box; outline: none;"
+          oninput="this.value=this.value.replace(/[^A-Za-z]/g,''); if($('profileSetupError')) $('profileSetupError').style.display='none';"
+        />
+        <div id="profileSetupUsernameHelp" style="font-size: 12px; color: var(--muted); margin-top: 4px;">
+          Only normal English letters (A-Z, a-z).
+        </div>
+      </div>
+
+      <!-- Existing Username Read-Only Display (When Username already exists) -->
+      <div id="profileSetupUsernameStaticWrapper" hidden style="margin-bottom: 14px; background: rgba(9, 17, 34, 0.85); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px;">
+        <div style="font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px;">Username / Name</div>
+        <div id="profileSetupUsernameStaticVal" style="font-size: 15px; font-weight: 800; color: var(--ink); margin-top: 2px;"></div>
+      </div>
+
+      <!-- Mobile Number Field -->
+      <div style="margin-bottom: 14px;">
+        <label for="profileSetupMobileInput" style="display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px;">
+          Mobile Number <span style="color: #f87171;">*</span>
+        </label>
+        <div style="display: flex; align-items: center; border: 1px solid var(--glass-border-strong); border-radius: 12px; background: rgba(7, 11, 24, 0.78); overflow: hidden;">
+          <span style="padding: 11px 10px 11px 13px; font-size: 14px; font-weight: 700; color: var(--ink-secondary); background: rgba(15, 25, 48, 0.85); border-right: 1px solid var(--glass-border-strong); user-select: none;">
+            🇮🇳 +91
+          </span>
+          <input 
+            type="tel" 
+            id="profileSetupMobileInput" 
+            placeholder="10-digit mobile number" 
+            maxlength="15"
+            autocomplete="tel"
+            style="flex: 1; padding: 11px 12px; border: none; font-size: 16px; font-weight: 600; color: var(--ink); background: transparent; outline: none;"
+            oninput="if($('profileSetupError')) $('profileSetupError').style.display='none';"
+            onkeydown="if(event.key==='Enter') saveProfileContactDetails();"
+          />
+        </div>
+        <div style="font-size: 12px; color: var(--muted); margin-top: 4px;">
+          Indian numbers (10 digits). Saved in +91 format.
+        </div>
+      </div>
+
+      <!-- WhatsApp Consent Checkbox (Optional, Unchecked by default) -->
+      <div style="margin-bottom: 16px; background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(52, 211, 153, 0.35); border-radius: 12px; padding: 11px 13px;">
+        <label style="display: flex; align-items: flex-start; gap: 10px; cursor: pointer; margin: 0; font-weight: 600; font-size: 12.5px; color: #6ee7b7; line-height: 1.4;">
+          <input 
+            type="checkbox" 
+            id="profileSetupWhatsappConsent" 
+            style="width: 17px; height: 17px; accent-color: #0d9488; margin-top: 2px; cursor: pointer; flex-shrink: 0;"
+          />
+          <span>I agree to receive Crack SQL updates on WhatsApp.</span>
+        </label>
+        <div style="font-size: 12px; color: #a7f3d0; margin-top: 4px; padding-left: 27px;">
+          Optional. You can withdraw consent anytime in Profile Settings.
+        </div>
+      </div>
+
+      <div id="profileSetupError" style="display: none; font-size: 12px; color: #f87171; font-weight: 700; margin-bottom: 12px;"></div>
+
+      <button 
+        id="profileSetupSaveBtn" 
+        class="action primary" 
+        onclick="saveProfileContactDetails()" 
+        style="width: 100%; padding: 12px; font-size: 14.5px; font-weight: 800; border-radius: 10px; display: flex; align-items: center; justify-content: center; cursor: pointer;">
+        Save Profile &amp; Continue
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Legacy Username Modal Wrapper Alias for DOM compatibility -->
+<div id="usernameSetupModal" hidden>
+  <input type="text" id="usernameInput" hidden />
+  <span id="usernameModalEmail" hidden></span>
+  <span id="usernameInputHelp" hidden></span>
+  <span id="usernameInputError" hidden></span>
+  <button id="saveUsernameBtn" hidden onclick="saveFirstTimeUsername()"></button>
+</div>
+
+<!-- Profile Details & Settings Modal -->
+<div id="profileModal" class="modal-backdrop" hidden>
+  <div class="modal-dialog" style="max-width: 460px;">
+    <div class="modal-header">
+      <div class="modal-badge">User Profile Settings</div>
+      <button class="modal-close-btn" onclick="closeProfileModal()">✕</button>
+    </div>
+    
+    <div style="text-align: center; padding: 12px 0 14px;">
+      <div id="modalProfileAvatar" class="dropdown-user-avatar" style="width: 68px; height: 68px; font-size: 26px; margin: 0 auto 10px; box-shadow: 0 4px 14px rgba(13,148,136,0.25);">
+        👤
+      </div>
+      <div id="modalProfileUsernameBadge" style="display:none; font-size: 14px; font-weight: 800; color: #5eead4; margin-bottom: 4px;"></div>
+      <h2 id="modalProfileName" style="margin: 0 0 2px; font-size: 20px; overflow-wrap: anywhere;">Guest Learner</h2>
+      <div id="modalProfileEmail" style="color: var(--muted); font-size: 13px; overflow-wrap: anywhere;">Practicing on this device</div>
+      <div id="modalProfileStatus" style="margin-top: 8px; display: inline-block; font-size: 12px; font-weight: 800; padding: 3px 10px; border-radius: 999px; background: rgba(20, 184, 166, 0.16); color: #5eead4; border: 1px solid rgba(45, 212, 191, 0.35);">
+        Local Guest Mode
+      </div>
+    </div>
+
+    <!-- Contact & WhatsApp Details Box -->
+    <div id="modalProfileContactInfoCard" style="background: rgba(9, 17, 34, 0.78); border: 1px solid var(--line); border-radius: 16px; padding: 14px; margin-bottom: 14px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+        <div style="font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted);">Contact &amp; WhatsApp Settings</div>
+        <button class="ghost-btn-sm" id="modalProfileEditContactBtn" onclick="toggleEditProfileContactForm()" style="font-size: 12px; padding: 2px 8px; color: #5eead4; font-weight: 700;">✏️ Edit</button>
+      </div>
+      
+      <!-- Static Display -->
+      <div id="modalProfileContactView">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+          <div style="background: rgba(16, 30, 54, 0.9); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px;">
+            <div style="font-size: 12px; color: var(--muted); font-weight: 700; text-transform: uppercase;">Mobile Number</div>
+            <div id="modalProfileMobileVal" style="font-size: 13.5px; font-weight: 800; color: var(--ink); margin-top: 2px;">Not provided</div>
+          </div>
+          <div style="background: rgba(16, 30, 54, 0.9); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px;">
+            <div style="font-size: 12px; color: var(--muted); font-weight: 700; text-transform: uppercase;">WhatsApp Updates</div>
+            <div id="modalProfileWhatsappVal" style="font-size: 13.5px; font-weight: 800; color: #94a3b8; margin-top: 2px;">Not consented</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Editable Form (Collapsible) -->
+      <div id="modalProfileContactEditForm" hidden style="margin-top: 12px; border-top: 1px solid var(--line); padding-top: 12px;">
+        <div style="margin-bottom: 10px;">
+          <label for="modalEditUsernameInput" style="font-size: 12px; font-weight: 700; color: var(--muted); display: block; margin-bottom: 4px;">USERNAME / NAME</label>
+          <input type="text" id="modalEditUsernameInput" style="width: 100%; padding: 8px 10px; border: 1px solid var(--glass-border-strong); border-radius: 10px; font-size: 16px; font-weight: 600; background: rgba(7, 11, 24, 0.78); color: var(--ink); outline: none;" />
+        </div>
+        <div style="margin-bottom: 10px;">
+          <label for="modalEditMobileInput" style="font-size: 12px; font-weight: 700; color: var(--muted); display: block; margin-bottom: 4px;">MOBILE NUMBER (10 DIGITS)</label>
+          <input type="tel" id="modalEditMobileInput" placeholder="e.g. 9876543210" style="width: 100%; padding: 8px 10px; border: 1px solid var(--glass-border-strong); border-radius: 10px; font-size: 16px; font-weight: 600; background: rgba(7, 11, 24, 0.78); color: var(--ink); outline: none;" />
+        </div>
+        <div style="margin-bottom: 12px;">
+          <label style="display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; color: var(--ink); cursor: pointer;">
+            <input type="checkbox" id="modalEditWhatsappCheckbox" style="width: 16px; height: 16px; accent-color: #0d9488;" />
+            <span>I agree to receive Crack SQL updates on WhatsApp.</span>
+          </label>
+        </div>
+        <div id="modalEditContactError" style="display: none; font-size: 12px; color: #f87171; font-weight: 700; margin-bottom: 8px;"></div>
+        <div style="display: flex; gap: 8px;">
+          <button class="action secondary sm" onclick="toggleEditProfileContactForm(false)">Cancel</button>
+          <button class="action primary sm" id="modalEditContactSaveBtn" onclick="saveProfileModalContactChanges()">Save Contact Details</button>
+        </div>
+      </div>
+    </div>
+
+    <div style="background: rgba(9, 17, 34, 0.78); border: 1px solid var(--line); border-radius: 16px; padding: 14px; margin-bottom: 16px;">
+      <div style="font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted); margin-bottom: 10px;">Practice Overview</div>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+        <div style="background: rgba(16, 30, 54, 0.9); border: 1px solid var(--line); border-radius: 12px; padding: 10px;">
+          <div style="font-size: 12px; color: var(--muted); font-weight: 700;">Verified SQLs</div>
+          <div id="modalProfileSolved" style="font-size: 20px; font-weight: 900; color: #5eead4; margin-top: 2px;">0 / 240</div>
+        </div>
+        <div style="background: rgba(16, 30, 54, 0.9); border: 1px solid var(--line); border-radius: 12px; padding: 10px;">
+          <div style="font-size: 12px; color: var(--muted); font-weight: 700;">Account Status</div>
+          <div id="modalProfileSync" style="font-size: 12px; font-weight: 800; color: #6ee7b7; margin-top: 6px;">Saved Locally</div>
+        </div>
+        <div style="background: rgba(16, 30, 54, 0.9); border: 1px solid rgba(212, 175, 55, 0.35); border-radius: 12px; padding: 10px; grid-column: span 2; display: flex; justify-content: space-between; align-items: center;">
+          <div>
+            <div style="font-size: 12px; color: var(--muted); font-weight: 700;">Certificates of Completion</div>
+            <div id="modalProfileCertificates" style="font-size: 17px; font-weight: 900; color: #fbbf24; margin-top: 2px;">0 / 21 Earned</div>
+          </div>
+          <button class="ghost-btn-sm" onclick="closeProfileModal(); showScreen('progress');" style="font-size: 12px; padding: 4px 10px;">
+            View All →
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div style="display: flex; gap: 8px;">
+      <button class="action secondary" id="modalAuthActionBtn" onclick="handleModalAuthAction()" style="flex: 1; padding: 11px; font-size: 13.5px;"></button>
+      <button class="action primary" onclick="closeProfileModal()" style="flex: 1; padding: 11px; font-size: 13.5px;">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- Motivation Popup Modal (Thinking Score Result) -->
+<div id="motivationModal" class="modal-backdrop" hidden onclick="if(event.target===this)closeMotivationModal()">
+  <div id="motivationCard" class="modal-dialog thinking-modal-dialog">
+    <!-- Close Button -->
+    <button class="thinking-modal-close" onclick="closeMotivationModal()" aria-label="Close" type="button">✕</button>
+
+    <!-- Floating Decorative Stars / Confetti Layer -->
+    <div id="motivationStarsLayer" class="popup-stars-layer" aria-hidden="true"></div>
+
+    <!-- Character & Score Row -->
+    <div class="thinking-popup-body">
+      <!-- Mascot Illustration -->
+      <div id="motivationMascot" class="thinking-popup-character"></div>
+
+      <!-- Score & Motivation Text -->
+      <div class="thinking-popup-info">
+        <div class="thinking-popup-label">Thinking Score</div>
+        <div id="motivationScoreNum" class="thinking-popup-score"></div>
+        <div id="motivationTitle" class="thinking-popup-title"></div>
+        <div id="motivationSubtitle" class="thinking-popup-subtitle"></div>
+      </div>
+    </div>
+
+    <!-- Hidden compatibility elements for existing test/DOM lookups -->
+    <div id="motivationScoreBadge" style="display:none;" hidden></div>
+    <div id="motivationMessage" style="display:none;" hidden></div>
+
+    <!-- Tip / Guidance Box -->
+    <div id="motivationTipBox" class="thinking-popup-tip-box">
+      <span class="thinking-popup-tip-icon">💡</span>
+      <span id="motivationTipText"></span>
+    </div>
+
+    <!-- Prominent Learning Takeaway: How to Think Like a Data Engineer -->
+    <div id="motivationHowToThinkBox" class="motivation-how-to-think-box"></div>
+
+    <!-- Feedback Section (Every 5 Completed Questions) -->
+    <div id="motivationFeedbackSection" class="thinking-popup-feedback-box" hidden style="margin-top: 12px; padding: 12px 14px; background: #f8fafc; border: 1px solid var(--line); border-radius: 12px; text-align: left;">
+      <div style="font-size: 13px; font-weight: 800; color: var(--ink); margin-bottom: 8px; text-align: center;">
+        How did this question feel?
+      </div>
+      <div class="feedback-emoji-grid" style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 10px;">
+        <button type="button" class="feedback-emoji-btn" data-emoji="Too Easy" onclick="selectFeedbackEmoji('Too Easy', this)" style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 8px 4px; border: 1.5px solid var(--line); border-radius: 10px; background: #ffffff; cursor: pointer; transition: all 0.15s ease;">
+          <span style="font-size: 20px;">🥱</span>
+          <span style="font-size: 12px; font-weight: 700; color: var(--muted); margin-top: 4px; text-align: center; line-height: 1.1;">Too Easy</span>
+        </button>
+        <button type="button" class="feedback-emoji-btn" data-emoji="Good Challenge" onclick="selectFeedbackEmoji('Good Challenge', this)" style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 8px 4px; border: 1.5px solid var(--line); border-radius: 10px; background: #ffffff; cursor: pointer; transition: all 0.15s ease;">
+          <span style="font-size: 20px;">👍</span>
+          <span style="font-size: 12px; font-weight: 700; color: var(--muted); margin-top: 4px; text-align: center; line-height: 1.1;">Good Challenge</span>
+        </button>
+        <button type="button" class="feedback-emoji-btn" data-emoji="Hard but Fair" onclick="selectFeedbackEmoji('Hard but Fair', this)" style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 8px 4px; border: 1.5px solid var(--line); border-radius: 10px; background: #ffffff; cursor: pointer; transition: all 0.15s ease;">
+          <span style="font-size: 20px;">🤔</span>
+          <span style="font-size: 12px; font-weight: 700; color: var(--muted); margin-top: 4px; text-align: center; line-height: 1.1;">Hard but Fair</span>
+        </button>
+        <button type="button" class="feedback-emoji-btn" data-emoji="Too Hard" onclick="selectFeedbackEmoji('Too Hard', this)" style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 8px 4px; border: 1.5px solid var(--line); border-radius: 10px; background: #ffffff; cursor: pointer; transition: all 0.15s ease;">
+          <span style="font-size: 20px;">🤯</span>
+          <span style="font-size: 12px; font-weight: 700; color: var(--muted); margin-top: 4px; text-align: center; line-height: 1.1;">Too Hard</span>
+        </button>
+        <button type="button" class="feedback-emoji-btn" data-emoji="Confusing" onclick="selectFeedbackEmoji('Confusing', this)" style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 8px 4px; border: 1.5px solid var(--line); border-radius: 10px; background: #ffffff; cursor: pointer; transition: all 0.15s ease;">
+          <span style="font-size: 20px;">❓</span>
+          <span style="font-size: 12px; font-weight: 700; color: var(--muted); margin-top: 4px; text-align: center; line-height: 1.1;">Confusing</span>
+        </button>
+      </div>
+      <textarea id="feedbackTextInput" placeholder="Optional comments or suggestions..." style="width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; font-size: 16px; font-family: inherit; resize: vertical; box-sizing: border-box; outline: none;" rows="2"></textarea>
+    </div>
+
+    <!-- Actions (Retry & Next Scenario) -->
+    <div class="thinking-popup-actions" id="motivationActions">
+      <button class="thinking-retry-btn" id="motivationRetryBtn" onclick="handleMotivationRetry()" type="button">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+          <path d="M3 3v5h5"/>
+        </svg>
+        <span>Retry</span>
+      </button>
+      <button class="thinking-next-btn sql-next-btn" id="nextButton" onclick="handleMotivationNext()" type="button">
+        <span>Next Scenario</span>
+        <span class="btn-icon">→</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Dedicated All Certificates Modal (21 Domains x Levels View) -->
+<div id="allCertificatesModal" class="modal-backdrop" hidden onclick="if(event.target===this)closeAllCertificatesModal()">
+  <div class="modal-dialog modal-large" style="max-width: 860px; max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px); display: flex; flex-direction: column;">
+    <div class="modal-header" style="padding-bottom: 12px; border-bottom: 1px solid var(--line); margin-bottom: 12px;">
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap; flex: 1;">
+        <span style="font-size: 22px;">🏆</span>
+        <div>
+          <h2 style="margin: 0; font-size: 19px; font-weight: 900; color: var(--ink);">My Certificates of Completion</h2>
+          <div style="font-size: 12px; color: var(--muted); margin-top: 2px;">21 Total Credentials • 7 Industry Domains × 3 Skill Levels</div>
+        </div>
+        <span id="allCertsModalEarnedBadge" style="font-size: 12px; font-weight: 800; color: #fbbf24; background: rgba(212, 175, 55, 0.16); padding: 4px 12px; border-radius: 999px; border: 1px solid rgba(212, 175, 55, 0.42); margin-left: auto;">
+          0 / 21 Earned
+        </span>
+      </div>
+      <button class="thinking-modal-close" onclick="closeAllCertificatesModal()" aria-label="Close" type="button" style="position: static; margin-left: 8px;">✕</button>
+    </div>
+
+    <!-- Modal Filter / Tab Bar -->
+    <div style="display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; align-items: center; justify-content: space-between;">
+      <div style="display: flex; gap: 6px;">
+        <button class="track-pill active" id="certFilterAll" onclick="filterAllCertificatesModal('all')">All (21)</button>
+        <button class="track-pill" id="certFilterEarned" onclick="filterAllCertificatesModal('earned')">Earned 🏆</button>
+        <button class="track-pill" id="certFilterLocked" onclick="filterAllCertificatesModal('locked')">Locked / In Progress 🔒</button>
+      </div>
+      <div style="font-size: 12px; color: var(--muted);">Complete 20 scenarios per level to claim credential</div>
+    </div>
+
+    <!-- Modal Scrollable Certificates Grid -->
+    <div style="overflow-y: auto; flex: 1; padding-right: 4px; min-height: 200px;">
+      <div id="certificatesGrid" class="certificates-grid">
+        <!-- Dynamically rendered via renderCertificatesSection() -->
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Dedicated Certificate Page Overlay (Matching Prototype) -->
+<div id="certificateModal" class="cert-page-overlay" hidden>
+  <div class="cert-page-container">
+    <!-- Top Nav Header -->
+    <div class="cert-page-nav-header">
+      <button type="button" class="cert-back-nav-btn" onclick="closeCertificateModal()">
+        <span>←</span>
+        <span>Back</span>
+      </button>
+      <div class="cert-page-header-title">
+        <span>🎓</span>
+        <span id="certModalHeading">Certificate of Completion</span>
+      </div>
+      <div style="width: 72px;"></div> <!-- Spacer for center balance -->
+    </div>
+
+    <!-- Certificate Preview Element -->
+    <div class="cert-page-preview-box" id="certPreviewCard">
+      <!-- Rendered dynamically via generateCertificateSvg() -->
+    </div>
+
+    <!-- Two Side-by-Side Social Share Buttons (Laptop & Mobile responsive) -->
+    <div class="cert-share-buttons-row">
+      <button type="button" class="cert-share-social-btn instagram-btn" onclick="navigateToInstagramSharePage()">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+          <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+        </svg>
+        <span>Share to Instagram</span>
+      </button>
+
+      <button type="button" class="cert-share-social-btn linkedin-btn" onclick="navigateToLinkedInSharePage()">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+          <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+        </svg>
+        <span>Share on LinkedIn</span>
+      </button>
+    </div>
+
+    <!-- Action Buttons: Download Certificate & Continue to Next Level -->
+    <div class="cert-secondary-actions-row">
+      <button type="button" class="cert-action-full-btn" id="certDownloadPngBtn" onclick="handleDownloadCertificatePng()">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="7 10 12 15 17 10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        <span>Download Certificate</span>
+      </button>
+
+      <button type="button" class="cert-action-full-btn primary-highlight" id="certContinueNextLevelBtn" onclick="handleCertContinueNextLevel()">
+        <span>Continue to Next Level →</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Instagram Share Dedicated Page (Matching Prototype) -->
+<div id="instagramShareModal" class="cert-page-overlay" hidden>
+  <div class="share-workflow-container">
+    <!-- Top Nav Header -->
+    <div class="cert-page-nav-header">
+      <button type="button" class="cert-back-nav-btn" onclick="returnToCertificatePage()">
+        <span>←</span>
+        <span>Back to Certificate</span>
+      </button>
+      <div class="cert-page-header-title">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="url(#igHeadGrad)" aria-hidden="true">
+          <defs>
+            <linearGradient id="igHeadGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#833ab4"/>
+              <stop offset="50%" stop-color="#fd1d1d"/>
+              <stop offset="100%" stop-color="#fcb045"/>
+            </linearGradient>
+          </defs>
+          <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+        </svg>
+        <span>Share to Instagram</span>
+      </div>
+      <div style="width: 72px;"></div>
+    </div>
+
+    <!-- Certificate / Share Image Preview at the Top -->
+    <div class="share-artwork-preview" id="instagramPreviewCard">
+      <!-- Dynamic SVG Preview -->
+    </div>
+
+    <!-- 3-Step Clear Workflow -->
+    <div class="share-steps-wrapper">
+      <!-- STEP 1 -->
+      <div class="share-step-card" id="igStepCard1">
+        <div class="share-step-badge-row">
+          <span class="share-step-badge current" id="igStepBadge1">🟢 Step 1</span>
+          <span style="font-size: 12px; color: #94a3b8;" id="igStepStatus1">Ready</span>
+        </div>
+        <h4 class="share-step-title">Download Image</h4>
+        <p class="share-step-desc">Save the share image to your device.</p>
+        <button type="button" class="share-step-btn" id="igDownloadCertBtn" onclick="handleDownloadInstagramImage()" style="background: #2563eb; color: #ffffff;">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          <span id="igDownloadCertBtnText">Download Image</span>
+        </button>
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="share-step-card" id="igStepCard2">
+        <div class="share-step-badge-row">
+          <span class="share-step-badge" id="igStepBadge2">Step 2</span>
+          <span style="font-size: 12px; color: #64748b;" id="igStepStatus2">Locked</span>
+        </div>
+        <h4 class="share-step-title">Copy Instagram Caption</h4>
+        <p class="share-step-desc">Copy your achievement caption with tags and mentions.</p>
+        <div class="share-caption-card-box">
+          <textarea id="instagramCaptionBox" class="share-caption-textarea" readonly></textarea>
+        </div>
+        <button type="button" class="share-step-btn" id="igCopyCaptionBtn" onclick="handleCopyInstagramCaption()" disabled style="background: rgba(255, 255, 255, 0.08); color: #94a3b8;">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+          </svg>
+          <span id="igCopyCaptionBtnText">Copy Caption</span>
+        </button>
+      </div>
+
+      <!-- STEP 3 -->
+      <div class="share-step-card" id="igStepCard3">
+        <div class="share-step-badge-row">
+          <span class="share-step-badge" id="igStepBadge3">Step 3</span>
+          <span style="font-size: 12px; color: #64748b;" id="igStepStatus3">Locked</span>
+        </div>
+        <h4 class="share-step-title">Open Instagram</h4>
+        <p class="share-step-desc">Open Instagram to create your post with the downloaded artwork.</p>
+        <button type="button" class="share-step-btn" id="igShareToInstagramBtn" onclick="handleShareToInstagram()" disabled style="background: linear-gradient(135deg, #833ab4 0%, #fd1d1d 50%, #fcb045 100%); color: #ffffff;">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+          </svg>
+          <span id="igShareToInstagramBtnText">Open Instagram</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LinkedIn Share Dedicated Page (Matching Prototype) -->
+<div id="linkedInShareModal" class="cert-page-overlay" hidden>
+  <div class="share-workflow-container">
+    <!-- Top Nav Header -->
+    <div class="cert-page-nav-header">
+      <button type="button" class="cert-back-nav-btn" onclick="returnToCertificatePage()">
+        <span>←</span>
+        <span>Back to Certificate</span>
+      </button>
+      <div class="cert-page-header-title">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="#0a66c2" aria-hidden="true">
+          <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+        </svg>
+        <span>Share on LinkedIn</span>
+      </div>
+      <div style="width: 72px;"></div>
+    </div>
+
+    <!-- Certificate / Share Image Preview at the Top -->
+    <div class="share-artwork-preview" id="linkedInPreviewCard">
+      <!-- Dynamic SVG Preview -->
+    </div>
+
+    <!-- 3-Step Clear Workflow -->
+    <div class="share-steps-wrapper">
+      <!-- STEP 1 -->
+      <div class="share-step-card" id="liStepCard1">
+        <div class="share-step-badge-row">
+          <span class="share-step-badge current" id="liStepBadge1">🟢 Step 1</span>
+          <span style="font-size: 12px; color: #94a3b8;" id="liStepStatus1">Ready</span>
+        </div>
+        <h4 class="share-step-title">Download Image</h4>
+        <p class="share-step-desc">Save the share image to your device.</p>
+        <button type="button" class="share-step-btn" id="liDownloadCertBtn" onclick="handleDownloadLinkedInImage()" style="background: #2563eb; color: #ffffff;">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          <span id="liDownloadCertBtnText">Download Image</span>
+        </button>
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="share-step-card" id="liStepCard2">
+        <div class="share-step-badge-row">
+          <span class="share-step-badge" id="liStepBadge2">Step 2</span>
+          <span style="font-size: 12px; color: #64748b;" id="liStepStatus2">Locked</span>
+        </div>
+        <h4 class="share-step-title">Copy LinkedIn Caption</h4>
+        <p class="share-step-desc">Copy your professional achievement caption.</p>
+        <div class="share-caption-card-box">
+          <textarea id="linkedInCaptionBox" class="share-caption-textarea" readonly></textarea>
+        </div>
+        <button type="button" class="share-step-btn" id="liCopyCaptionBtn" onclick="handleCopyLinkedInCaption()" disabled style="background: rgba(255, 255, 255, 0.08); color: #94a3b8;">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+          </svg>
+          <span id="liCopyCaptionBtnText">Copy Caption</span>
+        </button>
+      </div>
+
+      <!-- STEP 3 -->
+      <div class="share-step-card" id="liStepCard3">
+        <div class="share-step-badge-row">
+          <span class="share-step-badge" id="liStepBadge3">Step 3</span>
+          <span style="font-size: 12px; color: #64748b;" id="liStepStatus3">Locked</span>
+        </div>
+        <h4 class="share-step-title">Open LinkedIn</h4>
+        <p class="share-step-desc">Open LinkedIn to create your professional achievement post.</p>
+        <button type="button" class="share-step-btn" id="liShareToLinkedInBtn" onclick="handleShareToLinkedIn()" disabled style="background: #0a66c2; color: #ffffff;">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+            <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+          </svg>
+          <span id="liShareToLinkedInBtnText">Open LinkedIn</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Level Completion Achievement Modal (Question 20 Complete) -->
+<div id="levelCompletionModal" class="modal-backdrop" hidden onclick="if(event.target===this)closeLevelCompletionModal()">
+  <div class="modal-dialog level-completion-dialog" style="position: relative; overflow: hidden;">
+    <button class="thinking-modal-close" onclick="closeLevelCompletionModal()" aria-label="Close" type="button" style="z-index: 20;">✕</button>
+    <div class="level-completion-body" style="position: relative; z-index: 2;">
+      <!-- Celebration / Appreciation Sparks Animation Layer -->
+      <div id="levelCompletionSparks" class="level-sparks-layer"></div>
+
+      <div class="level-completion-trophy">🏆</div>
+      <div class="level-completion-badge" id="levelCompletionBadge">Level Complete</div>
+      <h2 class="level-completion-title" id="levelCompletionTitle">[Level] Level Completed</h2>
+      <p class="level-completion-subtitle" id="levelCompletionSubtitle">
+        You have successfully completed all 20 scenarios in [Domain].
+      </p>
+
+      <!-- Clear Hyperlink-style "Collect Your Certificate" Button -->
+      <div style="margin: 12px 0 16px;">
+        <a href="#" id="collectCertHyperlinkBtn" onclick="event.preventDefault(); handleViewCertificateFromAchievement();" class="collect-cert-hyperlink-btn">
+          🎓 Collect Your Certificate →
+        </a>
+      </div>
+      
+      <div class="level-completion-stat-card">
+        <div class="stat-item">
+          <div class="stat-number">20 / 20</div>
+          <div class="stat-label">Scenarios Solved</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number" id="levelCompletionDomainVal">Banking</div>
+          <div class="stat-label">Domain Mastered</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number" id="levelCompletionDateVal">Today</div>
+          <div class="stat-label">Completion Date</div>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="level-completion-actions">
+        <button class="action primary level-cert-btn" id="levelCompletionViewCertBtn" onclick="handleViewCertificateFromAchievement()" type="button">
+          <span>🏆 View Certificate</span>
+        </button>
+        <button class="action secondary level-download-btn" id="levelCompletionDownloadCertBtn" onclick="handleDownloadCertificateFromAchievement()" type="button" style="padding: 11px; font-weight: 700;">
+          <span>📥 Download Certificate</span>
+        </button>
+        <button class="action secondary level-instagram-btn" onclick="openInstagramShareModal()" type="button" style="padding: 11px; font-weight: 700; grid-column: span 2;">
+          <span>📸 Share on Instagram (Optional)</span>
+        </button>
+      </div>
+
+      <div class="level-completion-nav-row" id="levelCompletionNavRow">
+        <!-- Start Intermediate / Start Expert / All three levels completed -->
+      </div>
+
+      <div style="margin-top: 14px;">
+        <button class="ghost-btn-sm" onclick="handlePracticeAgain()" type="button" style="color: var(--muted); font-size: 13px;">
+          ↺ Practice Again (Review Scenarios)
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Mandatory Level Feedback Modal (Question 20 Complete) -->
+<div id="mandatoryFeedbackModal" class="modal-backdrop" hidden>
+  <div class="modal-dialog" style="max-width: 480px; width: 100%; padding: 26px 22px 22px; text-align: center; border-radius: 24px; box-sizing: border-box;">
+    <div style="font-size: 46px; line-height: 1; margin-bottom: 8px;">🎉</div>
+    <div style="display: inline-block; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.8px; padding: 4px 12px; border-radius: 999px; background: rgba(212, 175, 55, 0.16); color: #fbbf24; border: 1px solid rgba(212, 175, 55, 0.42); margin-bottom: 8px;" id="mandatoryFeedbackBadge">
+      All 20 Questions Completed
+    </div>
+    <h2 style="margin: 0 0 6px; font-size: 21px; font-weight: 900; color: var(--ink);" id="mandatoryFeedbackTitle">
+      Level Completed!
+    </h2>
+    <p style="margin: 0 0 16px; font-size: 13.5px; color: var(--muted); line-height: 1.45;" id="mandatoryFeedbackSubtitle">
+      Feedback is mandatory to unlock the next level. Please type your feedback below.
+    </p>
+
+    <!-- Emoji / Feeling Selection -->
+    <div style="text-align: left; margin-bottom: 12px;">
+      <label style="font-size: 12px; font-weight: 700; color: var(--ink); display: block; margin-bottom: 6px;">
+        How did this level feel?
+      </label>
+      <div class="feedback-emoji-grid" id="mandatoryEmojiGrid" style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px;">
+        <button type="button" class="feedback-emoji-btn mandatory-emoji-btn" data-emoji="Too Easy" onclick="selectMandatoryFeedbackEmoji('Too Easy', this)" style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 8px 4px; border: 1.5px solid rgba(148, 163, 184, 0.26); border-radius: 10px; background: rgba(22, 33, 64, 0.9); cursor: pointer; transition: all 0.15s ease;">
+          <span style="font-size: 20px;">🥱</span>
+          <span style="font-size: 12px; font-weight: 700; color: #cbd5e1; margin-top: 4px; text-align: center; line-height: 1.1;">Too Easy</span>
+        </button>
+        <button type="button" class="feedback-emoji-btn mandatory-emoji-btn" data-emoji="Good Challenge" onclick="selectMandatoryFeedbackEmoji('Good Challenge', this)" style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 8px 4px; border: 1.5px solid rgba(148, 163, 184, 0.26); border-radius: 10px; background: rgba(22, 33, 64, 0.9); cursor: pointer; transition: all 0.15s ease;">
+          <span style="font-size: 20px;">👍</span>
+          <span style="font-size: 12px; font-weight: 700; color: #cbd5e1; margin-top: 4px; text-align: center; line-height: 1.1;">Good Challenge</span>
+        </button>
+        <button type="button" class="feedback-emoji-btn mandatory-emoji-btn" data-emoji="Hard but Fair" onclick="selectMandatoryFeedbackEmoji('Hard but Fair', this)" style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 8px 4px; border: 1.5px solid rgba(148, 163, 184, 0.26); border-radius: 10px; background: rgba(22, 33, 64, 0.9); cursor: pointer; transition: all 0.15s ease;">
+          <span style="font-size: 20px;">🤔</span>
+          <span style="font-size: 12px; font-weight: 700; color: #cbd5e1; margin-top: 4px; text-align: center; line-height: 1.1;">Hard but Fair</span>
+        </button>
+        <button type="button" class="feedback-emoji-btn mandatory-emoji-btn" data-emoji="Too Hard" onclick="selectMandatoryFeedbackEmoji('Too Hard', this)" style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 8px 4px; border: 1.5px solid rgba(148, 163, 184, 0.26); border-radius: 10px; background: rgba(22, 33, 64, 0.9); cursor: pointer; transition: all 0.15s ease;">
+          <span style="font-size: 20px;">🤯</span>
+          <span style="font-size: 12px; font-weight: 700; color: #cbd5e1; margin-top: 4px; text-align: center; line-height: 1.1;">Too Hard</span>
+        </button>
+        <button type="button" class="feedback-emoji-btn mandatory-emoji-btn" data-emoji="Confusing" onclick="selectMandatoryFeedbackEmoji('Confusing', this)" style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 8px 4px; border: 1.5px solid rgba(148, 163, 184, 0.26); border-radius: 10px; background: rgba(22, 33, 64, 0.9); cursor: pointer; transition: all 0.15s ease;">
+          <span style="font-size: 20px;">❓</span>
+          <span style="font-size: 12px; font-weight: 700; color: #cbd5e1; margin-top: 4px; text-align: center; line-height: 1.1;">Confusing</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Required Text Area -->
+    <div style="text-align: left; margin-bottom: 14px;">
+      <label for="mandatoryFeedbackText" style="font-size: 12px; font-weight: 700; color: var(--ink); display: block; margin-bottom: 6px;">
+        Your Written Feedback <span style="color: #f87171;">* (Mandatory to unlock next level)</span>
+      </label>
+      <textarea id="mandatoryFeedbackText" rows="3" placeholder="Tell us what you learned, what was clear, or what can be improved (required)..." style="width: 100%; padding: 10px 12px; border: 1.5px solid var(--glass-border-strong); border-radius: 10px; font-size: 16px; font-family: inherit; background: var(--glass-fill-sunken); color: var(--ink); resize: vertical; box-sizing: border-box; outline: none;" oninput="onMandatoryFeedbackInput()"></textarea>
+      <div id="mandatoryFeedbackError" style="color: #f87171; font-size: 12px; font-weight: 700; margin-top: 4px; display: none;">
+        Please type your feedback before submitting.
+      </div>
+    </div>
+
+    <!-- Submit Action -->
+    <button type="button" id="submitMandatoryFeedbackBtn" class="action primary" style="width: 100%; padding: 12px; font-size: 14.5px; font-weight: 800; border-radius: 12px; display: flex; align-items: center; justify-content: center; gap: 8px;" onclick="submitMandatoryLevelFeedback()">
+      <span id="submitMandatoryFeedbackBtnText">Submit Feedback &amp; Unlock Next Level</span>
+      <span style="font-size: 16px;">🔓</span>
+    </button>
+    <div style="font-size: 12px; color: var(--muted); margin-top: 10px; line-height: 1.4;">
+      Submitting your feedback permanently unlocks the next level on all devices.
+    </div>
+  </div>
+</div>
+
+<!-- Progression Lock Notice Modal -->
+<div id="progressionNoticeModal" class="modal-backdrop" hidden onclick="if(event.target===this)closeProgressionNoticeModal()">
+  <div class="modal-dialog" style="max-width: 440px; width: 100%; padding: 24px 20px; text-align: center; border-radius: 20px; box-sizing: border-box; box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.25);">
+    <div style="font-size: 42px; margin-bottom: 8px;">🔒</div>
+    <h2 style="margin: 0 0 8px; font-size: 19px; font-weight: 900; color: var(--ink);" id="progressionNoticeTitle">
+      Level Locked
+    </h2>
+    <p style="margin: 0 0 18px; font-size: 13.5px; color: var(--muted); line-height: 1.45;" id="progressionNoticeMessage">
+      Complete the previous level to unlock this level.
+    </p>
+    <div style="display: flex; gap: 8px;">
+      <button type="button" class="action secondary" style="flex: 1; padding: 10px; font-weight: 700;" onclick="closeProgressionNoticeModal()">
+        Got It
+      </button>
+      <button type="button" id="progressionNoticeActionBtn" class="action primary" style="flex: 1.5; padding: 10px; font-weight: 800;" onclick="handleProgressionNoticeAction()">
+        Continue Practice →
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Google Login Popup Modal (Shown on Practice / Protected Entry) -->
+<section id="loginScreen" class="login-gate-screen" hidden onclick="if(event.target===this)cancelGoogleLoginPopup()">
+  <div class="login-card" role="dialog" aria-modal="true" aria-labelledby="loginPopupTitle">
+    <button type="button" class="modal-close-btn" id="closeLoginPopupBtn" onclick="cancelGoogleLoginPopup()" aria-label="Close" style="position:absolute;top:16px;right:16px;">✕</button>
+    <div class="login-logo-badge"><img src="public/logo.png" width="58" height="58" loading="lazy" decoding="async" alt="Crack SQL" class="login-logo-img" /></div>
+    <div class="login-kicker">Data2Dashboard</div>
+    <h1 class="login-title" id="loginPopupTitle">Crack SQL</h1>
+    <p class="login-tagline">Think like a Data Engineer • Plan in English • Crack the SQL</p>
+    <div id="loginSelectedTargetBadge" hidden style="display:none;align-items:center;justify-content:center;gap:6px;margin-top:12px;padding:4px 12px;border-radius:999px;background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe;font-size:12px;font-weight:800;"></div>
+    
+    <div class="login-divider"></div>
+    
+    <p class="login-desc" id="loginPopupDesc">Sign in with Google to save your Thinking Scores and learning progress.</p>
+    
+    <div class="login-action-box" style="flex-direction:column;gap:10px;">
+      <button id="googleSignIn" class="google-login-btn" onclick="signInWithGoogle()">
+        <svg class="google-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+          <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+          <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+          <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
+          <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+        </svg>
+        <span>Continue with Google</span>
+      </button>
+      <button type="button" id="sandboxEntryBtn" class="action secondary sandbox-entry-btn" onclick="startSandboxSession()">Go Demo Mode</button>
+      <button type="button" id="cancelLoginBtn" class="ghost-btn-sm" onclick="cancelGoogleLoginPopup()" style="width:100%;padding:10px;font-size:13px;font-weight:700;color:var(--muted);">
+        Cancel &amp; Return to Explore
+      </button>
+    </div>
+
+    <p id="loginErrorMessage" class="login-error" role="status" aria-live="polite"></p>
+
+    <div class="login-footer-meta">
+      <span>Curated Data Engineering Scenarios • 7 Industry Domains • 3 Skill Levels</span>
+    </div>
+  </div>
+</section>
+
+<!-- Sandbox Auth Required Modal (Plain Panel - Restricted Action / Free Limit Reached) -->
+<div id="sandboxAuthRequiredModal" class="choose-level-backdrop" hidden onclick="if(event.target===this)closeSandboxAuthModal()">
+  <div class="login-card" role="dialog" aria-modal="true" aria-labelledby="sandboxAuthTitle" style="max-width:440px;text-align:center;">
+    <button type="button" class="modal-close-btn" onclick="closeSandboxAuthModal()" aria-label="Close" style="position:absolute;top:16px;right:16px;">✕</button>
+    <div class="login-logo-badge"><img src="public/logo.png" width="58" height="58" loading="lazy" decoding="async" alt="Crack SQL" class="login-logo-img" /></div>
+    <div class="login-kicker">Data2Dashboard</div>
+    <h2 class="login-title" id="sandboxAuthTitle" style="font-size:22px;margin-top:8px;">Sign In to Continue</h2>
+    <p class="login-desc" id="sandboxAuthDesc" style="margin-top:8px;font-size:14px;color:var(--muted);line-height:1.5;">
+      Sign in with Google to save your thinking progress, track your scores, and access full features.
+    </p>
+    <div class="login-action-box" style="flex-direction:column;gap:10px;margin-top:20px;">
+      <button type="button" id="sandboxAuthSignInBtn" class="google-login-btn" onclick="handleSandboxSignInClick()">
+        <svg class="google-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+          <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+          <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+          <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
+          <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+        </svg>
+        <span>Sign in with Google</span>
+      </button>
+      <button type="button" id="sandboxAuthCancelBtn" class="ghost-btn-sm" onclick="closeSandboxAuthModal()" style="width:100%;padding:10px;font-size:13px;font-weight:700;color:var(--muted);">
+        Cancel
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Choose Level Dialog (Game-Style Midnight Navy Centered Modal) -->
+<div id="chooseLevelModal" class="choose-level-backdrop" hidden onclick="if(event.target===this)closeChooseLevelModal()">
+  <div class="choose-level-dialog" role="dialog" aria-modal="true" aria-labelledby="chooseLevelTitle">
+    <div class="choose-level-topbar">
+      <div class="choose-level-domain-pill">
+        <span class="choose-level-domain-icon" id="chooseLevelDomainIcon">🏦</span>
+        <span id="chooseLevelDomainName">Banking</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;">
+        <button type="button" class="ghost-btn-sm" id="chooseLevelBackBtn" onclick="closeChooseLevelModal()" style="font-size:12px;font-weight:700;color:#94a3b8;padding:4px 8px;background:transparent;border:none;cursor:pointer;">
+          ← Back
+        </button>
+        <button type="button" class="modal-close-btn" id="chooseLevelCloseBtn" onclick="closeChooseLevelModal()" aria-label="Close" style="color:#94a3b8;">✕</button>
+      </div>
+    </div>
+
+    <div class="choose-level-header">
+      <h3 class="choose-level-title" id="chooseLevelTitle">Choose Level</h3>
+      <p class="choose-level-desc">Select your challenge tier to start practicing in <strong id="chooseLevelDomainDescName" style="color:#38bdf8;">Banking</strong></p>
+    </div>
+
+    <!-- 3 Large Full-Width Level Buttons Stacked Vertically -->
+    <div class="levels" id="levelsPicker">
+      <div role="button" tabindex="0" class="level level-option-btn" onclick="selectLevel('Beginner',this)">
+        <div class="level-option-left">
+          <div class="level-option-name">Beginner</div>
+          <div class="level-option-subtitle">20 Scenarios • Fundamentals &amp; Filtering</div>
+        </div>
+        <div class="level-option-right">
+          <div class="level-radio-indicator"><div class="level-radio-inner"></div></div>
+        </div>
+      </div>
+      <div role="button" tabindex="0" class="level level-option-btn" onclick="selectLevel('Intermediate',this)">
+        <div class="level-option-left">
+          <div class="level-option-name">Intermediate</div>
+          <div class="level-option-subtitle">20 Scenarios • Multi-Table Joins &amp; Aggregates</div>
+        </div>
+        <div class="level-option-right">
+          <div class="level-radio-indicator"><div class="level-radio-inner"></div></div>
+        </div>
+      </div>
+      <div role="button" tabindex="0" class="level level-option-btn" onclick="selectLevel('Expert',this)">
+        <div class="level-option-left">
+          <div class="level-option-name">Expert</div>
+          <div class="level-option-subtitle">20 Scenarios • Advanced CTEs &amp; Windows</div>
+        </div>
+        <div class="level-option-right">
+          <div class="level-radio-indicator"><div class="level-radio-inner"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Inline Error / Access Notice inside Choose Level Dialog -->
+    <div id="chooseLevelNotice" class="choose-level-notice" role="status" aria-live="polite" hidden style="display:none;"></div>
+
+    <!-- Primary Confirmation Button -->
+    <button type="button" id="startPracticeBtn" class="action primary choose-level-go-btn" onclick="startPracticeSession()" disabled>
+      <span id="startPracticeBtnLabel">Go to Practice</span>
+    </button>
+  </div>
+</div>
+
+<!-- Completed Answer Review Modal (Read-Only) -->
+<div id="completedReviewModal" class="choose-level-backdrop" hidden onclick="if(event.target===this)closeCompletedReviewModal()">
+  <div class="completed-review-dialog" role="dialog" aria-modal="true" aria-labelledby="reviewModalTitle">
+    <div class="review-dialog-header">
+      <div class="review-dialog-meta">
+        <span id="reviewDomainBadge" class="review-domain-pill">Banking · Beginner</span>
+        <h3 id="reviewModalTitle" class="review-modal-title">Scenario 1: BAN_BEG_001</h3>
+      </div>
+      <button type="button" class="modal-close-btn" onclick="closeCompletedReviewModal()" aria-label="Close review" style="color:#94a3b8;font-size:16px;">✕</button>
+    </div>
+
+    <div class="review-dialog-body">
+      <!-- Business Question Card -->
+      <div class="review-card">
+        <div class="review-card-label">Business Scenario</div>
+        <p id="reviewBusinessQuestion" class="review-problem-text"></p>
+      </div>
+
+      <!-- Learner's Saved Thinking Card -->
+      <div class="review-card">
+        <div class="review-card-label">Learner's Saved Thinking</div>
+        <div id="reviewLearnerThinking" class="review-thinking-content"></div>
+      </div>
+
+      <!-- Score and Feedback Card -->
+      <div class="review-card" id="reviewEvaluationCard">
+        <div class="review-card-label">Thinking Score &amp; Feedback</div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+          <div id="reviewScoreBadge" class="review-score-badge"></div>
+        </div>
+        <p id="reviewFeedbackText" class="review-feedback-text"></p>
+      </div>
+
+      <!-- Saved / Unlocked SQL Query Card -->
+      <div class="review-card">
+        <div class="review-card-label">Saved / Unlocked SQL Query</div>
+        <div id="reviewSqlContainer">
+          <pre id="reviewSqlCode" class="review-sql-code"></pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-dialog-footer">
+      <button type="button" class="action primary" onclick="closeCompletedReviewModal()" style="width:100%;justify-content:center;padding:11px 16px;border-radius:12px;background:linear-gradient(135deg,#0d9488 0%,#0284c7 100%);color:#ffffff;font-weight:800;font-size:14px;border:none;cursor:pointer;">
+        Close Review &amp; Return to Map
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="app" id="appMain">
+
+
+<section id="home" class="screen active">
+  <div class="header">
+    <div style="display:flex;align-items:center;gap:14px;">
+      <div class="sql-mascot-badge" aria-hidden="true" title="Crack SQL">
+        <img src="public/logo.png" width="52" height="52" decoding="async" alt="Crack SQL Logo" class="header-vault-logo" />
+      </div>
+      <div>
+        <div class="d2d-company-kicker">Data2Dashboard</div>
+        <h1>Crack SQL</h1>
+        <div class="sub">Think like a Data Engineer • Plan in English • Crack the SQL</div>
+      </div>
+    </div>
+    <div class="header-right-actions" style="display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-left:auto;">
+      <span id="headerPremiumBadge" class="premium-badge" style="display:none;">⭐ PREMIUM</span>
+      <button class="ghost-btn-sm" onclick="openOnboarding()" style="white-space:nowrap;">How it works</button>
+      <button id="headerAdminPortalBtn" class="action secondary sm" onclick="openAdminPortal()" hidden style="font-weight:700;display:none;align-items:center;gap:4px;white-space:nowrap;">🛠️ Admin Portal</button>
+      <button type="button" id="sandboxHeaderSignInBtn" class="action primary sm sandbox-header-signin-btn" onclick="handleSandboxSignInClick()" style="display:none;font-weight:700;white-space:nowrap;min-height:36px;">Sign in with Google</button>
+
+      <!-- Notification Badge & Dropdown -->
+      <div class="notifications-container" id="notificationsContainer">
+        <button id="notificationsBtn" class="notification-avatar-btn" onclick="toggleNotificationsDropdown(event)" aria-haspopup="true" aria-expanded="false" title="Notifications">
+          <span class="notification-icon">🔔</span>
+          <span id="notificationBadge" class="notification-badge" style="display:none;">0</span>
+        </button>
+
+        <div id="notificationsDropdown" class="notifications-dropdown" hidden>
+          <div class="notifications-header">
+            <div style="display:flex;align-items:center;gap:6px;">
+              <span style="font-size:16px;">🔔</span>
+              <span style="font-weight:800;font-size:14px;color:var(--ink);">Notifications</span>
+              <span id="notificationsHeaderCount" class="badge" style="background:#dbeafe;color:#1e40af;font-size:12px;display:none;">0</span>
+            </div>
+            <button class="linkbtn" style="font-size:12px;color:var(--primary);font-weight:700;" onclick="markAllNotificationsRead()">Mark all as read</button>
+          </div>
+          <div id="notificationsList" class="notifications-list">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Circular Profile Button & Dropdown in top-right corner -->
+      <div class="profile-container" id="profileContainer">
+        <button id="profileBtn" class="profile-avatar-btn" onclick="toggleProfileDropdown(event)" aria-haspopup="true" aria-expanded="false" title="User Profile">
+          <span id="profileAvatarContent" class="profile-avatar-content">👤</span>
+        </button>
+
+        <div id="profileDropdown" class="profile-dropdown" hidden>
+          <div class="profile-dropdown-user-card">
+            <div class="dropdown-user-avatar" id="dropdownAvatar">👤</div>
+            <div class="dropdown-user-meta">
+              <div class="dropdown-user-name" id="dropdownName">Guest Learner</div>
+              <div class="dropdown-user-email" id="dropdownEmail">Practicing on this device</div>
+            </div>
+          </div>
+          
+          <div class="profile-dropdown-items">
+            <button type="button" class="profile-dropdown-btn" id="profileGoogleSignInBtn" onclick="handleProfileGoogleSignIn()" hidden style="display:none;">
+              <span class="profile-btn-icon">🔐</span>
+              <span id="profileGoogleSignInLabel">Sign in with Google</span>
+            </button>
+            <button type="button" class="profile-dropdown-btn" id="profileMenuViewBtn" onclick="openProfileModal()">
+              <span class="profile-btn-icon">👤</span>
+              <span>Profile</span>
+            </button>
+            <button type="button" class="profile-dropdown-btn" id="profileMenuProgressBtn" onclick="openMyProgress()">
+              <span class="profile-btn-icon">📊</span>
+              <span>My Progress</span>
+            </button>
+            <button type="button" class="profile-dropdown-btn" id="adminPortalBtn" onclick="openAdminPortal()" hidden>
+              <span class="profile-btn-icon">🛠️</span>
+              <span>Admin Portal</span>
+            </button>
+            <button type="button" class="profile-dropdown-btn danger" id="profileSignOutBtn" onclick="handleProfileSignOut()">
+              <span class="profile-btn-icon">🚪</span>
+              <span id="profileSignOutLabel">Sign Out</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Compact Contest Card Container (Directly below Crack SQL Header) -->
+  <div id="contestCardWrapper" style="display:none; margin-bottom:16px;"></div>
+
+  <div class="install-banner" id="installBanner">
+    <div class="txt">📲 Install Think and Crack SQL as an app for quick access & offline practice.</div>
+    <button onclick="installApp()">Install</button>
+  </div>
+  <div class="ios-hint" id="iosHint" style="display:none">On iPhone: tap the Share icon, then "Add to Home Screen" to install.</div>
+
+  <div class="auth-card" id="authBox"></div>
+
+  <!-- Domain Selection Warning Pop-up Modal -->
+  <div id="domainSelectionWarning" class="domain-selection-toast" style="display:none;" role="alertdialog" aria-modal="true" aria-labelledby="domainSelectionWarningTitle" aria-describedby="domainSelectionWarningMsg" onclick="if(event.target===this)clearDomainSelectionWarning()">
+    <div class="domain-selection-toast-inner domain-selection-modal-card" onmouseenter="if(window.pauseDomainWarningTimer)window.pauseDomainWarningTimer()" onmouseleave="if(window.resumeDomainWarningTimer)window.resumeDomainWarningTimer()" onclick="event.stopPropagation()">
+      <button type="button" class="domain-selection-modal-close" onclick="clearDomainSelectionWarning()" aria-label="Close">✕</button>
+      <div class="domain-selection-modal-icon-badge" aria-hidden="true">
+        <span class="domain-selection-toast-icon">⚠</span>
+      </div>
+      <h3 id="domainSelectionWarningTitle" class="domain-selection-modal-title">Select a Domain</h3>
+      <p id="domainSelectionWarningMsg" class="domain-selection-toast-msg">Please select a domain to start practicing.</p>
+      <div class="domain-selection-modal-actions">
+        <button type="button" id="domainWarningOkBtn" class="domain-modal-btn domain-modal-btn-secondary" onclick="clearDomainSelectionWarning()">OK</button>
+        <button type="button" id="domainWarningSelectBtn" class="domain-modal-btn domain-modal-btn-primary" onclick="goToSelectDomain()">Select Domain</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Game-Style Choose Domain Section (Directly displays all domains as selectable missions) -->
+  <div class="domain-missions-section" id="domainMissionsSection">
+    <div class="domain-missions-header">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+        <div>
+          <h2 class="domain-missions-title">Choose Domain</h2>
+          <p class="domain-missions-subtitle">Select an industry domain mission to begin practicing</p>
+        </div>
+        <button type="button" id="toggleMoreDomainsBtn" class="more-domains-toggle-btn" onclick="toggleAdditionalDomains()" aria-expanded="true" style="display:none;">
+          <span style="font-size:14px;line-height:1;">＋</span>
+          <span>All Domains (7)</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="domain-missions-grid" id="allDomainsGrid">
+      <div class="domain-mission-card pick domain" data-domain="Banking" onclick="selectDomain('Banking',this)" role="button" tabindex="0">
+        <div class="mission-icon-box"><span>🏦</span></div>
+        <div class="mission-info">
+          <div class="mission-title-row"><span class="mission-name">Banking</span></div>
+          <div class="mission-note">Accounts &amp; transactions (60)</div>
+        </div>
+      </div>
+      <div class="domain-mission-card pick domain" data-domain="Healthcare" onclick="selectDomain('Healthcare',this)" role="button" tabindex="0">
+        <div class="mission-icon-box"><span>🏥</span></div>
+        <div class="mission-info">
+          <div class="mission-title-row"><span class="mission-name">Healthcare</span></div>
+          <div class="mission-note">Patients &amp; visits (60)</div>
+        </div>
+      </div>
+      <div class="domain-mission-card pick domain" data-domain="Insurance" onclick="selectDomain('Insurance',this)" role="button" tabindex="0">
+        <div class="mission-icon-box"><span>🛡️</span></div>
+        <div class="mission-info">
+          <div class="mission-title-row"><span class="mission-name">Insurance</span></div>
+          <div class="mission-note">Policies &amp; claims (60)</div>
+        </div>
+      </div>
+      <div class="domain-mission-card pick domain" data-domain="Retail" onclick="selectDomain('Retail',this)" role="button" tabindex="0">
+        <div class="mission-icon-box"><span>🛒</span></div>
+        <div class="mission-info">
+          <div class="mission-title-row"><span class="mission-name">Retail</span></div>
+          <div class="mission-note">Orders &amp; products (60)</div>
+        </div>
+      </div>
+      <div class="domain-mission-card pick domain" data-domain="Education" onclick="selectDomain('Education',this)" role="button" tabindex="0">
+        <div class="mission-icon-box"><span>🎓</span></div>
+        <div class="mission-info">
+          <div class="mission-title-row"><span class="mission-name">Education</span></div>
+          <div class="mission-note">Students &amp; assessments (60)</div>
+        </div>
+      </div>
+      <div class="domain-mission-card pick domain" data-domain="Semiconductor" onclick="selectDomain('Semiconductor',this)" role="button" tabindex="0">
+        <div class="mission-icon-box"><span>🔬</span></div>
+        <div class="mission-info">
+          <div class="mission-title-row"><span class="mission-name">Semiconductor</span></div>
+          <div class="mission-note">Batches &amp; chip tests (60)</div>
+        </div>
+      </div>
+      <div class="domain-mission-card pick domain" data-domain="Capital Markets" onclick="selectDomain('Capital Markets',this)" role="button" tabindex="0">
+        <div class="mission-icon-box"><span>📈</span></div>
+        <div class="mission-info">
+          <div class="mission-title-row"><span class="mission-name">Capital Markets</span></div>
+          <div class="mission-note">Investors &amp; trades (60)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Additional Domains Section (retained for compatibility) -->
+    <div id="extraDomainsWrapper" class="extra-domains-wrapper" style="display:none;">
+      <div class="extra-domains-divider">
+        <span>Additional Specialized Domains</span>
+      </div>
+      <div class="domain-missions-grid" id="extraDomainsGrid"></div>
+    </div>
+  </div>
+
+  
+
+  <!-- Hidden compatibility elements for existing test selectors -->
+  <div id="coreDomainsGrid" style="display:none;" hidden></div>
+</section>
+
+<!-- Numbered Mission Progression Map Screen -->
+<section id="missionMap" class="screen">
+  <div class="mission-map-header">
+    <div class="mission-map-nav-left">
+      <button type="button" class="mission-map-back-btn" onclick="exitMissionMapToExplore()" aria-label="Back to Domains">
+        <span aria-hidden="true">←</span>
+        <span>Choose Domain</span>
+      </button>
+    </div>
+
+    <div class="mission-map-header-center">
+      <div class="mission-map-domain-title">
+        <span id="missionMapDomainIcon" class="mission-map-domain-icon">🏦</span>
+        <h2 id="missionMapDomainTitle" class="mission-map-heading">Banking</h2>
+        <span class="mission-map-title-sep" aria-hidden="true">·</span>
+        <span id="missionMapLevelBadge" class="mission-map-level-badge" data-level="beginner">Beginner</span>
+      </div>
+    </div>
+
+    <div class="mission-map-header-right">
+      <div class="mission-map-progress-pill" id="missionMapProgressBadge">
+        <span id="missionMapSolvedCount">0/20</span>
+        <span class="mission-map-progress-label">Completed</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="missionMapNotice" class="mission-map-notice" hidden style="display:none;" role="status" aria-live="polite"></div>
+
+  <div class="mission-map-viewport" id="missionMapViewport">
+    <div class="mission-map-canvas" id="missionMapCanvas">
+      <!-- Dynamically generated SVG winding trail and circular numbered nodes -->
+    </div>
+  </div>
+</section>
+
+<section id="practice" class="screen">
+  <div class="topbar">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <button class="linkbtn" onclick="backFromPractice()">← Change</button>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+      <div class="meta" id="meta"></div>
+      <button type="button" id="practiceSandboxSignInBtn" class="action primary sm sandbox-header-signin-btn" onclick="handleSandboxSignInClick()" style="display:none;font-weight:700;white-space:nowrap;min-height:36px;">Sign in with Google</button>
+      <div class="notifications-container" id="practiceNotificationsContainer">
+        <button class="notification-avatar-btn" onclick="toggleNotificationsDropdown(event)" aria-haspopup="true" aria-expanded="false" title="Notifications">
+          <span class="notification-icon">🔔</span>
+          <span class="notification-badge" style="display:none;">0</span>
+        </button>
+      </div>
+      <div class="profile-container" id="practiceProfileContainer">
+        <button class="profile-avatar-btn" onclick="toggleProfileDropdown(event)" aria-haspopup="true" aria-expanded="false" title="User Profile">
+          <span class="profile-avatar-content">👤</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="practice-container">
+    <div class="card practice-unified-workspace-card">
+      <div class="scenario-head">
+        <div>
+          <div class="mission-briefing-kicker">
+            <span>🛰️</span>
+            <span>SQL Mission Briefing</span>
+          </div>
+          <h2 id="title" hidden></h2>
+          <div class="mission-meta-pills">
+            <span class="mission-domain-pill" id="missionDomainBadge" hidden>Banking</span>
+            <span class="mission-level-pill" id="missionLevelBadge" hidden>Beginner</span>
+            <span class="scenario-id" id="scenarioId"></span>
+          </div>
+        </div>
+        <div class="scenario-head-right" style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;">
+          <div class="qno" id="qno"></div>
+          <div class="done-tag" id="doneTag"></div>
+        </div>
+      </div>
+
+      <div class="mission-scene-banner" id="missionSceneBanner" hidden>
+        <div class="mission-scene-copy">
+          <span class="mission-scene-eyebrow">Domain Environment</span>
+          <div class="mission-scene-title" id="missionSceneLabel">Retail &amp; Commercial Banking Operations</div>
+        </div>
+        <div class="mission-scene-artwork" id="missionSceneArtwork" aria-hidden="true"></div>
+      </div>
+
+      <div class="practice-tabbed-shell">
+        <div class="practice-tabs-bar" role="tablist" aria-label="Practice scenario and schema tabs">
+          <button
+            type="button"
+            class="practice-tab-btn active"
+            id="practiceTabBusiness"
+            role="tab"
+            aria-selected="true"
+            aria-controls="practicePanelBusiness"
+            tabindex="0"
+          >
+            <span class="practice-tab-label">Business Scenario</span>
+          </button>
+          <button
+            type="button"
+            class="practice-tab-btn"
+            id="practiceTabSchema"
+            role="tab"
+            aria-selected="false"
+            aria-controls="practicePanelSchema"
+            tabindex="-1"
+          >
+            <span class="practice-tab-label">Schema &amp; Records</span>
+          </button>
+        </div>
+
+        <div class="practice-tabbed-window" id="practiceTabbedWindow" data-active-tab="business">
+          <div class="practice-tab-panels-stack" id="practiceTabPanelsStack">
+            <div
+              class="practice-tab-panel"
+              id="practicePanelBusiness"
+              role="tabpanel"
+              aria-labelledby="practiceTabBusiness"
+              aria-hidden="false"
+              data-panel-active="true"
+            >
+              <section class="question-panel" aria-labelledby="businessScenarioLabel">
+                <h3 id="businessScenarioLabel" class="sr-only">Business Scenario</h3>
+                <div class="business-scenario-split-grid" id="businessScenarioSplitGrid" data-has-video="false">
+                  <div class="visual-challenge-column" id="visualChallengeColumn" hidden aria-label="Visual Business Challenge">
+                    <div class="visual-challenge-card">
+                      <div class="visual-challenge-header">
+                        <span class="visual-challenge-badge">🎬 Visual Business Challenge</span>
+                        <span class="visual-challenge-meta" id="visualChallengeScenarioBadge">BAN_BEG_001</span>
+                      </div>
+                      <div class="visual-challenge-frame" id="visualChallengeFrame">
+                        <div class="visual-challenge-placeholder" id="visualChallengePlaceholder">
+                          <div class="visual-challenge-placeholder-bg" aria-hidden="true"></div>
+                          <div class="visual-challenge-placeholder-content">
+                            <button type="button" class="visual-challenge-play-btn" id="visualChallengePlayBtn" onclick="playScenarioVideo()" aria-label="Play animated business challenge video">
+                              <span class="visual-challenge-play-icon" aria-hidden="true">▶</span>
+                              <span class="visual-challenge-play-label">Watch Business Problem</span>
+                            </button>
+                            <p class="visual-challenge-caption">Animated scenario briefing • Click Play to load</p>
+                          </div>
+                        </div>
+                        <video
+                          id="scenarioChallengeVideo"
+                          class="scenario-challenge-video"
+                          preload="none"
+                          controls
+                          playsinline
+                          hidden
+                          aria-label="Animated business scenario video"
+                        ></video>
+                        <div class="visual-challenge-error" id="visualChallengeError" hidden role="status" aria-live="polite">
+                          <div class="visual-challenge-error-icon" aria-hidden="true">🎬</div>
+                          <div class="visual-challenge-error-copy">
+                            <strong>Visual briefing preview</strong>
+                            <p id="visualChallengeErrorText">Video stream is currently a placeholder or unavailable. Read the written scenario on the right to continue.</p>
+                          </div>
+                          <button type="button" class="action secondary sm visual-challenge-retry-btn" id="visualChallengeReplayBtn" onclick="replayScenarioVideo()">Replay / Retry</button>
+                        </div>
+                      </div>
+                      <div class="visual-challenge-controls-bar" id="visualChallengeControlsBar" hidden>
+                        <span class="visual-challenge-status-text" id="visualChallengeStatusText">Playing animated business challenge</span>
+                        <button type="button" class="linkbtn visual-challenge-inline-replay" id="visualChallengeInlineReplayBtn" onclick="replayScenarioVideo()" aria-label="Replay video">↻ Replay</button>
+                      </div>
+                    </div>
+                  </div>
+
+                   <div class="written-scenario-column" id="writtenScenarioColumn">
+                    <div class="scenario-conversation-layout" id="scenarioConversation">
+                      <div id="conversationManagerAvatar" hidden style="display:none;"></div>
+                      <div class="conversation-thread">
+                        <div class="conversation-turn manager-turn" id="managerRequestTurn">
+                          <div class="conversation-bubble">
+                            <div class="conversation-speaker" id="conversationRequestSpeaker">Manager</div>
+                            <div class="problem conversation-text" id="question"></div>
+                          </div>
+                        </div>
+                        <div class="conversation-turn learner-turn" id="learnerClarificationTurn">
+                          <div class="conversation-bubble">
+                            <div class="conversation-speaker" id="conversationLearnerName">You</div>
+                            <div class="conversation-text" id="learnerQuestion"></div>
+                          </div>
+                        </div>
+                        <div class="conversation-turn manager-turn" id="managerReplyTurn">
+                          <div class="conversation-bubble">
+                            <div class="conversation-speaker" id="conversationReplySpeaker">Manager</div>
+                            <div class="conversation-text" id="managerReply"></div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="scenario-thinking-inline" id="scenarioThinkingInline">
+                      <div class="thinking-workspace-header">
+                        <label for="thinking">Your Thinking<span class="sr-only"> — How would you prepare this information?</span></label>
+                        <p class="small thinking-helper-copy" id="thinkingHelperText">Explain your approach in your own words. You do not need to write SQL.<span class="sr-only"> Explain in your own words. No SQL needed yet.</span></p>
+                      </div>
+                      <div class="thinking-textarea-Slot" id="thinkingBusinessSlot"></div>
+                      <div class="thinking-inline-actions" id="thinkingInlineActionsSlot"></div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+              <section class="question-panel instruction-panel" id="thinkingInstructionCard" aria-labelledby="thinkingInstructionLabel" hidden>
+                <h3 id="thinkingInstructionLabel">Learner Instruction</h3>
+                <div class="problem" id="thinkingInstruction"></div>
+              </section>
+            </div>
+
+            <div
+              class="practice-tab-panel"
+              id="practicePanelSchema"
+              role="tabpanel"
+              aria-labelledby="practiceTabSchema"
+              aria-hidden="true"
+              data-panel-active="false"
+              inert
+              hidden
+            >
+              <div class="tab-header schema-subtabs-bar" hidden style="display:none;">
+                <div class="schema-subtabs-left">
+                  <button class="tab-btn active" id="tabSchema" onclick="setSchemaTab('schema')">Schema Overview</button>
+                  <button class="tab-btn" id="tabSample" onclick="setSchemaTab('sample')">Sample Data</button>
+                </div>
+                <div class="schema-subtabs-hint" id="schemaSubtabsHint">
+                  <span class="schema-subtabs-hint-icon" aria-hidden="true">ⓘ</span>
+                  <span id="schemaSubtabsHintText">Select a table to inspect columns or view sample records.</span>
+                </div>
+              </div>
+              <div id="schemaOverview">
+                <div class="schema-cards schema-table-list-pane" id="schema"></div>
+                <div class="schema-table-detail-pane" id="schemaTableDetailPane"></div>
+              </div>
+              <div id="sampleDataView" hidden></div>
+            </div>
+          </div>
+
+          <div class="practice-window-status">
+            <div class="tags" id="tags"></div><p id="learningStage" class="small"></p>
+          </div>
+        </div>
+      </div>
+      <script>
+        (function () {
+          let activePracticeTab = 'business';
+          let lastScenarioIdValue = null;
+          let tabAnimTimer = null;
+          let tabRafId = null;
+          let activeTransitionEndHandler = null;
+          const panelScrollState = {
+            business: { top: 0, left: 0 },
+            schema: { top: 0, left: 0, tableLefts: [] }
+          };
+
+          function savePanelScroll(tabKey, panelEl) {
+            if (!panelEl) return;
+            panelScrollState[tabKey].top = panelEl.scrollTop || 0;
+            panelScrollState[tabKey].left = panelEl.scrollLeft || 0;
+            if (tabKey === 'schema') {
+              const scrollers = panelEl.querySelectorAll('.table-scroll');
+              panelScrollState.schema.tableLefts = Array.from(scrollers).map(function (el) {
+                return el.scrollLeft || 0;
+              });
+            }
+          }
+
+          function restorePanelScroll(tabKey, panelEl) {
+            if (!panelEl) return;
+            const saved = panelScrollState[tabKey];
+            if (!saved) return;
+            if (typeof saved.top === 'number') panelEl.scrollTop = saved.top;
+            if (typeof saved.left === 'number') panelEl.scrollLeft = saved.left;
+            if (tabKey === 'schema' && Array.isArray(saved.tableLefts)) {
+              const scrollers = panelEl.querySelectorAll('.table-scroll');
+              scrollers.forEach(function (el, idx) {
+                if (typeof saved.tableLefts[idx] === 'number') {
+                  el.scrollLeft = saved.tableLefts[idx];
+                }
+              });
+            }
+          }
+
+          function cleanupTabHeightTransition(stackEl, winEl, panelBusiness, panelSchema) {
+            if (tabAnimTimer) {
+              clearTimeout(tabAnimTimer);
+              tabAnimTimer = null;
+            }
+            if (tabRafId !== null && typeof cancelAnimationFrame === 'function') {
+              cancelAnimationFrame(tabRafId);
+              tabRafId = null;
+            }
+            if (stackEl && activeTransitionEndHandler) {
+              stackEl.removeEventListener('transitionend', activeTransitionEndHandler);
+              activeTransitionEndHandler = null;
+            }
+            if (stackEl && stackEl.style) {
+              stackEl.style.height = '';
+              stackEl.style.overflow = '';
+            }
+            if (winEl && winEl.classList) {
+              winEl.classList.remove('is-animating');
+            }
+            if (panelBusiness && panelBusiness.classList) {
+              panelBusiness.classList.remove('panel-entering');
+            }
+            if (panelSchema && panelSchema.classList) {
+              panelSchema.classList.remove('panel-entering');
+            }
+          }
+
+          function formatScenarioConditionHighlights(rawText) {
+            const safe = String(rawText ?? '')
+              .replace(/&/g, '&amp;')
+              .replace(/</g, '&lt;')
+              .replace(/>/g, '&gt;');
+            if (!safe.trim()) return safe;
+            return safe.replace(
+              /\b(Active|Inactive|Pending|Closed|Completed|Failed|Approved|Rejected|Cancelled|Suspended|Overdue|Paid|Unpaid|Credit|Debit|Transfer|Premium|Standard|Enterprise|High|Medium|Low|Pass|Fail|Passed|greater than|less than|more than|at least|at most|exceeds|above|below|between|before|after|on or after|on or before|excluding|exclude|only|highest|lowest|total|average|count|sum|\d+(?:,\d{3})*(?:\.\d+)?)\b/gi,
+              '<span class="scenario-condition-highlight">$1</span>'
+            );
+          }
+
+          function mountThinkingIntoBusinessSlot() {
+            if (typeof document === 'undefined') return;
+            const slotEl = document.getElementById('thinkingBusinessSlot');
+            const thinkingEl = document.getElementById('thinking');
+            if (slotEl && thinkingEl && thinkingEl.parentElement !== slotEl && typeof slotEl.appendChild === 'function') {
+              slotEl.appendChild(thinkingEl);
+            }
+            const btnSlotEl = document.getElementById('thinkingInlineActionsSlot');
+            const checkBtnEl = document.getElementById('checkThinkingBtn');
+            if (btnSlotEl && checkBtnEl && checkBtnEl.parentElement !== btnSlotEl && typeof btnSlotEl.appendChild === 'function') {
+              btnSlotEl.appendChild(checkBtnEl);
+            }
+            const metaEl = document.getElementById('meta');
+            const qnoEl = document.getElementById('qno');
+            if (metaEl && qnoEl && metaEl.parentElement && qnoEl.parentElement !== metaEl.parentElement && typeof metaEl.parentElement.insertBefore === 'function') {
+              metaEl.parentElement.insertBefore(qnoEl, metaEl.nextSibling);
+            }
+          }
+
+          function setPracticeWorkspaceTab(tab, focusTab, options) {
+            mountThinkingIntoBusinessSlot();
+            const normalized = tab === 'schema' ? 'schema' : 'business';
+            const previousTab = activePracticeTab;
+            const isInstant = Boolean(options && options.instant);
+            const isTabChange = previousTab !== normalized;
+            const isBusiness = normalized === 'business';
+            const btnBusiness = document.getElementById('practiceTabBusiness');
+            const btnSchema = document.getElementById('practiceTabSchema');
+            const panelBusiness = document.getElementById('practicePanelBusiness');
+            const panelSchema = document.getElementById('practicePanelSchema');
+            const winEl = document.getElementById('practiceTabbedWindow');
+            const stackEl = document.getElementById('practiceTabPanelsStack');
+
+            let startHeight = 0;
+            if (isTabChange) {
+              if (previousTab === 'business') {
+                savePanelScroll('business', panelBusiness);
+              } else {
+                savePanelScroll('schema', panelSchema);
+              }
+              if (!isInstant && stackEl && typeof stackEl.getBoundingClientRect === 'function') {
+                startHeight = stackEl.getBoundingClientRect().height || 0;
+              }
+            }
+
+            cleanupTabHeightTransition(stackEl, winEl, panelBusiness, panelSchema);
+            activePracticeTab = normalized;
+
+            if (btnBusiness) {
+              btnBusiness.classList.toggle('active', isBusiness);
+              btnBusiness.setAttribute('aria-selected', isBusiness ? 'true' : 'false');
+              btnBusiness.tabIndex = isBusiness ? 0 : -1;
+              if (focusTab && isBusiness) btnBusiness.focus();
+            }
+            if (btnSchema) {
+              btnSchema.classList.toggle('active', !isBusiness);
+              btnSchema.setAttribute('aria-selected', !isBusiness ? 'true' : 'false');
+              btnSchema.tabIndex = !isBusiness ? 0 : -1;
+              if (focusTab && !isBusiness) btnSchema.focus();
+            }
+            if (panelBusiness) {
+              panelBusiness.hidden = !isBusiness;
+              panelBusiness.setAttribute('aria-hidden', isBusiness ? 'false' : 'true');
+              panelBusiness.setAttribute('data-panel-active', isBusiness ? 'true' : 'false');
+              if (typeof panelBusiness.toggleAttribute === 'function') {
+                panelBusiness.toggleAttribute('inert', !isBusiness);
+              }
+            }
+            if (panelSchema) {
+              panelSchema.hidden = isBusiness;
+              panelSchema.setAttribute('aria-hidden', !isBusiness ? 'false' : 'true');
+              panelSchema.setAttribute('data-panel-active', !isBusiness ? 'true' : 'false');
+              if (typeof panelSchema.toggleAttribute === 'function') {
+                panelSchema.toggleAttribute('inert', isBusiness);
+              }
+            }
+            if (winEl) winEl.setAttribute('data-active-tab', normalized);
+
+            const activePanel = isBusiness ? panelBusiness : panelSchema;
+            if (isTabChange) {
+              restorePanelScroll(normalized, activePanel);
+            }
+
+            const prefersReducedMotion =
+              typeof window !== 'undefined' &&
+              typeof window.matchMedia === 'function' &&
+              window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            if (isTabChange && !isInstant && !prefersReducedMotion && winEl && stackEl && activePanel && startHeight > 0) {
+              winEl.classList.add('is-animating');
+              const targetHeight = activePanel.offsetHeight || 0;
+              if (targetHeight > 0) {
+                activePanel.classList.add('panel-entering');
+                stackEl.style.height = startHeight + 'px';
+                stackEl.style.overflow = 'hidden';
+                void stackEl.offsetHeight;
+
+                const finishTransition = function () {
+                  cleanupTabHeightTransition(stackEl, winEl, panelBusiness, panelSchema);
+                };
+
+                activeTransitionEndHandler = function (ev) {
+                  if (ev && ev.target === stackEl && ev.propertyName === 'height') {
+                    finishTransition();
+                  }
+                };
+                stackEl.addEventListener('transitionend', activeTransitionEndHandler);
+
+                if (typeof requestAnimationFrame === 'function') {
+                  tabRafId = requestAnimationFrame(function () {
+                    tabRafId = null;
+                    activePanel.classList.remove('panel-entering');
+                    stackEl.style.height = targetHeight + 'px';
+                  });
+                } else {
+                  activePanel.classList.remove('panel-entering');
+                  stackEl.style.height = targetHeight + 'px';
+                }
+
+                tabAnimTimer = setTimeout(finishTransition, 240);
+              } else {
+                winEl.classList.remove('is-animating');
+              }
+            }
+          }
+
+          function handlePracticeTabKeydown(event) {
+            if (!event) return;
+            const key = event.key;
+            if (key !== 'ArrowLeft' && key !== 'ArrowRight' && key !== 'Home' && key !== 'End') return;
+            event.preventDefault();
+            if (key === 'Home') {
+              setPracticeWorkspaceTab('business', true);
+              return;
+            }
+            if (key === 'End') {
+              setPracticeWorkspaceTab('schema', true);
+              return;
+            }
+            const nextTab = activePracticeTab === 'business' ? 'schema' : 'business';
+            setPracticeWorkspaceTab(nextTab, true);
+          }
+
+          function syncSchemaPanelPresentation(schemaContainer) {
+            if (!schemaContainer) return;
+            const textFallback = schemaContainer.querySelector('.schema-text');
+            if (textFallback && !textFallback.textContent.trim()) {
+              schemaContainer.innerHTML = '<div class="schema-sample-empty" role="status">No schema or sample records available for this scenario.</div>';
+              return;
+            }
+            if (typeof window.syncInteractiveSchemaSelection === 'function') {
+              window.syncInteractiveSchemaSelection(schemaContainer);
+            }
+          }
+
+          window.setPracticeWorkspaceTab = setPracticeWorkspaceTab;
+          window.handlePracticeTabKeydown = handlePracticeTabKeydown;
+
+          const btnBusinessEl = document.getElementById('practiceTabBusiness');
+          if (btnBusinessEl) {
+            btnBusinessEl.addEventListener('click', function () { setPracticeWorkspaceTab('business', false); });
+            btnBusinessEl.addEventListener('keydown', handlePracticeTabKeydown);
+          }
+          const btnSchemaEl = document.getElementById('practiceTabSchema');
+          if (btnSchemaEl) {
+            btnSchemaEl.addEventListener('click', function () { setPracticeWorkspaceTab('schema', false); });
+            btnSchemaEl.addEventListener('keydown', handlePracticeTabKeydown);
+          }
+
+          const scenarioIdEl = document.getElementById('scenarioId');
+          if (scenarioIdEl) {
+            const textDesc = Object.getOwnPropertyDescriptor(Node.prototype, 'textContent');
+            if (textDesc && textDesc.get && textDesc.set) {
+              Object.defineProperty(scenarioIdEl, 'textContent', {
+                configurable: true,
+                get: function () {
+                  return textDesc.get.call(this);
+                },
+                set: function (val) {
+                  textDesc.set.call(this, val);
+                  const normalizedId = String(val ?? '').trim();
+                  if (normalizedId && normalizedId !== lastScenarioIdValue) {
+                    lastScenarioIdValue = normalizedId;
+                    panelScrollState.business = { top: 0, left: 0 };
+                    panelScrollState.schema = { top: 0, left: 0, tableLefts: [] };
+                    setPracticeWorkspaceTab('business', false, { instant: true });
+                  } else {
+                    setPracticeWorkspaceTab(activePracticeTab || 'business', false, { instant: true });
+                  }
+                }
+              });
+            }
+          }
+
+          const questionEl = document.getElementById('question');
+          if (questionEl) {
+            const qTextDesc = Object.getOwnPropertyDescriptor(Node.prototype, 'textContent');
+            const qHtmlDesc = Object.getOwnPropertyDescriptor(Element.prototype, 'innerHTML');
+            if (qTextDesc && qTextDesc.get && qTextDesc.set && qHtmlDesc && qHtmlDesc.set) {
+              Object.defineProperty(questionEl, 'textContent', {
+                configurable: true,
+                get: function () {
+                  return qTextDesc.get.call(this);
+                },
+                set: function (val) {
+                  qTextDesc.set.call(this, val);
+                  const raw = String(val ?? '');
+                  if (raw.trim()) {
+                    qHtmlDesc.set.call(this, formatScenarioConditionHighlights(raw));
+                  }
+                }
+              });
+            }
+          }
+
+          const schemaEl = document.getElementById('schema');
+          if (schemaEl) {
+            const htmlDesc = Object.getOwnPropertyDescriptor(Element.prototype, 'innerHTML');
+            if (htmlDesc && htmlDesc.get && htmlDesc.set) {
+              let syncing = false;
+              Object.defineProperty(schemaEl, 'innerHTML', {
+                configurable: true,
+                get: function () {
+                  return htmlDesc.get.call(this);
+                },
+                set: function (val) {
+                  htmlDesc.set.call(this, val);
+                  if (!syncing) {
+                    syncing = true;
+                    try {
+                      syncSchemaPanelPresentation(this);
+                    } finally {
+                      syncing = false;
+                    }
+                  }
+                }
+              });
+            }
+          }
+
+          if (typeof document !== 'undefined' && typeof document.addEventListener === 'function') {
+            mountThinkingIntoBusinessSlot();
+            document.addEventListener('DOMContentLoaded', mountThinkingIntoBusinessSlot);
+
+            document.addEventListener('focusin', function (ev) {
+              const target = ev && ev.target;
+              if (!target || !target.tagName) return;
+              const tag = target.tagName.toUpperCase();
+              const isTextEntry =
+                tag === 'TEXTAREA' ||
+                (tag === 'INPUT' && !/^(checkbox|radio|button|submit|reset)$/i.test(target.type || ''));
+              if (!isTextEntry) return;
+              if (typeof window !== 'undefined' && window.innerWidth <= 900) {
+                if (document.body && document.body.classList) {
+                  document.body.classList.add('keyboard-input-active');
+                }
+                if (target.id === 'thinking' && typeof target.scrollIntoView === 'function') {
+                  setTimeout(function () {
+                    try {
+                      target.scrollIntoView({ block: 'center', behavior: 'smooth' });
+                    } catch (_) {
+                      target.scrollIntoView();
+                    }
+                  }, 140);
+                }
+              }
+            });
+            document.addEventListener('focusout', function () {
+              setTimeout(function () {
+                const active = document.activeElement;
+                const tag = active && active.tagName ? active.tagName.toUpperCase() : '';
+                const stillInput =
+                  tag === 'TEXTAREA' ||
+                  (tag === 'INPUT' && !/^(checkbox|radio|button|submit|reset)$/i.test(active.type || ''));
+                if (!stillInput && document.body && document.body.classList) {
+                  document.body.classList.remove('keyboard-input-active');
+                }
+              }, 120);
+            });
+          }
+        })();
+      </script>
+    </div>
+
+    <div class="card thinking-workspace-card" id="thinkingBottomBarCard">
+      <textarea id="thinking" aria-describedby="thinkingHelperText" maxlength="8000" placeholder="Explain your approach in your own words..."></textarea>
+      <script>(function(){if(typeof document!=='undefined'){var s=document.getElementById('thinkingBusinessSlot'),t=document.getElementById('thinking');if(s&&t&&typeof s.appendChild==='function')s.appendChild(t);}})();</script>
+      <div class="actions thinking-workspace-actions" style="grid-template-columns: 1fr; margin-top: 0;">
+        <button class="action primary" id="checkThinkingBtn" onclick="evaluatePlan()">Check my thinking</button>
+      </div>
+      <div id="feedback" class="feedback" role="status" aria-live="polite" data-has-result="false">
+        <div class="feedback-score-row">
+          <div class="score-ring" id="scoreRing" aria-hidden="true">
+            <div class="score-ring-inner">
+              <span class="score-ring-num" id="scoreNum">0</span>
+              <span class="score-ring-denom">/10</span>
+            </div>
+          </div>
+          <div class="feedback-score-copy">
+            <div class="score" id="score"></div>
+            <p id="assessmentMessage" style="font-size:13.5px;margin:6px 0 0;line-height:1.5;"></p>
+          </div>
+        </div>
+      </div>
+      <div id="howToThinkBox" hidden></div>
+    </div>
+
+    <!-- DB Fiddle Practice Section -->
+    <div class="card optional-sql-card" id="sqlSection" style="text-align: center; padding: 22px 18px; margin-top: 4px;">
+      <div id="sqlUnlockHint" class="sql-unlock-hint" role="status" aria-live="polite">
+        Complete your thinking plan (Score ≥ 7/10) or copy the PostgreSQL package below to practice in DB Fiddle.
+      </div>
+      <div style="display: flex; justify-content: center; align-items: center;">
+        <button class="action secondary" id="copyFiddleBtn" onclick="copySchemaAndOpenFiddle()" style="font-size: 14px; font-weight: 700; padding: 10px 22px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; gap: 8px;">
+          <span style="font-size: 16px;">📋</span>
+          <span>Copy Schema &amp; Open DB Fiddle</span>
+        </button>
+      </div>
+      <div class="generated-sql-panel" id="generatedSqlPanel" hidden>
+        <div style="font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.7px; color: var(--accent-cyan);">Reference PostgreSQL Query</div>
+        <pre class="generated-sql-pre"><code id="generatedSqlCode"></code></pre>
+      </div>
+      <div id="fiddleCopyConfirmation" class="small" role="status" aria-live="polite" style="margin-top: 10px; color: #5eead4; font-weight: 700; min-height: 18px;"></div>
+    </div>
+
+    <!-- Empty Answer Warning Dialog (Check My Thinking) -->
+    <div id="emptyThinkingModal" class="modal-backdrop empty-thinking-modal-backdrop" hidden onclick="if(event.target===this)closeEmptyThinkingModal()">
+      <div id="emptyThinkingDialog" class="modal-dialog empty-thinking-modal-dialog" role="alertdialog" aria-modal="true" aria-labelledby="emptyThinkingModalTitle" aria-describedby="emptyThinkingModalMessage" tabindex="-1">
+        <div class="empty-thinking-icon-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+            <line x1="12" y1="9" x2="12" y2="13"></line>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+        </div>
+        <h3 id="emptyThinkingModalTitle" class="empty-thinking-modal-title">Thinking Required</h3>
+        <p id="emptyThinkingModalMessage" class="empty-thinking-modal-message">Please enter your thinking before checking your score.</p>
+        <div class="empty-thinking-modal-actions">
+          <button type="button" class="action primary empty-thinking-ok-btn" id="emptyThinkingOkBtn" onclick="closeEmptyThinkingModal()">OK</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer">
+    <div>Crack SQL • 420 exercises • Think → Write → Verify</div>
+    <div class="d2d-watermark" aria-label="Powered by D2D">
+      <span class="wm-powered">Powered by</span>
+      <span class="wm-brand">D2D</span>
+    </div>
+  </div>
+</section>
+
+<!-- Dedicated Progress Screen -->
+<section id="progressScreen" class="screen">
+  <div class="progress-container">
+    <div class="header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 22px;">
+      <div style="text-align: left;">
+        <h1 style="margin: 0; font-size: 26px; font-weight: 900; letter-spacing: -0.4px;">Progress</h1>
+        <div class="sub" id="progressTrackSubtitle">4 Core Domains Track</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div class="notifications-container" id="progressNotificationsContainer">
+          <button class="notification-avatar-btn" onclick="toggleNotificationsDropdown(event)" aria-haspopup="true" aria-expanded="false" title="Notifications">
+            <span class="notification-icon">🔔</span>
+            <span class="notification-badge" style="display:none;">0</span>
+          </button>
+        </div>
+        <div class="profile-container" id="progressProfileContainer">
+          <button class="profile-avatar-btn" onclick="toggleProfileDropdown(event)" aria-haspopup="true" aria-expanded="false" title="User Profile">
+            <span class="profile-avatar-content">👤</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4 Core Metric Items -->
+    <div class="progress-metrics-grid">
+      <div class="progress-metric-card">
+        <div class="metric-val" id="progressTotalQuestions">0</div>
+        <div class="metric-label">Total Questions</div>
+      </div>
+      <div class="progress-metric-card">
+        <div class="metric-val" id="progressCompletedQuestions">0</div>
+        <div class="metric-label">Questions Completed</div>
+      </div>
+      <div class="progress-metric-card">
+        <div class="metric-val" id="progressCompletionPct">0%</div>
+        <div class="metric-label">Completion Percentage</div>
+      </div>
+      <div class="progress-metric-card">
+        <div class="metric-val" id="progressAvgThinkingScore">0.0 / 10</div>
+        <div class="metric-label">Average Thinking Score</div>
+      </div>
+    </div>
+
+    <!-- ONE Single Compact Card: Domain-Wise Completed Questions -->
+    <div class="domain-summary-card" id="progressDomainCard" style="margin-top: 14px;">
+      <h2 style="font-size: 16px; font-weight: 800; text-align: center; margin: 0 0 16px; color: var(--ink);">Domain-Wise Completed Questions</h2>
+      <div class="domain-chart-flex" id="domainChartContent">
+        <!-- Rendered dynamically via renderProgressScreen() -->
+      </div>
+    </div>
+
+    <!-- My Certificates Section (Clean Compact Clickable Card) -->
+    <div class="domain-summary-card cert-compact-card" id="progressCertificatesCard" onclick="openAllCertificatesModal()" style="margin-top: 14px; cursor: pointer;">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <span style="font-size: 24px;">🏆</span>
+          <div>
+            <h2 style="font-size: 16px; font-weight: 800; margin: 0; color: var(--ink);">
+              My Certificates of Completion
+            </h2>
+            <div style="font-size: 12.5px; color: var(--muted); margin-top: 2px;">
+              7 Industry Domains × 3 Skill Levels • Tap to view all 21 credentials &amp; downloads
+            </div>
+          </div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <span id="earnedCertificatesBadge" style="font-size: 12px; font-weight: 800; color: #c4b5fd; background: rgba(139, 92, 246, 0.18); padding: 4px 12px; border-radius: 999px; border: 1px solid rgba(139, 92, 246, 0.42);">
+            0 / 21 Earned
+          </span>
+          <span style="font-size: 16px; color: var(--accent-cyan); font-weight: 800;">→</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div>Crack SQL • Think → Write → Verify</div>
+    <div class="d2d-watermark" aria-label="Powered by D2D">
+      <span class="wm-powered">Powered by</span>
+      <span class="wm-brand">D2D</span>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<!-- Bottom Floating Navigation -->
+<nav class="bottom-nav" id="bottomNav">
+  <button class="nav-item active" id="navHome" onclick="showScreen('home')">
+    <span class="nav-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: block;"><circle cx="12" cy="12" r="10" /><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" /></svg></span>
+    <span class="nav-label">Explore</span>
+  </button>
+  <button class="nav-item" id="navPractice" onclick="startPracticeSession()">
+    <span class="nav-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: block;"><circle cx="12" cy="12" r="10" /><polygon points="10 8 16 12 10 16 10 8" /></svg></span>
+    <span class="nav-label">Practice</span>
+  </button>
+  <button class="nav-item" id="navProgress" onclick="showScreen('progress')">
+    <span class="nav-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: block;"><line x1="18" y1="20" x2="18" y2="10" /><line x1="12" y1="20" x2="12" y2="4" /><line x1="6" y1="20" x2="6" y2="14" /></svg></span>
+    <span class="nav-label">Progress</span>
+  </button>
+  <button class="nav-item" id="navProfile" onclick="openProfileModal()">
+    <span class="nav-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: block;"><circle cx="12" cy="12" r="10" /><circle cx="12" cy="10" r="3" /><path d="M7 20.662V19a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v1.662" /></svg></span>
+    <span class="nav-label">Profile</span>
+  </button>
+</nav>
+
+</body>
+</html>

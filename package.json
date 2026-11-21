@@ -1,0 +1,23 @@
+{
+  "name": "think-and-crack-sql",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node server.js",
+    "build": "node copy-vendor.js && node build-dist.js && node verify-dist.js",
+    "start": "node server.js",
+    "lint": "node -e \"const fs=require('fs'),cp=require('child_process'),files=['server.js','server/thinking-engine-3.js','copy-vendor.js','build-dist.js','verify-dist.js','sw.js',...fs.readdirSync('js').filter(f=>f.endsWith('.js')||f.endsWith('.mjs')).map(f=>'js/'+f)];for(const f of files){const r=cp.spawnSync(process.execPath,['--check',f],{stdio:'inherit'});if(r.status!==0)process.exit(r.status||1);}\"",
+    "test": "node --test tests/*.test.js",
+    "test:e2e": "npm run build && playwright test"
+  },
+  "packageManager": "pnpm@10.34.5",
+  "dependencies": {
+    "@electric-sql/pglite": "^0.5.8",
+    "@google/genai": "^2.32.0",
+    "express": "^5.2.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.63.0",
+    "supabase": "^2.119.0"
+  }
+}
