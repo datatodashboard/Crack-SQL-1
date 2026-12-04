@@ -442,6 +442,8 @@ const ALLOWED_ROOT_FILES = [
   'index.html',
   'styles.css',
   'admin.html',
+  'privacy.html',
+  'verify.html',
   'manifest.json',
   'sw.js',
   'apple-touch-icon.png',
@@ -466,6 +468,10 @@ ALLOWED_ROOT_FILES.forEach(fileName => {
 // Explicit navigation routes
 app.get(['/', '/index.html'], (req, res) => {
   return sendPossiblyCompressedFile(req, res, path.join(__dirname, 'index.html'), 'no-cache, must-revalidate');
+});
+
+app.get(['/privacy', '/privacy/', '/privacy.html'], (req, res) => {
+  return sendPossiblyCompressedFile(req, res, path.join(__dirname, 'privacy.html'), 'no-cache, must-revalidate');
 });
 
 app.get(['/admin', '/admin.html'], (req, res) => {

@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Privacy Policy — Crack SQL (Data to Dashboard)</title>
+  <meta name="description" content="Privacy Policy for Crack SQL – Think &amp; Crack SQL by Data to Dashboard (D2D). Learn how Google Sign-In, learner profiles, SQL practice data, progress, and certificates are handled." />
+  <meta name="theme-color" content="#0a0f1d" />
+  <link rel="canonical" href="https://crack-sql.ai.studio/privacy" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #070b18;
+      --bg-navy: #0b1226;
+      --surface-card: rgba(15, 23, 42, 0.84);
+      --surface-elevated: rgba(21, 36, 62, 0.9);
+      --ink: #f5f8ff;
+      --ink-secondary: #dbe7f8;
+      --muted: #a4b5d2;
+      --accent-cyan: #22d3ee;
+      --accent-blue: #3b82f6;
+      --border-subtle: rgba(0, 229, 255, 0.22);
+      --line: rgba(255, 255, 255, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      overflow-x: hidden;
+      width: 100%;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-deep);
+      background-image:
+        radial-gradient(circle at 16% 10%, rgba(56, 189, 248, 0.14) 0%, transparent 40%),
+        radial-gradient(circle at 84% 14%, rgba(139, 92, 246, 0.13) 0%, transparent 42%),
+        linear-gradient(180deg, var(--bg-deep) 0%, var(--bg-navy) 55%, #060a16 100%);
+      background-attachment: fixed;
+      color: var(--ink);
+      line-height: 1.68;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .site-header {
+      background: rgba(11, 18, 38, 0.86);
+      border-bottom: 1px solid var(--line);
+      padding: max(12px, env(safe-area-inset-top, 12px)) 20px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: inherit;
+      min-height: 44px;
+    }
+
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      color: var(--ink);
+    }
+
+    .brand-sub {
+      font-size: 11.5px;
+      color: var(--accent-cyan);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-weight: 700;
+    }
+
+    .back-link {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--accent-cyan);
+      text-decoration: none;
+      min-height: 40px;
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(34, 211, 238, 0.32);
+      background: rgba(16, 29, 53, 0.72);
+      transition: background-color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .back-link:hover,
+    .back-link:focus-visible {
+      background: rgba(34, 211, 238, 0.12);
+      border-color: var(--accent-cyan);
+      outline: none;
+    }
+
+    .policy-main {
+      max-width: 880px;
+      width: 100%;
+      margin: 28px auto 40px;
+      padding: 0 16px;
+      flex: 1;
+    }
+
+    .policy-card {
+      background: linear-gradient(165deg, var(--surface-elevated) 0%, var(--surface-card) 100%);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      box-shadow: 0 20px 50px rgba(2, 6, 23, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+      padding: 32px 30px;
+    }
+
+    .policy-kicker {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: var(--accent-cyan);
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-size: clamp(1.65rem, 4vw, 2.1rem);
+      font-weight: 900;
+      letter-spacing: -0.4px;
+      color: var(--ink);
+      margin-bottom: 10px;
+      line-height: 1.25;
+    }
+
+    .policy-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 20px;
+      font-size: 13px;
+      color: var(--muted);
+      padding-bottom: 20px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .policy-meta strong {
+      color: var(--ink-secondary);
+    }
+
+    .policy-section {
+      margin-bottom: 26px;
+    }
+
+    .policy-section:last-child {
+      margin-bottom: 0;
+    }
+
+    h2 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 10px;
+      padding-top: 4px;
+      letter-spacing: -0.2px;
+    }
+
+    h3 {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--accent-cyan);
+      margin: 14px 0 6px;
+    }
+
+    p {
+      font-size: 14.5px;
+      color: var(--ink-secondary);
+      margin-bottom: 10px;
+    }
+
+    ul {
+      margin: 8px 0 12px 20px;
+      color: var(--ink-secondary);
+      font-size: 14.5px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    a {
+      color: var(--accent-cyan);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    a:hover {
+      color: #67e8f9;
+    }
+
+    .highlight-box {
+      background: rgba(8, 15, 34, 0.72);
+      border: 1px solid rgba(34, 211, 238, 0.28);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin: 12px 0 14px;
+    }
+
+    .highlight-box p:last-child,
+    .highlight-box ul:last-child {
+      margin-bottom: 0;
+    }
+
+    .contact-card {
+      background: rgba(8, 15, 34, 0.78);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-top: 10px;
+    }
+
+    .contact-card p {
+      margin-bottom: 6px;
+    }
+
+    .contact-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .site-footer {
+      text-align: center;
+      padding: 20px 16px max(24px, calc(16px + env(safe-area-inset-bottom, 0px)));
+      font-size: 12.5px;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+      background: rgba(11, 18, 38, 0.84);
+    }
+
+    @media (max-width: 600px) {
+      .policy-card {
+        padding: 22px 18px;
+        border-radius: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a href="/" class="brand-link">
+      <img src="/icon-512.png" alt="Crack SQL Logo" class="brand-logo" width="38" height="38" />
+      <div>
+        <div class="brand-name">Crack SQL</div>
+        <div class="brand-sub">Data to Dashboard (D2D)</div>
+      </div>
+    </a>
+    <a href="/" class="back-link">← Back to Crack SQL</a>
+  </header>
+
+  <main class="policy-main">
+    <article class="policy-card">
+      <div class="policy-kicker">Legal &amp; Data Protection</div>
+      <h1>Privacy Policy</h1>
+      <div class="policy-meta">
+        <span><strong>Application:</strong> Crack SQL – Think &amp; Crack SQL</span>
+        <span><strong>Brand / Owner:</strong> Data to Dashboard (D2D)</span>
+        <span><strong>Website:</strong> <a href="https://crack-sql.ai.studio/">https://crack-sql.ai.studio/</a></span>
+        <span><strong>Last Updated:</strong> December 4, 2026</span>
+      </div>
+
+      <section class="policy-section" id="introduction">
+        <h2>1. Introduction and Application Ownership</h2>
+        <p>
+          This Privacy Policy explains how <strong>Data to Dashboard (D2D)</strong> ("we", "our", or "us") collects, uses, stores, and protects personal information when you use <strong>Crack SQL – Think &amp; Crack SQL</strong> ("Crack SQL" or the "Application"), available at <a href="https://crack-sql.ai.studio/">https://crack-sql.ai.studio/</a>.
+        </p>
+        <p>
+          Crack SQL is an interactive SQL thinking and PostgreSQL practice web application designed to help learners analyze business scenarios, document their reasoning, practice SQL queries, track learning progress, and earn scenario-based certificates of completion.
+        </p>
+      </section>
+
+      <section class="policy-section" id="google-sign-in">
+        <h2>2. Information Collected Through Google Sign-In</h2>
+        <p>
+          Crack SQL offers optional authentication through <strong>Google Sign-In</strong> (OAuth 2.0) powered by Supabase Authentication. You may browse the homepage or try limited practice sessions without signing in, and you may sign in with Google to save progress across devices, unlock full access, participate in contests, or claim certificates.
+        </p>
+        <div class="highlight-box">
+          <h3>Google User Data Accessed</h3>
+          <p>When you sign in with Google, Crack SQL requests only standard basic Google account identity information:</p>
+          <ul>
+            <li><strong>Email address</strong> associated with your Google account</li>
+            <li><strong>Basic profile name</strong> (full name / display name)</li>
+            <li><strong>Profile picture URL</strong> (avatar image, if available on your Google profile)</li>
+            <li><strong>Unique account identifier</strong> used by Google and Supabase Auth to link your login session</li>
+          </ul>
+          <h3>What Google Data Crack SQL Does NOT Request</h3>
+          <p>
+            Crack SQL does <strong>not</strong> request access to, read, modify, or store learners' Gmail messages, Google Drive files, Google Calendar events, Google Contacts, YouTube data, or any other sensitive or restricted Google Workspace user data.
+          </p>
+        </div>
+        <h3>How Google User Data Is Used, Stored, and Shared</h3>
+        <ul>
+          <li><strong>Use:</strong> Your Google account information is used strictly to authenticate you, create and maintain your Crack SQL learner profile, display your name/avatar/email within the Application, link your learning progress, scores, payments, contest entries, and certificates to your account, and synchronize progress across your devices.</li>
+          <li><strong>Storage:</strong> Authentication records and your email address are stored securely in our Supabase Authentication and PostgreSQL database (<code>auth.users</code> and <code>public.profiles</code>).</li>
+          <li><strong>Sharing:</strong> We do <strong>not</strong> sell, rent, or transfer Google user data to third-party advertisers, data brokers, or unrelated parties. Google user data is processed only by essential infrastructure providers required to operate the Application (described in Section 9 below), or where required by applicable law.</li>
+        </ul>
+      </section>
+
+      <section class="policy-section" id="learner-profiles">
+        <h2>3. Learner Profiles and Account Information</h2>
+        <p>
+          After signing in with Google, Crack SQL maintains a learner profile in our database (<code>public.profiles</code>). In addition to your Google email address, the Application collects and stores the following profile details that you provide:
+        </p>
+        <ul>
+          <li><strong>Username / Display Name:</strong> A learner-chosen English-letter name used in the app interface, feedback submissions, and issued certificates (also cached locally in your browser so it loads quickly).</li>
+          <li><strong>Mobile Number:</strong> Your 10-digit Indian mobile number (stored in <code>+91</code> format), entered during profile completion and editable at any time in Profile Settings.</li>
+          <li><strong>Optional WhatsApp Updates Consent:</strong> An optional, unchecked-by-default preference recording whether you opt in to receive Crack SQL updates on WhatsApp, along with the timestamp of consent. You can enable or withdraw this consent at any time in Profile Settings.</li>
+          <li><strong>Account Status Metadata:</strong> Account creation date, last active timestamp, completed scenario count, contest eligibility status, and optional paid-unlock status.</li>
+        </ul>
+      </section>
+
+      <section class="policy-section" id="practice-submissions">
+        <h2>4. SQL Practice Submissions and Thinking Evaluations</h2>
+        <p>When you practice scenarios or participate in contests on Crack SQL, the Application processes and stores:</p>
+        <ul>
+          <li><strong>Thinking Plans &amp; Reasoning Responses:</strong> Written natural-language explanations you submit for business scenarios, sent to the Crack SQL backend (<code>/api/evaluate-thinking</code> and <code>/api/progress/complete</code>) to calculate your Thinking Score and provide structured feedback.</li>
+          <li><strong>AI-Assisted Rubric Evaluation (Select Scenarios):</strong> For pilot scenarios evaluated by Thinking Engine 3.0, your submitted thinking response text (along with the business scenario and rubric criteria) is sent server-side to Google's Gemini API solely to generate your rubric score and feedback. Your email address and mobile number are not included in the evaluation prompt. Other scenarios are evaluated using deterministic rule-based rubric logic.</li>
+          <li><strong>SQL Queries &amp; Local In-Browser Execution:</strong> SQL query drafts you write are saved with your scenario progress. In-browser PostgreSQL execution runs locally inside your browser using WebAssembly (PGlite) without sending query execution data to an external database server. If you choose "Copy Schema &amp; Open DB Fiddle", the schema is copied to your clipboard and DB Fiddle opens as an independent third-party website.</li>
+          <li><strong>Question &amp; Level Feedback:</strong> Emoji ratings and written comments you submit after completing questions or levels (stored in <code>public.question_feedback</code> and cached locally).</li>
+          <li><strong>Contest Submissions (Optional):</strong> If you register for and enter a contest, your registration, rules agreement, draft and final contest responses, timing metadata, and evaluation scores/ranks are stored in Supabase.</li>
+        </ul>
+      </section>
+
+      <section class="policy-section" id="scores-certificates">
+        <h2>5. Scores, Progress, Achievements, and Certificates</h2>
+        <p>Crack SQL tracks and stores your learning milestones so you can measure improvement and verify completed levels:</p>
+        <ul>
+          <li><strong>Progress &amp; Scores:</strong> Attempt counts, Thinking Scores, per-scenario feedback, completion timestamps, domain/level progression, and unlocked levels are stored in browser storage and (when signed in) synced to Supabase (<code>public.learning_progress</code> and <code>public.progress</code>).</li>
+          <li><strong>Certificates of Completion:</strong> When you complete all 20 scenarios in a domain and skill level and claim a certificate, Crack SQL issues an immutable certificate record (<code>public.certificates</code>) storing your recipient name, domain, skill level, course title, completion date, and a unique Credential ID (for example, <code>D2D-CSQL-BEG-2026-XXXXXX</code>).</li>
+          <li><strong>Public Credential Verification:</strong> Anyone who has your unique Credential ID can verify the authenticity of your certificate on Crack SQL's public verification page (<code>verify.html</code>), which displays the recipient name, course title, domain, skill level, completion date, and Credential ID. Your email address and mobile number are never displayed on certificates or public verification pages.</li>
+          <li><strong>Optional Social Sharing:</strong> Downloading certificate artwork or sharing achievements to LinkedIn or Instagram is initiated solely by you.</li>
+        </ul>
+      </section>
+
+      <section class="policy-section" id="how-we-use">
+        <h2>6. How Collected Information Is Used</h2>
+        <p>We use collected information strictly to operate, maintain, and improve Crack SQL:</p>
+        <ul>
+          <li>To authenticate your account via Google Sign-In and maintain active login sessions.</li>
+          <li>To evaluate your SQL thinking plans, display personalized feedback, and track your learning progress across domains and skill levels.</li>
+          <li>To synchronize your saved progress, profile settings, and earned certificates across devices.</li>
+          <li>To issue and publicly verify authentic Certificates of Completion.</li>
+          <li>To process optional premium course unlocks (₹49) or optional contest entry fees, verify payment status, and prevent duplicate or unauthorized transactions.</li>
+          <li>To manage contest registrations, submissions, rankings, and in-app notifications.</li>
+          <li>To send WhatsApp updates <strong>only</strong> if you explicitly opt in, and to respond to support or privacy inquiries sent to us.</li>
+          <li>To analyze aggregated learner feedback (such as difficulty ratings) to improve scenario clarity and educational quality.</li>
+        </ul>
+      </section>
+
+      <section class="policy-section" id="supabase-storage">
+        <h2>7. Supabase Authentication and Data Storage</h2>
+        <p>
+          Crack SQL uses <strong>Supabase</strong> as its authentication broker, PostgreSQL database provider, serverless Edge Functions runtime, and media storage host (for scenario briefing videos).
+        </p>
+        <ul>
+          <li>When you sign in with Google, Supabase Auth handles the OAuth handshake with Google and issues a secure session token for your browser.</li>
+          <li>Your profile, synced learning progress, scenario completions, feedback, optional payment records, contest records, and earned certificates are stored in our Supabase-hosted PostgreSQL database protected by Row-Level Security (RLS) policies.</li>
+          <li>If you practice in temporary non-signed-in mode without logging in, your temporary practice state is kept only in your browser's <code>sessionStorage</code> and is not written to Supabase.</li>
+        </ul>
+      </section>
+
+      <section class="policy-section" id="cookies-sessions">
+        <h2>8. Cookies, Browser Storage, and Login Sessions</h2>
+        <p>Crack SQL relies on essential browser storage and session mechanisms to function properly:</p>
+        <ul>
+          <li><strong>Authentication Sessions:</strong> Supabase Auth stores session tokens in browser storage (and uses standard OAuth flow cookies/redirects during Google Sign-In) so you stay signed in across page reloads.</li>
+          <li><strong>Local Storage (<code>localStorage</code>):</strong> Stores cached learning progress (<code>crackSqlProgress:v2:...</code>), cached username, local feedback history, notification read/claimed states, and offline certificate cache so the Application remains fast and resilient.</li>
+          <li><strong>Session Storage (<code>sessionStorage</code>):</strong> Stores temporary non-signed-in practice state and post-login navigation intent during OAuth redirects.</li>
+          <li><strong>Offline Asset Cache:</strong> A Service Worker caches static application files (such as stylesheets, icons, and the local PGlite WebAssembly engine) for faster loading and offline resilience.</li>
+          <li><strong>No Advertising Cookies:</strong> Crack SQL does <strong>not</strong> use third-party advertising cookies, behavioral ad networks, or cross-site tracking pixels.</li>
+        </ul>
+      </section>
+
+      <section class="policy-section" id="third-party-providers">
+        <h2>9. Third-Party Service Providers</h2>
+        <p>Crack SQL integrates with the following third-party services solely to deliver core functionality:</p>
+        <ul>
+          <li><strong>Google (Google Sign-In / OAuth, Google Fonts, and Gemini API):</strong> Provides Google account sign-in, loads web fonts (<code>fonts.googleapis.com</code> / <code>fonts.gstatic.com</code>), and processes Thinking Engine 3.0 scenario thinking evaluations on the server via the Gemini API.</li>
+          <li><strong>Supabase:</strong> Provides user authentication, PostgreSQL database hosting, Row-Level Security enforcement, payment-verification Edge Functions, and scenario video hosting.</li>
+          <li><strong>Razorpay (Optional Payments Only):</strong> If you choose to purchase the optional ₹49 course unlock or pay a contest entry fee, payment checkout and verification are processed by Razorpay. We send order metadata (amount, currency, user ID, email, and purpose) to create and verify the payment order. Crack SQL does <strong>not</strong> collect or store your full credit/debit card numbers, CVV, or banking passwords.</li>
+          <li><strong>jsDelivr CDN:</strong> Serves the Supabase JavaScript client library in the browser.</li>
+          <li><strong>Application Hosting Infrastructure:</strong> Hosts and delivers the Crack SQL web application and backend API endpoints.</li>
+          <li><strong>External User-Initiated Services:</strong> If you choose to open external links such as DB Fiddle, LinkedIn, or Instagram, or opt into WhatsApp updates, your interaction with those platforms is governed by their respective privacy policies.</li>
+        </ul>
+      </section>
+
+      <section class="policy-section" id="data-security">
+        <h2>10. Data Security</h2>
+        <p>We apply practical technical and access controls to safeguard learner data:</p>
+        <ul>
+          <li>All traffic between your browser, Crack SQL servers, Google OAuth, Supabase, and Razorpay is encrypted in transit over HTTPS/TLS.</li>
+          <li>Database tables use PostgreSQL Row-Level Security (RLS) so authenticated learners can access only their own private profile, progress, payment, and contest records, while administrative actions require verified administrator authorization.</li>
+          <li>Sensitive payment verification signatures and privileged account flags (such as paid unlock status and administrator permissions) are validated server-side and protected by database triggers.</li>
+        </ul>
+        <p>
+          While we work to protect your personal information using reasonable safeguards, no method of transmission over the internet or electronic storage is completely infallible.
+        </p>
+      </section>
+
+      <section class="policy-section" id="retention-deletion">
+        <h2>11. Data Retention and Deletion</h2>
+        <p>
+          We retain your account profile, synced learning progress, thinking evaluations, feedback, and issued certificates for as long as your account remains active or as necessary to provide Crack SQL services, preserve verifiable completion credentials, and comply with applicable legal or financial record-keeping obligations (such as payment transaction references).
+        </p>
+        <p>
+          <strong>Requesting Account or Data Deletion:</strong> Because Crack SQL does not currently provide an automated self-service account deletion button inside the app, you may request deletion of your account and associated personal data at any time by emailing <a href="mailto:datatodashboard2@gmail.com">datatodashboard2@gmail.com</a> from your registered email address (with the subject line "Crack SQL Data Deletion Request"). Upon verifying your request, we will delete or anonymize your personal profile and learning data, subject to any payment or legal records we are required to retain.
+        </p>
+        <p>
+          You can also clear data stored locally on your device at any time by clearing your browser's site data/localStorage for <code>crack-sql.ai.studio</code>.
+        </p>
+      </section>
+
+      <section class="policy-section" id="user-rights">
+        <h2>12. User Privacy Rights</h2>
+        <p>Depending on your location and applicable data protection laws, you have the right to:</p>
+        <ul>
+          <li><strong>Access Your Data:</strong> View your profile, progress, and earned certificates directly inside Crack SQL, or request a copy of the personal data we hold about you by emailing us.</li>
+          <li><strong>Correct or Update Information:</strong> Update your username, mobile number, and WhatsApp consent preferences at any time via Profile Settings inside the Application.</li>
+          <li><strong>Withdraw Consent:</strong> Withdraw consent for WhatsApp updates at any time in Profile Settings or by contacting us.</li>
+          <li><strong>Revoke Google Access:</strong> Revoke Crack SQL's Google Sign-In permissions at any time through your Google Account security settings (<a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer">myaccount.google.com/permissions</a>).</li>
+          <li><strong>Request Deletion:</strong> Request deletion of your account and personal data by contacting <a href="mailto:datatodashboard2@gmail.com">datatodashboard2@gmail.com</a>.</li>
+        </ul>
+      </section>
+
+      <section class="policy-section" id="changes">
+        <h2>13. Changes to This Privacy Policy</h2>
+        <p>
+          We may update this Privacy Policy periodically to reflect improvements to Crack SQL, changes in our data practices, or updated legal and platform requirements. Any revisions will be posted on this page (<a href="https://crack-sql.ai.studio/privacy">https://crack-sql.ai.studio/privacy</a>) with an updated "Last Updated" date. Continued use of Crack SQL after changes are posted indicates your acknowledgment of the revised policy.
+        </p>
+      </section>
+
+      <section class="policy-section" id="contact">
+        <h2>14. Contact Information</h2>
+        <p>
+          If you have any questions about this Privacy Policy, how your Google user data is handled, or if you wish to exercise your privacy rights (including data access, correction, or deletion requests), please contact us:
+        </p>
+        <div class="contact-card">
+          <p><strong>Application:</strong> Crack SQL – Think &amp; Crack SQL</p>
+          <p><strong>Brand / Data Controller:</strong> Data to Dashboard (D2D)</p>
+          <p><strong>Email:</strong> <a href="mailto:datatodashboard2@gmail.com">datatodashboard2@gmail.com</a></p>
+          <p><strong>Website:</strong> <a href="https://crack-sql.ai.studio/">https://crack-sql.ai.studio/</a></p>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div>Data to Dashboard (D2D) • Crack SQL – Think &amp; Crack SQL</div>
+    <div style="margin-top: 4px;">
+      <a href="/">Home</a> &nbsp;•&nbsp; <a href="/privacy">Privacy Policy</a> &nbsp;•&nbsp; <a href="mailto:datatodashboard2@gmail.com">datatodashboard2@gmail.com</a>
+    </div>
+  </footer>
+</body>
+</html>

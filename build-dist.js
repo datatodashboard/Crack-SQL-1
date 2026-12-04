@@ -17,6 +17,7 @@ fs.mkdirSync(distDir, { recursive: true });
 const topLevelFiles = [
   'index.html',
   'admin.html',
+  'privacy.html',
   'verify.html',
   'styles.css',
   'sw.js',

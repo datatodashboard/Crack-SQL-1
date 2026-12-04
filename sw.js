@@ -62,7 +62,11 @@ self.addEventListener('fetch', event => {
     if (isNavigation) {
       const targetShell = url.pathname.startsWith('/admin')
         ? new URL('admin.html', ROOT).href
-        : new URL('index.html', ROOT).href;
+        : url.pathname.startsWith('/privacy')
+          ? new URL('privacy.html', ROOT).href
+          : url.pathname.startsWith('/verify')
+            ? new URL('verify.html', ROOT).href
+            : new URL('index.html', ROOT).href;
       try {
         const netResp = await fetch(req);
         if (netResp && netResp.ok) {
