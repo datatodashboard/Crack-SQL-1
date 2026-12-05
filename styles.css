@@ -10965,10 +10965,18 @@ body {
 }
 
 .footer-privacy-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 8px 10px;
+  white-space: nowrap;
   color: var(--game-cyan, #22d3ee);
   font-weight: 700;
   text-decoration: underline;
   text-underline-offset: 3px;
+  touch-action: manipulation;
 }
 
 .footer-privacy-link:hover,
