@@ -762,7 +762,7 @@ export function getLinkedInShareCaption({ userName, level, domain }) {
 🚀 Strengthening data engineering thinking, query planning, and problem-solving skills.
 
 Explore Crack SQL by Data To Dashboard:
-https://crack-sql-d2d.netlify.app
+https://cracksql.data2dashboard.in/
 
 #DataEngineering #SQL #PostgreSQL #DataToDashboard #CrackSQL #LifelongLearning`;
 }

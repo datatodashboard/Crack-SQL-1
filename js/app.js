@@ -1204,7 +1204,7 @@ async function copySchemaAndOpenFiddle() {
 
   if (confirmEl) {
     if (copied) {
-      confirmEl.style.color = '#5eead4';
+      confirmEl.style.color = '#0f766e';
       confirmEl.textContent = '✓ PostgreSQL package copied to clipboard! In DB Fiddle, select PostgreSQL, paste Schema + Sample Data in Schema SQL (left) and Reference Query in Query SQL (right), then click Run.';
     } else {
       confirmEl.style.color = '#dc2626';
@@ -3085,23 +3085,23 @@ function renderChooseLevelScenarios() {
     const attempted = isAttempted(s, e);
     const isCurrent = Boolean(current && current.id === s.id);
     const isLocked = !completed && totalCompleted >= 5 && !isPaidUnlocked && !isCurrentUserAdmin;
-    let statusBadge = `<span style="font-size:10.5px;font-weight:700;color:#94a3b8;background:rgba(148,163,184,0.12);padding:2px 7px;border-radius:999px;">Q${idx + 1}</span>`;
+    let statusBadge = `<span style="font-size:10.5px;font-weight:700;color:#737373;background:#f5f5f4;padding:2px 7px;border-radius:999px;">Q${idx + 1}</span>`;
     if (isLocked) {
-      statusBadge = `<span style="font-size:10.5px;font-weight:800;color:#fbbf24;background:rgba(245,158,11,0.15);padding:2px 7px;border-radius:999px;">🔒 Premium</span>`;
+      statusBadge = `<span style="font-size:10.5px;font-weight:800;color:#b45309;background:rgba(217,119,6,0.12);padding:2px 7px;border-radius:999px;">🔒 Premium</span>`;
     } else if (completed) {
-      statusBadge = `<span style="font-size:10.5px;font-weight:800;color:#34d399;background:rgba(16,185,129,0.16);padding:2px 7px;border-radius:999px;">✓ Solved</span>`;
+      statusBadge = `<span style="font-size:10.5px;font-weight:800;color:#0f766e;background:rgba(13,148,136,0.12);padding:2px 7px;border-radius:999px;">✓ Solved</span>`;
     } else if (attempted) {
-      statusBadge = `<span style="font-size:10.5px;font-weight:800;color:#38bdf8;background:rgba(56,189,248,0.15);padding:2px 7px;border-radius:999px;">In Progress</span>`;
+      statusBadge = `<span style="font-size:10.5px;font-weight:800;color:#c9492f;background:rgba(224,90,63,0.12);padding:2px 7px;border-radius:999px;">In Progress</span>`;
     }
     return `
       <button type="button"
               onclick="openScenarioFromModal('${s.id}')"
-              style="width:100%;text-align:left;background:${isCurrent ? 'rgba(34,211,238,0.14)' : 'rgba(15,23,42,0.75)'};border:1px solid ${isCurrent ? '#22d3ee' : 'rgba(56,189,248,0.2)'};border-radius:10px;padding:9px 11px;cursor:pointer;display:flex;flex-direction:column;gap:4px;color:#f8fafc;transition:border-color 0.15s ease;">
+              style="width:100%;text-align:left;background:${isCurrent ? '#fff7f5' : '#ffffff'};border:1px solid ${isCurrent ? '#e05a3f' : 'rgba(17,17,17,0.09)'};border-radius:12px;padding:9px 11px;cursor:pointer;display:flex;flex-direction:column;gap:4px;color:#111111;transition:border-color 0.15s ease;">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;">
-          <span style="font-size:11.5px;font-weight:800;color:#38bdf8;font-family:monospace;">${escapeHtml(s.id)}</span>
+          <span style="font-size:11.5px;font-weight:800;color:#e05a3f;font-family:monospace;">${escapeHtml(s.id)}</span>
           ${statusBadge}
         </div>
-        <div style="font-size:12.5px;font-weight:600;color:#e2e8f0;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">${escapeHtml(effective.question)}</div>
+        <div style="font-size:12.5px;font-weight:600;color:#111111;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">${escapeHtml(effective.question)}</div>
       </button>
     `;
   }).join('');
@@ -5971,7 +5971,7 @@ function renderSampleDataView() {
       </div>
       ${tData.rows.length > 10 ? `<div class="small muted" style="margin-top:6px;">Showing first 10 of ${tData.rows.length} rows</div>` : ''}
     ` : `
-      <div class="small muted" style="padding:14px; background:rgba(15, 23, 42, 0.55); border:1px dashed rgba(148, 163, 184, 0.25); border-radius:10px; text-align:center;">
+      <div class="small muted" style="padding:14px; background:#f5f5f4; border:1px dashed rgba(17, 17, 17, 0.15); border-radius:12px; text-align:center;">
         Click any table name above to view its sample data.
       </div>
     `}
@@ -6011,9 +6011,9 @@ function renderScenarioCatalog() {
   ].forEach(([btn, lvl]) => {
     if (!btn) return;
     const isActive = (selectedLevel === lvl);
-    btn.style.background = isActive ? 'rgba(34, 211, 238, 0.2)' : 'rgba(15, 23, 42, 0.75)';
-    btn.style.borderColor = isActive ? '#22d3ee' : 'rgba(56, 189, 248, 0.35)';
-    btn.style.color = isActive ? '#67e8f9' : '#cbd5e1';
+    btn.style.background = isActive ? '#111111' : '#ffffff';
+    btn.style.borderColor = isActive ? '#111111' : 'rgba(17, 17, 17, 0.12)';
+    btn.style.color = isActive ? '#ffffff' : '#111111';
   });
 
   let list = [];
@@ -6170,8 +6170,8 @@ function renderProgressScreen() {
         <g transform="rotate(-90 ${cx} ${cy})">
           ${paths.join('')}
         </g>
-        <text x="${cx}" y="${cy - 2}" text-anchor="middle" font-size="22" font-weight="900" fill="#f8fafc">${sumDomainCompleted}</text>
-        <text x="${cx}" y="${cy + 15}" text-anchor="middle" font-size="11" font-weight="700" fill="#94a3b8">Completed</text>
+        <text x="${cx}" y="${cy - 2}" text-anchor="middle" font-size="22" font-weight="900" fill="#111111">${sumDomainCompleted}</text>
+        <text x="${cx}" y="${cy + 15}" text-anchor="middle" font-size="11" font-weight="700" fill="#737373">Completed</text>
       `;
     }
 
@@ -6418,7 +6418,7 @@ function renderCertificatesSection() {
     } else if (isLocked) {
       cardClass = 'cert-card-item locked';
       icon = '🔒';
-      statusBadgeHtml = `<span style="font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: rgba(15, 23, 42, 0.85); color: #94a3b8; border: 1px solid rgba(148, 163, 184, 0.24);">🔒 Locked</span>`;
+      statusBadgeHtml = `<span style="font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: #f5f5f4; color: #737373; border: 1px solid rgba(17, 17, 17, 0.12);">🔒 Locked</span>`;
       if (c.level === 'Intermediate') {
         statusText = 'Complete Beginner (20/20) + Feedback to Unlock';
       } else if (c.level === 'Expert') {
@@ -6427,27 +6427,27 @@ function renderCertificatesSection() {
         statusText = 'Complete previous domain to unlock';
       }
       actions = `
-        <button class="ghost-btn-sm" style="padding:6px 12px;font-size:12px;color:#94a3b8;font-weight:700;border:1px solid rgba(148,163,184,0.24);background:rgba(9,17,34,0.75);" onclick="closeAllCertificatesModal(); practiceDomainAndLevel('${c.domain}','${c.level}')">
+        <button class="ghost-btn-sm" style="padding:6px 12px;font-size:12px;color:#737373;font-weight:700;border:1px solid rgba(17,17,17,0.12);background:#f5f5f4;" onclick="closeAllCertificatesModal(); practiceDomainAndLevel('${c.domain}','${c.level}')">
           🔒 Locked • View Requirement
         </button>
       `;
     } else if (isInProgress) {
       cardClass = 'cert-card-item in-progress';
       icon = '⚡';
-      statusBadgeHtml = `<span style="font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: rgba(212, 175, 55, 0.18); color: #fbbf24; border: 1px solid rgba(212, 175, 55, 0.42);">In Progress (${c.completedCount}/20)</span>`;
+      statusBadgeHtml = `<span style="font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: rgba(224, 90, 63, 0.12); color: #c9492f; border: 1px solid rgba(224, 90, 63, 0.28);">In Progress (${c.completedCount}/20)</span>`;
       statusText = `${c.completedCount} / 20 Scenarios Solved`;
       actions = `
-        <button class="ghost-btn-sm" style="padding:6px 12px;font-size:12px;color:#5eead4;font-weight:700;" onclick="closeAllCertificatesModal(); practiceDomainAndLevel('${c.domain}','${c.level}')">
+        <button class="ghost-btn-sm" style="padding:6px 12px;font-size:12px;color:#e05a3f;font-weight:700;" onclick="closeAllCertificatesModal(); practiceDomainAndLevel('${c.domain}','${c.level}')">
           Continue Practice →
         </button>
       `;
     } else {
       cardClass = 'cert-card-item';
       icon = '🎯';
-      statusBadgeHtml = `<span style="font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: rgba(15, 23, 42, 0.85); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.24);">Not Started (0/20)</span>`;
+      statusBadgeHtml = `<span style="font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: #f5f5f4; color: #525252; border: 1px solid rgba(17, 17, 17, 0.12);">Not Started (0/20)</span>`;
       statusText = `0 / 20 Scenarios Solved • Unlocked`;
       actions = `
-        <button class="ghost-btn-sm" style="padding:6px 12px;font-size:12px;color:#5eead4;font-weight:700;" onclick="closeAllCertificatesModal(); practiceDomainAndLevel('${c.domain}','${c.level}')">
+        <button class="ghost-btn-sm" style="padding:6px 12px;font-size:12px;color:#111111;font-weight:700;" onclick="closeAllCertificatesModal(); practiceDomainAndLevel('${c.domain}','${c.level}')">
           Start Practice →
         </button>
       `;
@@ -6684,13 +6684,13 @@ function renderAuth() {
     $('authBox').innerHTML = '<div class="auth-row" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;"><span>Signed in as <strong>'+escapeHtml(displayHandle)+'</strong>'+emailSub+premiumBadge+'</span><div style="display:flex;align-items:center;gap:8px;"><button class="linkbtn" onclick="signOut()">Sign out</button></div></div>';
   } else {
     $('authBox').innerHTML = `
-      <div class="explore-login-card" style="background: linear-gradient(135deg, rgba(16, 29, 66, 0.92) 0%, rgba(10, 19, 44, 0.95) 100%); border: 1.5px solid rgba(56, 189, 248, 0.32); border-radius: 16px; padding: 16px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 12px; box-shadow: 0 8px 24px rgba(2, 6, 23, 0.45);">
+      <div class="explore-login-card" style="background: #111111; border: 1px solid #111111; border-radius: 22px; padding: 18px 22px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 16px; box-shadow: 0 14px 32px rgba(17, 17, 17, 0.12);">
         <div>
-          <div style="font-size: 15px; font-weight: 800; color: #f8fafc;">Sign In to Save Progress &amp; Earn Certificates</div>
-          <div style="font-size: 13px; color: #94a3b8; margin-top: 2px;">Sign in with Google to save your Thinking Scores and earn SQL Certificates.</div>
+          <div style="font-size: 15.5px; font-weight: 800; color: #ffffff;">Sign In to Save Progress &amp; Earn Certificates</div>
+          <div style="font-size: 13px; color: #a3a3a3; margin-top: 2px;">Sign in with Google to save your Thinking Scores and earn SQL Certificates.</div>
         </div>
         <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
-          <button type="button" class="action primary" onclick="requestGoogleLogin({ destination: 'practice' })" style="padding: 10px 18px; font-size: 13.5px; font-weight: 800; background: linear-gradient(135deg, #06b6d4 0%, #2563eb 55%, #8b5cf6 100%); border: none; color: #ffffff; border-radius: 12px; white-space: nowrap;">
+          <button type="button" class="action primary" onclick="requestGoogleLogin({ destination: 'practice' })" style="padding: 10px 20px; font-size: 13.5px; font-weight: 700; background: #e05a3f; border: none; color: #ffffff; border-radius: 999px; white-space: nowrap;">
             Continue with Google
           </button>
         </div>

@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Terms of Service — Crack SQL (Data to Dashboard)</title>
   <meta name="description" content="Terms of Service for Crack SQL – Think &amp; Crack SQL by Data to Dashboard (D2D). Covers educational use, Google Sign-In accounts, acceptable use, and limitations of SQL feedback and scores." />
-  <meta name="theme-color" content="#0a0f1d" />
-  <link rel="canonical" href="https://crack-sql.ai.studio/terms-of-service" />
+  <meta name="theme-color" content="#e8e8e6" />
+  <link rel="canonical" href="https://cracksql.data2dashboard.in/terms-of-service" />
   <link rel="icon" type="image/x-icon" href="/favicon.ico" />
   <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -14,17 +14,17 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-deep: #070b18;
-      --bg-navy: #0b1226;
-      --surface-card: rgba(15, 23, 42, 0.84);
-      --surface-elevated: rgba(21, 36, 62, 0.9);
-      --ink: #f5f8ff;
-      --ink-secondary: #dbe7f8;
-      --muted: #a4b5d2;
-      --accent-cyan: #22d3ee;
-      --accent-blue: #3b82f6;
-      --border-subtle: rgba(0, 229, 255, 0.22);
-      --line: rgba(255, 255, 255, 0.1);
+      --bg-canvas: #e8e8e6;
+      --surface-shell: #ffffff;
+      --surface-bento: #f5f5f4;
+      --surface-white: #ffffff;
+      --ink: #111111;
+      --ink-secondary: #404040;
+      --muted: #737373;
+      --accent-coral: #e05a3f;
+      --accent-coral-hover: #c9492f;
+      --border-subtle: rgba(17, 17, 17, 0.08);
+      --line: rgba(17, 17, 17, 0.08);
     }
 
     * {
@@ -41,48 +41,64 @@
 
     body {
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg-deep);
-      background-image:
-        radial-gradient(circle at 16% 10%, rgba(56, 189, 248, 0.14) 0%, transparent 40%),
-        radial-gradient(circle at 84% 14%, rgba(139, 92, 246, 0.13) 0%, transparent 42%),
-        linear-gradient(180deg, var(--bg-deep) 0%, var(--bg-navy) 55%, #060a16 100%);
-      background-attachment: fixed;
+      background-color: var(--bg-canvas);
       color: var(--ink);
       line-height: 1.68;
       min-height: 100vh;
       min-height: 100dvh;
       display: flex;
       flex-direction: column;
+      padding: 20px 18px 36px;
+    }
+
+    .page-shell {
+      max-width: 960px;
+      width: 100%;
+      margin: 0 auto;
+      background: var(--surface-shell);
+      border: 1px solid rgba(17, 17, 17, 0.06);
+      border-radius: 30px;
+      box-shadow: 0 24px 64px rgba(17, 17, 17, 0.07);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
     }
 
     .site-header {
-      background: rgba(11, 18, 38, 0.86);
+      background: #ffffff;
       border-bottom: 1px solid var(--line);
-      padding: max(12px, env(safe-area-inset-top, 12px)) 20px 12px;
+      padding: max(18px, env(safe-area-inset-top, 18px)) 28px 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
     }
 
     .brand-link {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       text-decoration: none;
       color: inherit;
       min-height: 44px;
     }
 
-    .brand-logo {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      border: 1px solid rgba(56, 189, 248, 0.35);
+    .brand-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      background: #111111;
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 13px;
+      letter-spacing: 0.03em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       flex-shrink: 0;
+      box-shadow: 0 6px 16px rgba(17, 17, 17, 0.14);
     }
 
     .brand-name {
@@ -94,7 +110,7 @@
 
     .brand-sub {
       font-size: 11.5px;
-      color: var(--accent-cyan);
+      color: var(--muted);
       text-transform: uppercase;
       letter-spacing: 0.5px;
       font-weight: 700;
@@ -103,38 +119,37 @@
     .back-link {
       font-size: 13.5px;
       font-weight: 700;
-      color: var(--accent-cyan);
+      color: #ffffff;
       text-decoration: none;
-      min-height: 40px;
+      min-height: 44px;
       display: inline-flex;
       align-items: center;
-      padding: 8px 14px;
-      border-radius: 10px;
-      border: 1px solid rgba(34, 211, 238, 0.32);
-      background: rgba(16, 29, 53, 0.72);
-      transition: background-color 0.16s ease, border-color 0.16s ease;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--accent-coral);
+      background: var(--accent-coral);
+      box-shadow: 0 8px 20px rgba(224, 90, 63, 0.24);
+      transition: background-color 0.16s ease, transform 0.16s ease;
     }
 
     .back-link:hover,
     .back-link:focus-visible {
-      background: rgba(34, 211, 238, 0.12);
-      border-color: var(--accent-cyan);
+      background: var(--accent-coral-hover);
+      color: #ffffff;
+      transform: translateY(-1px);
       outline: none;
     }
 
     .policy-main {
-      max-width: 880px;
       width: 100%;
-      margin: 28px auto 40px;
-      padding: 0 16px;
+      padding: 26px 28px 32px;
       flex: 1;
     }
 
     .policy-card {
-      background: linear-gradient(165deg, var(--surface-elevated) 0%, var(--surface-card) 100%);
+      background: var(--surface-bento);
       border: 1px solid var(--border-subtle);
-      border-radius: 20px;
-      box-shadow: 0 20px 50px rgba(2, 6, 23, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+      border-radius: 24px;
       padding: 32px 30px;
     }
 
@@ -144,17 +159,17 @@
       font-weight: 800;
       letter-spacing: 0.6px;
       text-transform: uppercase;
-      color: var(--accent-cyan);
+      color: var(--accent-coral);
       margin-bottom: 8px;
     }
 
     h1 {
-      font-size: clamp(1.65rem, 4vw, 2.1rem);
+      font-size: clamp(1.65rem, 4vw, 2.15rem);
       font-weight: 900;
-      letter-spacing: -0.4px;
+      letter-spacing: -0.5px;
       color: var(--ink);
-      margin-bottom: 10px;
-      line-height: 1.25;
+      margin-bottom: 12px;
+      line-height: 1.2;
     }
 
     .policy-meta {
@@ -169,7 +184,7 @@
     }
 
     .policy-meta strong {
-      color: var(--ink-secondary);
+      color: var(--ink);
     }
 
     .policy-section {
@@ -191,8 +206,8 @@
 
     h3 {
       font-size: 0.96rem;
-      font-weight: 700;
-      color: var(--accent-cyan);
+      font-weight: 800;
+      color: var(--accent-coral);
       margin: 14px 0 6px;
     }
 
@@ -212,22 +227,32 @@
       margin-bottom: 6px;
     }
 
+    code {
+      background: rgba(17, 17, 17, 0.06);
+      color: #111111;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 0.9em;
+    }
+
     a {
-      color: var(--accent-cyan);
+      color: var(--accent-coral);
       text-decoration: underline;
       text-underline-offset: 3px;
+      font-weight: 600;
     }
 
     a:hover {
-      color: #67e8f9;
+      color: var(--accent-coral-hover);
     }
 
     .highlight-box {
-      background: rgba(8, 15, 34, 0.72);
-      border: 1px solid rgba(34, 211, 238, 0.28);
-      border-radius: 14px;
-      padding: 16px 18px;
-      margin: 12px 0 14px;
+      background: var(--surface-white);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 18px 20px;
+      margin: 14px 0 16px;
+      box-shadow: 0 4px 14px rgba(17, 17, 17, 0.03);
     }
 
     .highlight-box p:last-child,
@@ -236,11 +261,12 @@
     }
 
     .contact-card {
-      background: rgba(8, 15, 34, 0.78);
+      background: var(--surface-white);
       border: 1px solid var(--border-subtle);
-      border-radius: 14px;
+      border-radius: 18px;
       padding: 18px 20px;
       margin-top: 10px;
+      box-shadow: 0 4px 14px rgba(17, 17, 17, 0.03);
     }
 
     .contact-card p {
@@ -253,25 +279,41 @@
 
     .site-footer {
       text-align: center;
-      padding: 20px 16px max(24px, calc(16px + env(safe-area-inset-bottom, 0px)));
+      padding: 20px 24px max(24px, calc(16px + env(safe-area-inset-bottom, 0px)));
       font-size: 12.5px;
       color: var(--muted);
       border-top: 1px solid var(--line);
-      background: rgba(11, 18, 38, 0.84);
+      background: #ffffff;
     }
 
     @media (max-width: 600px) {
+      body {
+        padding: 0;
+        background-color: #ffffff;
+      }
+      .page-shell {
+        border-radius: 0;
+        border: none;
+        box-shadow: none;
+      }
+      .site-header {
+        padding: max(14px, env(safe-area-inset-top, 14px)) 16px 14px;
+      }
+      .policy-main {
+        padding: 18px 14px 24px;
+      }
       .policy-card {
         padding: 22px 18px;
-        border-radius: 16px;
+        border-radius: 20px;
       }
     }
   </style>
 </head>
 <body>
+  <div class="page-shell">
   <header class="site-header">
     <a href="/" class="brand-link">
-      <img src="/icon-512.png" alt="Crack SQL Logo" class="brand-logo" width="38" height="38" />
+      <span class="brand-badge" aria-hidden="true">D2D</span>
       <div>
         <div class="brand-name">Crack SQL</div>
         <div class="brand-sub">Data to Dashboard (D2D)</div>
@@ -286,15 +328,15 @@
       <h1>Terms of Service</h1>
       <div class="policy-meta">
         <span><strong>Application:</strong> Crack SQL – Think &amp; Crack SQL</span>
-        <span><strong>Brand / Owner:</strong> Data to Dashboard (D2D)</span>
-        <span><strong>Website:</strong> <a href="https://crack-sql.ai.studio/">https://crack-sql.ai.studio/</a></span>
+        <span><strong>Brand / Owner:</strong> <a href="https://data2dashboard.in/" target="_blank" rel="noopener noreferrer">Data to Dashboard (D2D)</a></span>
+        <span><strong>Website:</strong> <a href="https://cracksql.data2dashboard.in/">https://cracksql.data2dashboard.in/</a></span>
         <span><strong>Last Updated:</strong> December 5, 2026</span>
       </div>
 
       <section class="policy-section" id="acceptance">
         <h2>1. Acceptance of These Terms</h2>
         <p>
-          These Terms of Service ("Terms") govern your access to and use of <strong>Crack SQL – Think &amp; Crack SQL</strong> ("Crack SQL" or the "Application"), operated under the brand <strong>Data to Dashboard (D2D)</strong> ("we", "our", or "us") and available at <a href="https://crack-sql.ai.studio/">https://crack-sql.ai.studio/</a>.
+          These Terms of Service ("Terms") govern your access to and use of <strong>Crack SQL – Think &amp; Crack SQL</strong> ("Crack SQL" or the "Application"), operated under the brand <a href="https://data2dashboard.in/" target="_blank" rel="noopener noreferrer"><strong>Data to Dashboard (D2D)</strong></a> ("we", "our", or "us") and available at <a href="https://cracksql.data2dashboard.in/">https://cracksql.data2dashboard.in/</a>.
         </p>
         <p>
           By accessing or using Crack SQL, you agree to these Terms and acknowledge our <a href="/privacy">Privacy Policy</a>. If you do not agree to these Terms, please do not use the Application.
@@ -391,7 +433,7 @@
       <section class="policy-section" id="changes">
         <h2>10. Changes to These Terms</h2>
         <p>
-          We may update these Terms of Service from time to time to reflect new features, operational changes, or legal requirements. Updated Terms will be posted on this page (<a href="https://crack-sql.ai.studio/terms-of-service">https://crack-sql.ai.studio/terms-of-service</a>) with a revised "Last Updated" date. Continued use of Crack SQL after updates are posted means you accept the revised Terms.
+          We may update these Terms of Service from time to time to reflect new features, operational changes, or legal requirements. Updated Terms will be posted on this page (<a href="https://cracksql.data2dashboard.in/terms-of-service">https://cracksql.data2dashboard.in/terms-of-service</a>) with a revised "Last Updated" date. Continued use of Crack SQL after updates are posted means you accept the revised Terms.
         </p>
       </section>
 
@@ -402,20 +444,21 @@
         </p>
         <div class="contact-card">
           <p><strong>Application:</strong> Crack SQL – Think &amp; Crack SQL</p>
-          <p><strong>Brand / Owner:</strong> Data to Dashboard (D2D)</p>
+          <p><strong>Brand / Owner:</strong> <a href="https://data2dashboard.in/" target="_blank" rel="noopener noreferrer">Data to Dashboard (D2D)</a></p>
           <p><strong>Email:</strong> <a href="mailto:datatodashboard2@gmail.com">datatodashboard2@gmail.com</a></p>
-          <p><strong>Website:</strong> <a href="https://crack-sql.ai.studio/">https://crack-sql.ai.studio/</a></p>
-          <p><strong>Privacy Policy:</strong> <a href="https://crack-sql.ai.studio/privacy">https://crack-sql.ai.studio/privacy</a></p>
+          <p><strong>Website:</strong> <a href="https://cracksql.data2dashboard.in/">https://cracksql.data2dashboard.in/</a></p>
+          <p><strong>Privacy Policy:</strong> <a href="https://cracksql.data2dashboard.in/privacy">https://cracksql.data2dashboard.in/privacy</a></p>
         </div>
       </section>
     </article>
   </main>
 
   <footer class="site-footer">
-    <div>Data to Dashboard (D2D) • Crack SQL – Think &amp; Crack SQL</div>
+    <div><a href="https://data2dashboard.in/" target="_blank" rel="noopener noreferrer">Data to Dashboard (D2D)</a> • Crack SQL – Think &amp; Crack SQL</div>
     <div style="margin-top: 4px;">
       <a href="/">Home</a> &nbsp;•&nbsp; <a href="/privacy">Privacy Policy</a> &nbsp;•&nbsp; <a href="/terms-of-service">Terms of Service</a> &nbsp;•&nbsp; <a href="mailto:datatodashboard2@gmail.com">datatodashboard2@gmail.com</a>
     </div>
   </footer>
+  </div>
 </body>
 </html>

@@ -49,7 +49,7 @@ export function getOAuthRedirectUrl() {
   }
 
   // Fallback to configured production web origin
-  return 'https://crack-sql-d2d.netlify.app';
+  return 'https://cracksql.data2dashboard.in';
 }
 
 /**

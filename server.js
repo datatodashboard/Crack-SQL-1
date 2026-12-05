@@ -504,9 +504,8 @@ app.use((err, req, res, next) => {
 });
 
 // Port configuration:
-// Port 3000 is the hardcoded application port routed by the container's Nginx reverse proxy.
-// In both AI Studio development and deployed Cloud Run, Nginx handles port 8080 and proxies traffic to port 3000.
-const PORT = 3000;
+// Defaults to port 3000 (also routed by container Nginx reverse proxies when PORT is unset).
+const PORT = Number(process.env.PORT) || 3000;
 
 const server = app.listen(PORT, HOST, () => {
   console.log(`Think and Crack SQL server running at http://${HOST}:${PORT}`);
