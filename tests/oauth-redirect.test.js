@@ -17,7 +17,7 @@ describe('Google OAuth Redirect URL Architecture (Web vs Mobile)', () => {
     // Simulate standard Linux desktop Chrome browser environment
     globalThis.window = {
       location: {
-        origin: 'https://crack-sql-d2d.netlify.app',
+        origin: 'https://cracksql.data2dashboard.in',
         protocol: 'https:',
         pathname: '/index.html'
       }
@@ -27,7 +27,7 @@ describe('Google OAuth Redirect URL Architecture (Web vs Mobile)', () => {
     assert.strictEqual(isAndroidNativeApp(), false, 'Linux Chrome must be detected as Web, NOT Android native');
 
     const redirectUrl = getOAuthRedirectUrl();
-    assert.strictEqual(redirectUrl, 'https://crack-sql-d2d.netlify.app', 'Web OAuth redirect must be HTTPS web origin');
+    assert.strictEqual(redirectUrl, 'https://cracksql.data2dashboard.in', 'Web OAuth redirect must be HTTPS web origin');
 
     // Strict assertions against non-HTTP/HTTPS and custom schemes
     assert.ok(redirectUrl.startsWith('https://'), 'Redirect URL must start with https://');
@@ -61,7 +61,7 @@ describe('Google OAuth Redirect URL Architecture (Web vs Mobile)', () => {
     setMockNavigatorUa('');
 
     const redirectUrl = getOAuthRedirectUrl();
-    assert.strictEqual(redirectUrl, 'https://crack-sql-d2d.netlify.app', 'Fallback must be HTTPS production web origin');
+    assert.strictEqual(redirectUrl, 'https://cracksql.data2dashboard.in', 'Fallback must be HTTPS production web origin');
   });
 
   it('4. Mobile Application: preserves Android deep-link redirect when running inside native Android container', () => {
@@ -105,7 +105,7 @@ describe('Google OAuth Redirect URL Architecture (Web vs Mobile)', () => {
     // Normal mobile browser (NOT native container)
     globalThis.window = {
       location: {
-        origin: 'https://crack-sql-d2d.netlify.app',
+        origin: 'https://cracksql.data2dashboard.in',
         protocol: 'https:',
         pathname: '/'
       }
@@ -113,7 +113,7 @@ describe('Google OAuth Redirect URL Architecture (Web vs Mobile)', () => {
     setMockNavigatorUa('Mozilla/5.0 (Linux; Android 14; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Mobile Safari/537.36');
 
     assert.strictEqual(isAndroidNativeApp(), false, 'Mobile web browser is NOT a native container');
-    assert.strictEqual(getOAuthRedirectUrl(), 'https://crack-sql-d2d.netlify.app', 'Mobile web browser must use HTTPS web origin');
+    assert.strictEqual(getOAuthRedirectUrl(), 'https://cracksql.data2dashboard.in', 'Mobile web browser must use HTTPS web origin');
   });
 
   it('6. Supabase provider callback URL architecture remains standard', () => {
