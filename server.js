@@ -417,11 +417,6 @@ app.use((req, res, next) => {
   const relPath = decodeURIComponent(req.path).replace(/^\/+/, '');
   if (relPath.includes('..')) return res.status(400).send('Bad Request');
 
-  // Backward-compatible redirect/fallback for legacy logo path
-  if (relPath === 'public/assets/aistudio/image_4d5085b1.png') {
-    return sendPossiblyCompressedFile(req, res, path.join(__dirname, 'public', 'logo.png'), 'public, max-age=86400');
-  }
-
   const fullPath = path.join(__dirname, relPath);
   if (!fs.existsSync(fullPath) || fs.statSync(fullPath).isDirectory()) {
     return next();
