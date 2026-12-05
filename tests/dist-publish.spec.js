@@ -30,8 +30,8 @@ test.describe('Netlify Publish Directory (dist/) Static Serving & Launch Verific
     }
   });
 
-  test('loads /, /index.html, /admin.html, and /verify.html from dist/ with zero 404s and zero console errors', async ({ page }) => {
-    const routes = ['/', '/index.html', '/admin.html', '/verify.html'];
+  test('loads /, /index.html, /admin.html, /privacy, /terms-of-service, and /verify.html from dist/ with zero 404s and zero console errors', async ({ page }) => {
+    const routes = ['/', '/index.html', '/admin.html', '/privacy', '/privacy.html', '/terms-of-service', '/terms-of-service.html', '/verify.html'];
 
     for (const routePath of routes) {
       const failedResponses = [];
@@ -65,12 +65,18 @@ test.describe('Netlify Publish Directory (dist/) Static Serving & Launch Verific
         if (routePath === '/' || routePath === '/index.html') {
           await expect(page.locator('#appMain')).toBeVisible();
           await expect(page.locator('#home')).toHaveClass(/active/);
+          await expect(page.locator('#privacyPolicyLink')).toBeVisible();
+          await expect(page.locator('#termsOfServiceLink')).toBeVisible();
           // Trigger domain scenario fetch from dist/data/domains/
           await page.evaluate(() => window.selectDomain && window.selectDomain('Banking'));
           await page.waitForTimeout(250);
           await page.evaluate(() => window.closeChooseLevelModal && window.closeChooseLevelModal());
         } else if (routePath === '/admin.html') {
           await expect(page.locator('body')).toContainText(/Admin/i);
+        } else if (routePath === '/privacy' || routePath === '/privacy.html') {
+          await expect(page.locator('h1')).toContainText(/Privacy Policy/i);
+        } else if (routePath === '/terms-of-service' || routePath === '/terms-of-service.html') {
+          await expect(page.locator('h1')).toContainText(/Terms of Service/i);
         } else if (routePath === '/verify.html') {
           await expect(page.locator('body')).toContainText(/Verify|Certificate/i);
         }
@@ -84,6 +90,23 @@ test.describe('Netlify Publish Directory (dist/) Static Serving & Launch Verific
         page.off('pageerror', onPageError);
       }
     }
+
+    // Verify /terms-of-service opens from homepage footer without login, survives refresh, and fits mobile viewports
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(`${baseUrl}/`, { waitUntil: 'networkidle' });
+    await expect(page.locator('#termsOfServiceLink')).toBeVisible();
+    await Promise.all([
+      page.waitForURL(`${baseUrl}/terms-of-service`),
+      page.locator('#termsOfServiceLink').click()
+    ]);
+    await expect(page.locator('h1')).toContainText(/Terms of Service/i);
+
+    const reloadResp = await page.reload({ waitUntil: 'networkidle' });
+    expect(reloadResp?.status()).toBe(200);
+    await expect(page.locator('h1')).toContainText(/Terms of Service/i);
+
+    const hasHorizontalOverflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
+    expect(hasHorizontalOverflow).toBe(false);
 
     // Verify no catch-all rewrite masks missing pages
     const missingResp = await page.goto(`${baseUrl}/missing-route-should-404.html`, { waitUntil: 'domcontentloaded' });

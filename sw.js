@@ -64,9 +64,11 @@ self.addEventListener('fetch', event => {
         ? new URL('admin.html', ROOT).href
         : url.pathname.startsWith('/privacy')
           ? new URL('privacy.html', ROOT).href
-          : url.pathname.startsWith('/verify')
-            ? new URL('verify.html', ROOT).href
-            : new URL('index.html', ROOT).href;
+          : url.pathname.startsWith('/terms-of-service')
+            ? new URL('terms-of-service.html', ROOT).href
+            : url.pathname.startsWith('/verify')
+              ? new URL('verify.html', ROOT).href
+              : new URL('index.html', ROOT).href;
       try {
         const netResp = await fetch(req);
         if (netResp && netResp.ok) {

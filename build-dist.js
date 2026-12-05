@@ -18,6 +18,7 @@ const topLevelFiles = [
   'index.html',
   'admin.html',
   'privacy.html',
+  'terms-of-service.html',
   'verify.html',
   'styles.css',
   'sw.js',
