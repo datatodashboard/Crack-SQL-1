@@ -57,11 +57,13 @@ export function createDistStaticServer(rootDir = distDir) {
     const reqUrl = new URL(req.url || '/', 'http://127.0.0.1');
     let pathname = decodeURIComponent(reqUrl.pathname);
 
-    // Explicit rules for / -> /index.html and /privacy -> /privacy.html (no catch-all rewrite)
+    // Explicit rules for / -> /index.html, /privacy -> /privacy.html, and /terms-of-service -> /terms-of-service.html (no catch-all rewrite)
     if (pathname === '/') {
       pathname = '/index.html';
     } else if (pathname === '/privacy' || pathname === '/privacy/') {
       pathname = '/privacy.html';
+    } else if (pathname === '/terms-of-service' || pathname === '/terms-of-service/') {
+      pathname = '/terms-of-service.html';
     }
 
     const safeRel = pathname.replace(/^\/+/, '');
@@ -113,12 +115,12 @@ function collectReferencedUrls(rootDir) {
   const checks = [];
 
   // 1. Always verify launch and top-level HTML entry points
-  for (const entryUrl of ['/', '/index.html', '/admin.html', '/privacy', '/privacy.html', '/verify.html']) {
+  for (const entryUrl of ['/', '/index.html', '/admin.html', '/privacy', '/privacy.html', '/terms-of-service', '/terms-of-service.html', '/verify.html']) {
     checks.push({ source: 'launch-entry', raw: entryUrl, urlPath: entryUrl });
   }
 
-  // 2. HTML files: index.html, admin.html, privacy.html, verify.html
-  for (const htmlName of ['index.html', 'admin.html', 'privacy.html', 'verify.html']) {
+  // 2. HTML files: index.html, admin.html, privacy.html, terms-of-service.html, verify.html
+  for (const htmlName of ['index.html', 'admin.html', 'privacy.html', 'terms-of-service.html', 'verify.html']) {
     const htmlPath = path.join(rootDir, htmlName);
     if (!fs.existsSync(htmlPath)) {
       throw new Error(`[Verify] Missing HTML file in publish directory: ${htmlName}`);

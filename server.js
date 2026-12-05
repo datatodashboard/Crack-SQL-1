@@ -438,6 +438,7 @@ const ALLOWED_ROOT_FILES = [
   'styles.css',
   'admin.html',
   'privacy.html',
+  'terms-of-service.html',
   'verify.html',
   'manifest.json',
   'sw.js',
@@ -467,6 +468,10 @@ app.get(['/', '/index.html'], (req, res) => {
 
 app.get(['/privacy', '/privacy/', '/privacy.html'], (req, res) => {
   return sendPossiblyCompressedFile(req, res, path.join(__dirname, 'privacy.html'), 'no-cache, must-revalidate');
+});
+
+app.get(['/terms-of-service', '/terms-of-service/', '/terms-of-service.html'], (req, res) => {
+  return sendPossiblyCompressedFile(req, res, path.join(__dirname, 'terms-of-service.html'), 'no-cache, must-revalidate');
 });
 
 app.get(['/admin', '/admin.html'], (req, res) => {

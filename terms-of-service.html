@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Terms of Service — Crack SQL (Data to Dashboard)</title>
+  <meta name="description" content="Terms of Service for Crack SQL – Think &amp; Crack SQL by Data to Dashboard (D2D). Covers educational use, Google Sign-In accounts, acceptable use, and limitations of SQL feedback and scores." />
+  <meta name="theme-color" content="#0a0f1d" />
+  <link rel="canonical" href="https://crack-sql.ai.studio/terms-of-service" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #070b18;
+      --bg-navy: #0b1226;
+      --surface-card: rgba(15, 23, 42, 0.84);
+      --surface-elevated: rgba(21, 36, 62, 0.9);
+      --ink: #f5f8ff;
+      --ink-secondary: #dbe7f8;
+      --muted: #a4b5d2;
+      --accent-cyan: #22d3ee;
+      --accent-blue: #3b82f6;
+      --border-subtle: rgba(0, 229, 255, 0.22);
+      --line: rgba(255, 255, 255, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      overflow-x: hidden;
+      width: 100%;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-deep);
+      background-image:
+        radial-gradient(circle at 16% 10%, rgba(56, 189, 248, 0.14) 0%, transparent 40%),
+        radial-gradient(circle at 84% 14%, rgba(139, 92, 246, 0.13) 0%, transparent 42%),
+        linear-gradient(180deg, var(--bg-deep) 0%, var(--bg-navy) 55%, #060a16 100%);
+      background-attachment: fixed;
+      color: var(--ink);
+      line-height: 1.68;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .site-header {
+      background: rgba(11, 18, 38, 0.86);
+      border-bottom: 1px solid var(--line);
+      padding: max(12px, env(safe-area-inset-top, 12px)) 20px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: inherit;
+      min-height: 44px;
+    }
+
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      color: var(--ink);
+    }
+
+    .brand-sub {
+      font-size: 11.5px;
+      color: var(--accent-cyan);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-weight: 700;
+    }
+
+    .back-link {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--accent-cyan);
+      text-decoration: none;
+      min-height: 40px;
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(34, 211, 238, 0.32);
+      background: rgba(16, 29, 53, 0.72);
+      transition: background-color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .back-link:hover,
+    .back-link:focus-visible {
+      background: rgba(34, 211, 238, 0.12);
+      border-color: var(--accent-cyan);
+      outline: none;
+    }
+
+    .policy-main {
+      max-width: 880px;
+      width: 100%;
+      margin: 28px auto 40px;
+      padding: 0 16px;
+      flex: 1;
+    }
+
+    .policy-card {
+      background: linear-gradient(165deg, var(--surface-elevated) 0%, var(--surface-card) 100%);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      box-shadow: 0 20px 50px rgba(2, 6, 23, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+      padding: 32px 30px;
+    }
+
+    .policy-kicker {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: var(--accent-cyan);
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-size: clamp(1.65rem, 4vw, 2.1rem);
+      font-weight: 900;
+      letter-spacing: -0.4px;
+      color: var(--ink);
+      margin-bottom: 10px;
+      line-height: 1.25;
+    }
+
+    .policy-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 20px;
+      font-size: 13px;
+      color: var(--muted);
+      padding-bottom: 20px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .policy-meta strong {
+      color: var(--ink-secondary);
+    }
+
+    .policy-section {
+      margin-bottom: 26px;
+    }
+
+    .policy-section:last-child {
+      margin-bottom: 0;
+    }
+
+    h2 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 10px;
+      padding-top: 4px;
+      letter-spacing: -0.2px;
+    }
+
+    h3 {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--accent-cyan);
+      margin: 14px 0 6px;
+    }
+
+    p {
+      font-size: 14.5px;
+      color: var(--ink-secondary);
+      margin-bottom: 10px;
+    }
+
+    ul {
+      margin: 8px 0 12px 20px;
+      color: var(--ink-secondary);
+      font-size: 14.5px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    a {
+      color: var(--accent-cyan);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    a:hover {
+      color: #67e8f9;
+    }
+
+    .highlight-box {
+      background: rgba(8, 15, 34, 0.72);
+      border: 1px solid rgba(34, 211, 238, 0.28);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin: 12px 0 14px;
+    }
+
+    .highlight-box p:last-child,
+    .highlight-box ul:last-child {
+      margin-bottom: 0;
+    }
+
+    .contact-card {
+      background: rgba(8, 15, 34, 0.78);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-top: 10px;
+    }
+
+    .contact-card p {
+      margin-bottom: 6px;
+    }
+
+    .contact-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .site-footer {
+      text-align: center;
+      padding: 20px 16px max(24px, calc(16px + env(safe-area-inset-bottom, 0px)));
+      font-size: 12.5px;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+      background: rgba(11, 18, 38, 0.84);
+    }
+
+    @media (max-width: 600px) {
+      .policy-card {
+        padding: 22px 18px;
+        border-radius: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a href="/" class="brand-link">
+      <img src="/icon-512.png" alt="Crack SQL Logo" class="brand-logo" width="38" height="38" />
+      <div>
+        <div class="brand-name">Crack SQL</div>
+        <div class="brand-sub">Data to Dashboard (D2D)</div>
+      </div>
+    </a>
+    <a href="/" class="back-link">← Back to Crack SQL</a>
+  </header>
+
+  <main class="policy-main">
+    <article class="policy-card">
+      <div class="policy-kicker">Legal &amp; Usage Terms</div>
+      <h1>Terms of Service</h1>
+      <div class="policy-meta">
+        <span><strong>Application:</strong> Crack SQL – Think &amp; Crack SQL</span>
+        <span><strong>Brand / Owner:</strong> Data to Dashboard (D2D)</span>
+        <span><strong>Website:</strong> <a href="https://crack-sql.ai.studio/">https://crack-sql.ai.studio/</a></span>
+        <span><strong>Last Updated:</strong> December 5, 2026</span>
+      </div>
+
+      <section class="policy-section" id="acceptance">
+        <h2>1. Acceptance of These Terms</h2>
+        <p>
+          These Terms of Service ("Terms") govern your access to and use of <strong>Crack SQL – Think &amp; Crack SQL</strong> ("Crack SQL" or the "Application"), operated under the brand <strong>Data to Dashboard (D2D)</strong> ("we", "our", or "us") and available at <a href="https://crack-sql.ai.studio/">https://crack-sql.ai.studio/</a>.
+        </p>
+        <p>
+          By accessing or using Crack SQL, you agree to these Terms and acknowledge our <a href="/privacy">Privacy Policy</a>. If you do not agree to these Terms, please do not use the Application.
+        </p>
+      </section>
+
+      <section class="policy-section" id="educational-use">
+        <h2>2. Educational Use</h2>
+        <p>
+          Crack SQL is an interactive educational platform designed to help learners understand business data scenarios, explain their SQL reasoning in plain English, practice PostgreSQL queries, track learning progress, participate in optional challenges, and earn completion certificates.
+        </p>
+        <ul>
+          <li><strong>Personal Learning Purpose:</strong> Crack SQL is provided for individual educational practice and skill development.</li>
+          <li><strong>Eligibility:</strong> You may use Crack SQL only if you are permitted to enter into these Terms under applicable law, or with appropriate parent or guardian permission where required.</li>
+        </ul>
+      </section>
+
+      <section class="policy-section" id="accounts-responsibilities">
+        <h2>3. Accounts and Google Sign-In Responsibilities</h2>
+        <p>
+          You can explore the homepage and try temporary non-signed-in practice sessions without creating an account. Crack SQL also offers optional sign-in through <strong>Google Sign-In</strong> (OAuth 2.0 via Supabase Authentication) to save and sync progress across devices, claim certificates, participate in contests, and access optional paid features.
+        </p>
+        <ul>
+          <li><strong>Account Security:</strong> You are responsible for maintaining the security of your Google account and any device or browser session where you remain signed in.</li>
+          <li><strong>Accurate Profile Details:</strong> Profile information you enter—such as your learner display name used on certificates and your mobile number if provided—must be accurate and belong to you. You must not impersonate another person or register using another person's identity.</li>
+          <li><strong>One-Person Use:</strong> Learner accounts, progress records, and contest attempts are intended for individual use. Sharing accounts to misrepresent progress or contest entries is not permitted.</li>
+          <li><strong>Account Access &amp; Suspension:</strong> We may suspend or restrict access to accounts involved in abuse, fraud, automated scraping, or violations of these Terms.</li>
+        </ul>
+      </section>
+
+      <section class="policy-section" id="acceptable-use">
+        <h2>4. Acceptable Use</h2>
+        <p>When using Crack SQL, you agree that you will <strong>not</strong>:</p>
+        <ul>
+          <li>Attempt to bypass authentication, database Row-Level Security controls, payment verification checks, paid-unlock gates, or contest attempt and timer rules.</li>
+          <li>Use automated scripts, bots, scrapers, or bulk extraction tools to copy the scenario catalog, rubrics, reference solutions, or user data, or to disrupt or overload the Application.</li>
+          <li>Reverse-engineer, probe, or interfere with Crack SQL APIs, Edge Functions, or hosting infrastructure.</li>
+          <li>Submit unlawful, abusive, harassing, defamatory, or malicious content in feedback forms, thinking submissions, SQL drafts, or profile fields.</li>
+          <li>Forge, alter, or misrepresent Crack SQL Certificates of Completion or Credential IDs.</li>
+        </ul>
+      </section>
+
+      <section class="policy-section" id="feedback-limitations">
+        <h2>5. Limitations of SQL Feedback, Scores, and Practice Results</h2>
+        <div class="highlight-box">
+          <h3>Important Educational Disclaimers</h3>
+          <p>
+            Automated feedback and scores in Crack SQL are learning aids—not formal grading, professional certification of competence, or production software advice.
+          </p>
+          <ul>
+            <li><strong>Thinking Scores &amp; Rubric Feedback:</strong> Thinking evaluations (scored on a 0–10 scale) use deterministic rule-based rubrics and, for select pilot scenarios, AI-assisted rubric evaluation via Google's Gemini API. Automated checks can occasionally miss a valid unfamiliar paraphrase or give partial/full credit to phrasing that does not reflect complete understanding.</li>
+            <li><strong>In-Browser PostgreSQL &amp; DB Fiddle:</strong> In-browser SQL execution runs locally inside your browser using WebAssembly (PGlite). You may also copy schemas and queries to open external <a href="https://www.db-fiddle.com/" target="_blank" rel="noopener noreferrer">DB Fiddle</a>, which runs independently of Crack SQL.</li>
+            <li><strong>Self-Confirmed Practice &amp; Reference Queries:</strong> Practice confirmations, sample datasets, and reference SQL queries are simplified for educational clarity. Real-world production databases may require different indexing, security, or edge-case handling.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="policy-section" id="certificates-contests-payments">
+        <h2>6. Certificates, Contests, and Optional Paid Features</h2>
+        <ul>
+          <li><strong>Certificates of Completion:</strong> Learners who complete the required 20 scenarios in a domain and skill level may claim a Crack SQL Certificate of Completion with a unique Credential ID verifiable on our public verification page (<a href="/verify.html">/verify.html</a>). Certificates represent completion of Crack SQL exercises and are not accredited academic degrees or professional licenses.</li>
+          <li><strong>Contests (Optional):</strong> When contests are active, participation is subject to the contest rules, attempt limits, and evaluation criteria displayed in the Application before you start.</li>
+          <li><strong>Optional Paid Unlocks:</strong> Crack SQL may offer optional one-time paid unlocks (such as the ₹49 course unlock) or optional contest entry fees processed through Razorpay. Applicable pricing and what is included are shown in the Application before checkout. If you experience a billing or unlock issue, contact <a href="mailto:datatodashboard2@gmail.com">datatodashboard2@gmail.com</a> with your registered email and payment details.</li>
+        </ul>
+      </section>
+
+      <section class="policy-section" id="intellectual-property">
+        <h2>7. Intellectual Property and Content</h2>
+        <p>
+          Crack SQL's name, Data to Dashboard (D2D) branding, interface design, scenario bank, sample schemas, rubrics, reference SQL, and briefing media are owned by Data to Dashboard (D2D) or its licensors. You may use them solely for your personal educational practice and share your earned certificates, but you may not republish, resell, or commercially redistribute Crack SQL materials without written permission.
+        </p>
+        <p>
+          You retain ownership of the thinking explanations, SQL drafts, and feedback you write, and you grant us permission to store, evaluate, and process them as needed to operate and improve Crack SQL in accordance with our <a href="/privacy">Privacy Policy</a>.
+        </p>
+      </section>
+
+      <section class="policy-section" id="third-party-services">
+        <h2>8. Third-Party Services and External Links</h2>
+        <p>
+          Crack SQL relies on third-party infrastructure (including Google Sign-In, Google Gemini API, Supabase, and Razorpay) and includes optional user-initiated links to external platforms (such as DB Fiddle, LinkedIn, and Instagram). Those third-party services are governed by their own terms and privacy policies, and we are not responsible for their availability, content, or practices.
+        </p>
+      </section>
+
+      <section class="policy-section" id="availability-disclaimers">
+        <h2>9. Service Availability and Disclaimers</h2>
+        <p>
+          Crack SQL is provided on an <strong>"as is"</strong> and <strong>"as available"</strong> basis. We may update, improve, suspend, or discontinue scenarios, features, or evaluation methods at any time without guaranteeing uninterrupted or error-free operation.
+        </p>
+        <p>
+          To the fullest extent permitted by applicable law, Data to Dashboard (D2D) is not liable for any indirect, incidental, or consequential damages, loss of locally cached browser data, or decisions made in reliance on automated SQL feedback or practice scores.
+        </p>
+      </section>
+
+      <section class="policy-section" id="changes">
+        <h2>10. Changes to These Terms</h2>
+        <p>
+          We may update these Terms of Service from time to time to reflect new features, operational changes, or legal requirements. Updated Terms will be posted on this page (<a href="https://crack-sql.ai.studio/terms-of-service">https://crack-sql.ai.studio/terms-of-service</a>) with a revised "Last Updated" date. Continued use of Crack SQL after updates are posted means you accept the revised Terms.
+        </p>
+      </section>
+
+      <section class="policy-section" id="contact">
+        <h2>11. Contact Information</h2>
+        <p>
+          If you have questions about these Terms of Service or need support with your Crack SQL account, please contact us:
+        </p>
+        <div class="contact-card">
+          <p><strong>Application:</strong> Crack SQL – Think &amp; Crack SQL</p>
+          <p><strong>Brand / Owner:</strong> Data to Dashboard (D2D)</p>
+          <p><strong>Email:</strong> <a href="mailto:datatodashboard2@gmail.com">datatodashboard2@gmail.com</a></p>
+          <p><strong>Website:</strong> <a href="https://crack-sql.ai.studio/">https://crack-sql.ai.studio/</a></p>
+          <p><strong>Privacy Policy:</strong> <a href="https://crack-sql.ai.studio/privacy">https://crack-sql.ai.studio/privacy</a></p>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div>Data to Dashboard (D2D) • Crack SQL – Think &amp; Crack SQL</div>
+    <div style="margin-top: 4px;">
+      <a href="/">Home</a> &nbsp;•&nbsp; <a href="/privacy">Privacy Policy</a> &nbsp;•&nbsp; <a href="/terms-of-service">Terms of Service</a> &nbsp;•&nbsp; <a href="mailto:datatodashboard2@gmail.com">datatodashboard2@gmail.com</a>
+    </div>
+  </footer>
+</body>
+</html>
