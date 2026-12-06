@@ -44,6 +44,7 @@ self.addEventListener('fetch', event => {
 
   const isNavigation = req.mode === 'navigate';
   const isVendorAsset = url.pathname.startsWith('/vendor/pglite/');
+  const isDomainMedia = url.pathname.startsWith('/public/icons/') || url.pathname.startsWith('/public/images/');
   const isStaticMedia = /\.(png|jpe?g|svg|ico|webp|mp3|woff2?)$/i.test(url.pathname);
   const isCodeOrData = !isVendorAsset && (
     url.pathname.endsWith('.js') ||
@@ -52,7 +53,7 @@ self.addEventListener('fetch', event => {
     url.pathname.endsWith('.html')
   );
 
-  if (!isNavigation && !isVendorAsset && !isStaticMedia && !isCodeOrData && !SHELL.includes(url.href)) {
+  if (!isNavigation && !isVendorAsset && !isDomainMedia && !isStaticMedia && !isCodeOrData && !SHELL.includes(url.href)) {
     return;
   }
 
@@ -85,8 +86,8 @@ self.addEventListener('fetch', event => {
       }
     }
 
-    // Network-first for application code and scenario catalog JSON so updates are never stale
-    if (isCodeOrData) {
+    // Network-first for application code, scenario catalog JSON, and fresh WebP domain media
+    if (isCodeOrData || isDomainMedia) {
       try {
         const netResp = await fetch(req);
         if (netResp && netResp.ok) {

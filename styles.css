@@ -11243,6 +11243,7 @@ body {
 
 #home #allDomainsGrid .domain-mission-card,
 .pick {
+  position: relative !important;
   background: #111827 !important;
   border: 1px solid #1f2937 !important;
   border-radius: 14px !important;
@@ -11252,7 +11253,29 @@ body {
   align-items: flex-start !important;
   text-align: left !important;
   gap: 10px !important;
+  min-width: 0 !important;
   transition: border-color 150ms ease, background-color 150ms ease, transform 150ms ease !important;
+}
+
+.domain-selected-dot {
+  display: none;
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #0ea5e9;
+  box-shadow:
+    0 0 0 4px rgba(14, 165, 233, 0.2),
+    0 0 10px rgba(14, 165, 233, 0.65);
+  pointer-events: none;
+  z-index: 2;
+}
+
+#home #allDomainsGrid .domain-mission-card.active .domain-selected-dot,
+#home #allDomainsGrid .domain-mission-card.selected .domain-selected-dot {
+  display: block;
 }
 
 #home #allDomainsGrid .domain-mission-card::before,
@@ -11274,8 +11297,64 @@ body {
 .pick.active,
 .pick[aria-checked="true"] {
   background: #111827 !important;
-  border-color: #0ea5e9 !important;
-  box-shadow: inset 0 0 0 1px #0ea5e9 !important;
+  border-color: rgba(14, 165, 233, 0.55) !important;
+  box-shadow: none !important;
+}
+
+/* Clean 4 / 2 / 1 Responsive Domain Grid (zero clipping on Capital Markets) */
+@media (min-width: 1024px) {
+  #home #allDomainsGrid.domain-missions-grid {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 14px !important;
+    align-items: stretch !important;
+    width: 100% !important;
+  }
+
+  #home #allDomainsGrid.domain-missions-grid > .domain-mission-card,
+  #home #allDomainsGrid.domain-missions-grid > .domain-mission-card:nth-child(5),
+  #home #allDomainsGrid.domain-missions-grid > .domain-mission-card:nth-child(6),
+  #home #allDomainsGrid.domain-missions-grid > .domain-mission-card:nth-child(7) {
+    grid-column: auto !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    margin: 0 !important;
+    justify-self: stretch !important;
+  }
+}
+
+@media (min-width: 601px) and (max-width: 1023px) {
+  #home #allDomainsGrid.domain-missions-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 14px !important;
+    width: 100% !important;
+  }
+
+  #home #allDomainsGrid.domain-missions-grid > .domain-mission-card,
+  #home #allDomainsGrid.domain-missions-grid > .domain-mission-card:nth-child(7) {
+    grid-column: auto !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    margin: 0 !important;
+  }
+}
+
+@media (max-width: 600px) {
+  #home #allDomainsGrid.domain-missions-grid {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 12px !important;
+    width: 100% !important;
+  }
+
+  #home #allDomainsGrid .domain-mission-card {
+    padding: 16px !important;
+    border-width: 1px !important;
+    box-shadow: none !important;
+  }
 }
 
 #home #allDomainsGrid .domain-mission-card.completed-domain {
@@ -11362,13 +11441,25 @@ body {
 }
 
 #home #allDomainsGrid .domain-mission-card .mission-title-row {
-  justify-content: space-between !important;
+  justify-content: flex-start !important;
+  padding-right: 16px !important;
+  width: 100% !important;
 }
 
 #home #allDomainsGrid .domain-mission-card .mission-name {
   color: #f9fafb !important;
   font-size: 15px !important;
   font-weight: 700 !important;
+  white-space: normal !important;
+  overflow: visible !important;
+  overflow-wrap: break-word !important;
+  line-height: 1.3 !important;
+  text-align: left !important;
+}
+
+#home #allDomainsGrid .domain-mission-card .mission-info {
+  align-items: flex-start !important;
+  text-align: left !important;
 }
 
 #home #allDomainsGrid .domain-mission-card .mission-note {
@@ -11433,6 +11524,156 @@ body {
   border: 1px solid #1f2937 !important;
   border-radius: 14px !important;
   box-shadow: 0 20px 48px rgba(0, 0, 0, 0.65) !important;
+}
+
+#chooseLevelModal .choose-level-dialog {
+  padding: 0 !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  background: #111827 !important;
+  border: 1px solid #1f2937 !important;
+  border-radius: 16px !important;
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.72) !important;
+}
+
+.choose-level-banner {
+  position: relative;
+  width: 100%;
+  height: 138px;
+  overflow: hidden;
+  background: #0b111e;
+  border-radius: 15px 15px 0 0;
+  display: flex;
+  align-items: flex-end;
+}
+
+.choose-level-banner-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.choose-level-banner-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(11, 17, 30, 0) 28%,
+    rgba(11, 17, 30, 0.58) 68%,
+    #111827 100%
+  );
+  pointer-events: none;
+}
+
+#chooseLevelModal .choose-level-topbar {
+  position: absolute !important;
+  top: 12px !important;
+  left: 14px !important;
+  right: 14px !important;
+  z-index: 4 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+#chooseLevelModal #chooseLevelBackBtn.choose-level-float-btn {
+  background: rgba(11, 17, 30, 0.56) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  color: #f9fafb !important;
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  padding: 6px 14px !important;
+  min-height: 44px !important;
+  min-width: 44px !important;
+  border-radius: 999px !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3) !important;
+}
+
+#chooseLevelModal #chooseLevelBackBtn.choose-level-float-btn:hover {
+  background: rgba(11, 17, 30, 0.78) !important;
+  border-color: rgba(255, 255, 255, 0.28) !important;
+}
+
+#chooseLevelModal #chooseLevelCloseBtn.choose-level-float-close {
+  width: 44px !important;
+  height: 44px !important;
+  min-width: 44px !important;
+  min-height: 44px !important;
+  padding: 0 !important;
+  background: rgba(11, 17, 30, 0.56) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  color: #f9fafb !important;
+  border-radius: 999px !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3) !important;
+}
+
+#chooseLevelModal #chooseLevelCloseBtn.choose-level-float-close:hover {
+  background: rgba(11, 17, 30, 0.78) !important;
+  border-color: rgba(255, 255, 255, 0.28) !important;
+}
+
+.choose-level-banner-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: 0 20px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.domain-icon-wrap.choose-level-banner-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 11px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+}
+
+.choose-level-banner-titles {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.choose-level-eyebrow {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #38bdf8;
+  line-height: 1.2;
+}
+
+.choose-level-banner-domain {
+  font-size: 19px;
+  font-weight: 800;
+  color: #f9fafb;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.choose-level-body {
+  padding: 14px 20px 20px;
+}
+
+#chooseLevelModal .choose-level-desc {
+  color: #9ca3af !important;
+  font-size: 13px !important;
+  margin: 0 0 14px !important;
 }
 
 #chooseLevelModal .level-option-btn,
