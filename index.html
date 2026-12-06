@@ -60,8 +60,8 @@
     <div class="splash-title">Crack SQL</div>
     <div class="splash-tagline">Think Like a Data Engineer, Not Just a SQL Developer</div>
     <div class="splash-spinner"></div>
-    <div style="margin-top: 20px; font-size: 12px; opacity: 0.95; letter-spacing: 0.04em;">
-      <span style="font-weight: 600; color: #737373;">Powered by</span> <strong style="font-weight: 850; color: #e05a3f;">D2D</strong>
+    <div style="margin-top: 20px; font-size: 12px; opacity: 0.88; letter-spacing: 0.04em;">
+      <span style="font-weight: 500; color: #38bdf8; opacity: 0.85;">Powered by</span> <strong style="font-weight: 850; color: #2dd4bf; opacity: 0.95;">D2D</strong>
     </div>
   </div>
 </div>
@@ -180,8 +180,8 @@
 </div>
 
 <!-- Complete Profile Setup Modal (Name, Mobile & WhatsApp Consent) -->
-<div id="profileSetupModal" class="modal-backdrop" hidden style="z-index: 100000; background: rgba(17,17,17,0.45); backdrop-filter: blur(8px);">
-  <div class="modal-dialog" style="max-width: 440px; border-radius: 24px; padding: 22px 20px;">
+<div id="profileSetupModal" class="modal-backdrop" hidden style="z-index: 100000; background: rgba(4,9,20,0.82); backdrop-filter: blur(6px);">
+  <div class="modal-dialog" style="max-width: 440px; border-radius: 20px; padding: 22px 20px;">
     <div class="modal-header" style="border-bottom: 1px solid var(--line); padding-bottom: 12px; margin-bottom: 14px;">
       <div>
         <div style="font-weight: 800; font-size: 18px; color: var(--ink);" id="profileSetupModalTitle">Welcome to Crack SQL</div>
@@ -191,14 +191,14 @@
     
     <div>
       <!-- Account Gmail ID (Read-only retrieved from authenticated account) -->
-      <div style="background: #f5f5f4; border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; font-size: 12.5px; color: var(--muted); margin-bottom: 14px; overflow-wrap: anywhere;">
-        <span style="font-weight: 700; color: var(--ink);">Gmail ID:</span> <span id="profileSetupGmailDisplay" style="color: #0f766e; font-weight: 700;">—</span>
+      <div style="background: rgba(9, 17, 34, 0.85); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; font-size: 12.5px; color: var(--muted); margin-bottom: 14px; overflow-wrap: anywhere;">
+        <span style="font-weight: 700; color: var(--ink);">Gmail ID:</span> <span id="profileSetupGmailDisplay" style="color: #5eead4; font-weight: 600;">—</span>
       </div>
 
       <!-- Username / Full Name field (Shown when username is missing) -->
       <div id="profileSetupUsernameWrapper" style="margin-bottom: 14px;">
         <label for="profileSetupUsernameInput" style="display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px;">
-          Username / Full Name <span style="color: #dc2626;">*</span>
+          Username / Full Name <span style="color: #f87171;">*</span>
         </label>
         <input 
           type="text" 
@@ -207,7 +207,7 @@
           maxlength="30"
           autocomplete="off"
           spellcheck="false"
-          style="width: 100%; padding: 11px 13px; border: 1px solid var(--glass-border-strong); border-radius: 14px; font-size: 16px; font-weight: 600; color: var(--ink); background: #ffffff; box-sizing: border-box; outline: none;"
+          style="width: 100%; padding: 11px 13px; border: 1px solid var(--glass-border-strong); border-radius: 12px; font-size: 16px; font-weight: 600; color: var(--ink); background: rgba(7, 11, 24, 0.78); box-sizing: border-box; outline: none;"
           oninput="this.value=this.value.replace(/[^A-Za-z]/g,''); if($('profileSetupError')) $('profileSetupError').style.display='none';"
         />
         <div id="profileSetupUsernameHelp" style="font-size: 12px; color: var(--muted); margin-top: 4px;">
@@ -216,7 +216,7 @@
       </div>
 
       <!-- Existing Username Read-Only Display (When Username already exists) -->
-      <div id="profileSetupUsernameStaticWrapper" hidden style="margin-bottom: 14px; background: #f5f5f4; border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px;">
+      <div id="profileSetupUsernameStaticWrapper" hidden style="margin-bottom: 14px; background: rgba(9, 17, 34, 0.85); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px;">
         <div style="font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px;">Username / Name</div>
         <div id="profileSetupUsernameStaticVal" style="font-size: 15px; font-weight: 800; color: var(--ink); margin-top: 2px;"></div>
       </div>
@@ -224,10 +224,10 @@
       <!-- Mobile Number Field -->
       <div style="margin-bottom: 14px;">
         <label for="profileSetupMobileInput" style="display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px;">
-          Mobile Number <span style="color: #dc2626;">*</span>
+          Mobile Number <span style="color: #f87171;">*</span>
         </label>
-        <div style="display: flex; align-items: center; border: 1px solid var(--glass-border-strong); border-radius: 14px; background: #ffffff; overflow: hidden;">
-          <span style="padding: 11px 10px 11px 13px; font-size: 14px; font-weight: 700; color: var(--ink-secondary); background: #f5f5f4; border-right: 1px solid var(--glass-border-strong); user-select: none;">
+        <div style="display: flex; align-items: center; border: 1px solid var(--glass-border-strong); border-radius: 12px; background: rgba(7, 11, 24, 0.78); overflow: hidden;">
+          <span style="padding: 11px 10px 11px 13px; font-size: 14px; font-weight: 700; color: var(--ink-secondary); background: rgba(15, 25, 48, 0.85); border-right: 1px solid var(--glass-border-strong); user-select: none;">
             🇮🇳 +91
           </span>
           <input 
@@ -247,8 +247,8 @@
       </div>
 
       <!-- WhatsApp Consent Checkbox (Optional, Unchecked by default) -->
-      <div style="margin-bottom: 16px; background: rgba(13, 148, 136, 0.08); border: 1px solid rgba(13, 148, 136, 0.28); border-radius: 14px; padding: 11px 13px;">
-        <label style="display: flex; align-items: flex-start; gap: 10px; cursor: pointer; margin: 0; font-weight: 600; font-size: 12.5px; color: #0f766e; line-height: 1.4;">
+      <div style="margin-bottom: 16px; background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(52, 211, 153, 0.35); border-radius: 12px; padding: 11px 13px;">
+        <label style="display: flex; align-items: flex-start; gap: 10px; cursor: pointer; margin: 0; font-weight: 600; font-size: 12.5px; color: #6ee7b7; line-height: 1.4;">
           <input 
             type="checkbox" 
             id="profileSetupWhatsappConsent" 
@@ -256,12 +256,12 @@
           />
           <span>I agree to receive Crack SQL updates on WhatsApp.</span>
         </label>
-        <div style="font-size: 12px; color: #525252; margin-top: 4px; padding-left: 27px;">
+        <div style="font-size: 12px; color: #a7f3d0; margin-top: 4px; padding-left: 27px;">
           Optional. You can withdraw consent anytime in Profile Settings.
         </div>
       </div>
 
-      <div id="profileSetupError" style="display: none; font-size: 12px; color: #dc2626; font-weight: 700; margin-bottom: 12px;"></div>
+      <div id="profileSetupError" style="display: none; font-size: 12px; color: #f87171; font-weight: 700; margin-bottom: 12px;"></div>
 
       <button 
         id="profileSetupSaveBtn" 
@@ -292,34 +292,34 @@
     </div>
     
     <div style="text-align: center; padding: 12px 0 14px;">
-      <div id="modalProfileAvatar" class="dropdown-user-avatar" style="width: 68px; height: 68px; font-size: 26px; margin: 0 auto 10px;">
+      <div id="modalProfileAvatar" class="dropdown-user-avatar" style="width: 68px; height: 68px; font-size: 26px; margin: 0 auto 10px; box-shadow: 0 4px 14px rgba(13,148,136,0.25);">
         👤
       </div>
-      <div id="modalProfileUsernameBadge" style="display:none; font-size: 14px; font-weight: 800; color: #e05a3f; margin-bottom: 4px;"></div>
+      <div id="modalProfileUsernameBadge" style="display:none; font-size: 14px; font-weight: 800; color: #5eead4; margin-bottom: 4px;"></div>
       <h2 id="modalProfileName" style="margin: 0 0 2px; font-size: 20px; overflow-wrap: anywhere;">Guest Learner</h2>
       <div id="modalProfileEmail" style="color: var(--muted); font-size: 13px; overflow-wrap: anywhere;">Practicing on this device</div>
-      <div id="modalProfileStatus" style="margin-top: 8px; display: inline-block; font-size: 12px; font-weight: 800; padding: 3px 10px; border-radius: 999px; background: rgba(13, 148, 136, 0.12); color: #0f766e; border: 1px solid rgba(13, 148, 136, 0.28);">
+      <div id="modalProfileStatus" style="margin-top: 8px; display: inline-block; font-size: 12px; font-weight: 800; padding: 3px 10px; border-radius: 999px; background: rgba(20, 184, 166, 0.16); color: #5eead4; border: 1px solid rgba(45, 212, 191, 0.35);">
         Local Guest Mode
       </div>
     </div>
 
     <!-- Contact & WhatsApp Details Box -->
-    <div id="modalProfileContactInfoCard" style="background: #f5f5f4; border: 1px solid var(--line); border-radius: 18px; padding: 14px; margin-bottom: 14px;">
+    <div id="modalProfileContactInfoCard" style="background: rgba(9, 17, 34, 0.78); border: 1px solid var(--line); border-radius: 16px; padding: 14px; margin-bottom: 14px;">
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
         <div style="font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted);">Contact &amp; WhatsApp Settings</div>
-        <button class="ghost-btn-sm" id="modalProfileEditContactBtn" onclick="toggleEditProfileContactForm()" style="font-size: 12px; padding: 4px 10px; color: #e05a3f; font-weight: 700;">✏️ Edit</button>
+        <button class="ghost-btn-sm" id="modalProfileEditContactBtn" onclick="toggleEditProfileContactForm()" style="font-size: 12px; padding: 2px 8px; color: #5eead4; font-weight: 700;">✏️ Edit</button>
       </div>
       
       <!-- Static Display -->
       <div id="modalProfileContactView">
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
-          <div style="background: #ffffff; border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px;">
+          <div style="background: rgba(16, 30, 54, 0.9); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px;">
             <div style="font-size: 12px; color: var(--muted); font-weight: 700; text-transform: uppercase;">Mobile Number</div>
             <div id="modalProfileMobileVal" style="font-size: 13.5px; font-weight: 800; color: var(--ink); margin-top: 2px;">Not provided</div>
           </div>
-          <div style="background: #ffffff; border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px;">
+          <div style="background: rgba(16, 30, 54, 0.9); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px;">
             <div style="font-size: 12px; color: var(--muted); font-weight: 700; text-transform: uppercase;">WhatsApp Updates</div>
-            <div id="modalProfileWhatsappVal" style="font-size: 13.5px; font-weight: 800; color: #525252; margin-top: 2px;">Not consented</div>
+            <div id="modalProfileWhatsappVal" style="font-size: 13.5px; font-weight: 800; color: #94a3b8; margin-top: 2px;">Not consented</div>
           </div>
         </div>
       </div>
@@ -328,19 +328,19 @@
       <div id="modalProfileContactEditForm" hidden style="margin-top: 12px; border-top: 1px solid var(--line); padding-top: 12px;">
         <div style="margin-bottom: 10px;">
           <label for="modalEditUsernameInput" style="font-size: 12px; font-weight: 700; color: var(--muted); display: block; margin-bottom: 4px;">USERNAME / NAME</label>
-          <input type="text" id="modalEditUsernameInput" style="width: 100%; padding: 8px 10px; border: 1px solid var(--glass-border-strong); border-radius: 12px; font-size: 16px; font-weight: 600; background: #ffffff; color: var(--ink); outline: none;" />
+          <input type="text" id="modalEditUsernameInput" style="width: 100%; padding: 8px 10px; border: 1px solid var(--glass-border-strong); border-radius: 10px; font-size: 16px; font-weight: 600; background: rgba(7, 11, 24, 0.78); color: var(--ink); outline: none;" />
         </div>
         <div style="margin-bottom: 10px;">
           <label for="modalEditMobileInput" style="font-size: 12px; font-weight: 700; color: var(--muted); display: block; margin-bottom: 4px;">MOBILE NUMBER (10 DIGITS)</label>
-          <input type="tel" id="modalEditMobileInput" placeholder="e.g. 9876543210" style="width: 100%; padding: 8px 10px; border: 1px solid var(--glass-border-strong); border-radius: 12px; font-size: 16px; font-weight: 600; background: #ffffff; color: var(--ink); outline: none;" />
+          <input type="tel" id="modalEditMobileInput" placeholder="e.g. 9876543210" style="width: 100%; padding: 8px 10px; border: 1px solid var(--glass-border-strong); border-radius: 10px; font-size: 16px; font-weight: 600; background: rgba(7, 11, 24, 0.78); color: var(--ink); outline: none;" />
         </div>
         <div style="margin-bottom: 12px;">
           <label style="display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; color: var(--ink); cursor: pointer;">
-            <input type="checkbox" id="modalEditWhatsappCheckbox" style="width: 16px; height: 16px; accent-color: #e05a3f;" />
+            <input type="checkbox" id="modalEditWhatsappCheckbox" style="width: 16px; height: 16px; accent-color: #0d9488;" />
             <span>I agree to receive Crack SQL updates on WhatsApp.</span>
           </label>
         </div>
-        <div id="modalEditContactError" style="display: none; font-size: 12px; color: #dc2626; font-weight: 700; margin-bottom: 8px;"></div>
+        <div id="modalEditContactError" style="display: none; font-size: 12px; color: #f87171; font-weight: 700; margin-bottom: 8px;"></div>
         <div style="display: flex; gap: 8px;">
           <button class="action secondary sm" onclick="toggleEditProfileContactForm(false)">Cancel</button>
           <button class="action primary sm" id="modalEditContactSaveBtn" onclick="saveProfileModalContactChanges()">Save Contact Details</button>
@@ -348,21 +348,21 @@
       </div>
     </div>
 
-    <div style="background: #f5f5f4; border: 1px solid var(--line); border-radius: 18px; padding: 14px; margin-bottom: 16px;">
+    <div style="background: rgba(9, 17, 34, 0.78); border: 1px solid var(--line); border-radius: 16px; padding: 14px; margin-bottom: 16px;">
       <div style="font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted); margin-bottom: 10px;">Practice Overview</div>
       <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
-        <div style="background: #ffffff; border: 1px solid var(--line); border-radius: 14px; padding: 10px;">
+        <div style="background: rgba(16, 30, 54, 0.9); border: 1px solid var(--line); border-radius: 12px; padding: 10px;">
           <div style="font-size: 12px; color: var(--muted); font-weight: 700;">Verified SQLs</div>
-          <div id="modalProfileSolved" style="font-size: 20px; font-weight: 900; color: #111111; margin-top: 2px;">0 / 240</div>
+          <div id="modalProfileSolved" style="font-size: 20px; font-weight: 900; color: #5eead4; margin-top: 2px;">0 / 240</div>
         </div>
-        <div style="background: #ffffff; border: 1px solid var(--line); border-radius: 14px; padding: 10px;">
+        <div style="background: rgba(16, 30, 54, 0.9); border: 1px solid var(--line); border-radius: 12px; padding: 10px;">
           <div style="font-size: 12px; color: var(--muted); font-weight: 700;">Account Status</div>
-          <div id="modalProfileSync" style="font-size: 12px; font-weight: 800; color: #0f766e; margin-top: 6px;">Saved Locally</div>
+          <div id="modalProfileSync" style="font-size: 12px; font-weight: 800; color: #6ee7b7; margin-top: 6px;">Saved Locally</div>
         </div>
-        <div style="background: #ffffff; border: 1px solid rgba(224, 90, 63, 0.25); border-radius: 14px; padding: 10px; grid-column: span 2; display: flex; justify-content: space-between; align-items: center;">
+        <div style="background: rgba(16, 30, 54, 0.9); border: 1px solid rgba(212, 175, 55, 0.35); border-radius: 12px; padding: 10px; grid-column: span 2; display: flex; justify-content: space-between; align-items: center;">
           <div>
             <div style="font-size: 12px; color: var(--muted); font-weight: 700;">Certificates of Completion</div>
-            <div id="modalProfileCertificates" style="font-size: 17px; font-weight: 900; color: #e05a3f; margin-top: 2px;">0 / 21 Earned</div>
+            <div id="modalProfileCertificates" style="font-size: 17px; font-weight: 900; color: #fbbf24; margin-top: 2px;">0 / 21 Earned</div>
           </div>
           <button class="ghost-btn-sm" onclick="closeProfileModal(); showScreen('progress');" style="font-size: 12px; padding: 4px 10px;">
             View All →
@@ -614,7 +614,7 @@
         <div class="share-caption-card-box">
           <textarea id="instagramCaptionBox" class="share-caption-textarea" readonly></textarea>
         </div>
-        <button type="button" class="share-step-btn" id="igCopyCaptionBtn" onclick="handleCopyInstagramCaption()" disabled style="background: #f5f5f4; color: #737373; border: 1px solid rgba(17,17,17,0.1);">
+        <button type="button" class="share-step-btn" id="igCopyCaptionBtn" onclick="handleCopyInstagramCaption()" disabled style="background: rgba(255, 255, 255, 0.08); color: #94a3b8;">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
             <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
@@ -696,7 +696,7 @@
         <div class="share-caption-card-box">
           <textarea id="linkedInCaptionBox" class="share-caption-textarea" readonly></textarea>
         </div>
-        <button type="button" class="share-step-btn" id="liCopyCaptionBtn" onclick="handleCopyLinkedInCaption()" disabled style="background: #f5f5f4; color: #737373; border: 1px solid rgba(17,17,17,0.1);">
+        <button type="button" class="share-step-btn" id="liCopyCaptionBtn" onclick="handleCopyLinkedInCaption()" disabled style="background: rgba(255, 255, 255, 0.08); color: #94a3b8;">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
             <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
@@ -791,7 +791,7 @@
 <div id="mandatoryFeedbackModal" class="modal-backdrop" hidden>
   <div class="modal-dialog" style="max-width: 480px; width: 100%; padding: 26px 22px 22px; text-align: center; border-radius: 24px; box-sizing: border-box;">
     <div style="font-size: 46px; line-height: 1; margin-bottom: 8px;">🎉</div>
-    <div style="display: inline-block; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.8px; padding: 4px 12px; border-radius: 999px; background: rgba(224, 90, 63, 0.12); color: #c9492f; border: 1px solid rgba(224, 90, 63, 0.28); margin-bottom: 8px;" id="mandatoryFeedbackBadge">
+    <div style="display: inline-block; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.8px; padding: 4px 12px; border-radius: 999px; background: rgba(212, 175, 55, 0.16); color: #fbbf24; border: 1px solid rgba(212, 175, 55, 0.42); margin-bottom: 8px;" id="mandatoryFeedbackBadge">
       All 20 Questions Completed
     </div>
     <h2 style="margin: 0 0 6px; font-size: 21px; font-weight: 900; color: var(--ink);" id="mandatoryFeedbackTitle">
@@ -807,25 +807,25 @@
         How did this level feel?
       </label>
       <div class="feedback-emoji-grid" id="mandatoryEmojiGrid" style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px;">
-        <button type="button" class="feedback-emoji-btn mandatory-emoji-btn" data-emoji="Too Easy" onclick="selectMandatoryFeedbackEmoji('Too Easy', this)" style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 8px 4px; border: 1.5px solid rgba(17, 17, 17, 0.1); border-radius: 12px; background: #f5f5f4; cursor: pointer; transition: all 0.15s ease;">
+        <button type="button" class="feedback-emoji-btn mandatory-emoji-btn" data-emoji="Too Easy" onclick="selectMandatoryFeedbackEmoji('Too Easy', this)" style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 8px 4px; border: 1.5px solid rgba(148, 163, 184, 0.26); border-radius: 10px; background: rgba(22, 33, 64, 0.9); cursor: pointer; transition: all 0.15s ease;">
           <span style="font-size: 20px;">🥱</span>
-          <span style="font-size: 12px; font-weight: 700; color: #111111; margin-top: 4px; text-align: center; line-height: 1.1;">Too Easy</span>
+          <span style="font-size: 12px; font-weight: 700; color: #cbd5e1; margin-top: 4px; text-align: center; line-height: 1.1;">Too Easy</span>
         </button>
-        <button type="button" class="feedback-emoji-btn mandatory-emoji-btn" data-emoji="Good Challenge" onclick="selectMandatoryFeedbackEmoji('Good Challenge', this)" style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 8px 4px; border: 1.5px solid rgba(17, 17, 17, 0.1); border-radius: 12px; background: #f5f5f4; cursor: pointer; transition: all 0.15s ease;">
+        <button type="button" class="feedback-emoji-btn mandatory-emoji-btn" data-emoji="Good Challenge" onclick="selectMandatoryFeedbackEmoji('Good Challenge', this)" style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 8px 4px; border: 1.5px solid rgba(148, 163, 184, 0.26); border-radius: 10px; background: rgba(22, 33, 64, 0.9); cursor: pointer; transition: all 0.15s ease;">
           <span style="font-size: 20px;">👍</span>
-          <span style="font-size: 12px; font-weight: 700; color: #111111; margin-top: 4px; text-align: center; line-height: 1.1;">Good Challenge</span>
+          <span style="font-size: 12px; font-weight: 700; color: #cbd5e1; margin-top: 4px; text-align: center; line-height: 1.1;">Good Challenge</span>
         </button>
-        <button type="button" class="feedback-emoji-btn mandatory-emoji-btn" data-emoji="Hard but Fair" onclick="selectMandatoryFeedbackEmoji('Hard but Fair', this)" style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 8px 4px; border: 1.5px solid rgba(17, 17, 17, 0.1); border-radius: 12px; background: #f5f5f4; cursor: pointer; transition: all 0.15s ease;">
+        <button type="button" class="feedback-emoji-btn mandatory-emoji-btn" data-emoji="Hard but Fair" onclick="selectMandatoryFeedbackEmoji('Hard but Fair', this)" style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 8px 4px; border: 1.5px solid rgba(148, 163, 184, 0.26); border-radius: 10px; background: rgba(22, 33, 64, 0.9); cursor: pointer; transition: all 0.15s ease;">
           <span style="font-size: 20px;">🤔</span>
-          <span style="font-size: 12px; font-weight: 700; color: #111111; margin-top: 4px; text-align: center; line-height: 1.1;">Hard but Fair</span>
+          <span style="font-size: 12px; font-weight: 700; color: #cbd5e1; margin-top: 4px; text-align: center; line-height: 1.1;">Hard but Fair</span>
         </button>
-        <button type="button" class="feedback-emoji-btn mandatory-emoji-btn" data-emoji="Too Hard" onclick="selectMandatoryFeedbackEmoji('Too Hard', this)" style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 8px 4px; border: 1.5px solid rgba(17, 17, 17, 0.1); border-radius: 12px; background: #f5f5f4; cursor: pointer; transition: all 0.15s ease;">
+        <button type="button" class="feedback-emoji-btn mandatory-emoji-btn" data-emoji="Too Hard" onclick="selectMandatoryFeedbackEmoji('Too Hard', this)" style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 8px 4px; border: 1.5px solid rgba(148, 163, 184, 0.26); border-radius: 10px; background: rgba(22, 33, 64, 0.9); cursor: pointer; transition: all 0.15s ease;">
           <span style="font-size: 20px;">🤯</span>
-          <span style="font-size: 12px; font-weight: 700; color: #111111; margin-top: 4px; text-align: center; line-height: 1.1;">Too Hard</span>
+          <span style="font-size: 12px; font-weight: 700; color: #cbd5e1; margin-top: 4px; text-align: center; line-height: 1.1;">Too Hard</span>
         </button>
-        <button type="button" class="feedback-emoji-btn mandatory-emoji-btn" data-emoji="Confusing" onclick="selectMandatoryFeedbackEmoji('Confusing', this)" style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 8px 4px; border: 1.5px solid rgba(17, 17, 17, 0.1); border-radius: 12px; background: #f5f5f4; cursor: pointer; transition: all 0.15s ease;">
+        <button type="button" class="feedback-emoji-btn mandatory-emoji-btn" data-emoji="Confusing" onclick="selectMandatoryFeedbackEmoji('Confusing', this)" style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 8px 4px; border: 1.5px solid rgba(148, 163, 184, 0.26); border-radius: 10px; background: rgba(22, 33, 64, 0.9); cursor: pointer; transition: all 0.15s ease;">
           <span style="font-size: 20px;">❓</span>
-          <span style="font-size: 12px; font-weight: 700; color: #111111; margin-top: 4px; text-align: center; line-height: 1.1;">Confusing</span>
+          <span style="font-size: 12px; font-weight: 700; color: #cbd5e1; margin-top: 4px; text-align: center; line-height: 1.1;">Confusing</span>
         </button>
       </div>
     </div>
@@ -833,9 +833,9 @@
     <!-- Required Text Area -->
     <div style="text-align: left; margin-bottom: 14px;">
       <label for="mandatoryFeedbackText" style="font-size: 12px; font-weight: 700; color: var(--ink); display: block; margin-bottom: 6px;">
-        Your Written Feedback <span style="color: #dc2626;">* (Mandatory to unlock next level)</span>
+        Your Written Feedback <span style="color: #f87171;">* (Mandatory to unlock next level)</span>
       </label>
-      <textarea id="mandatoryFeedbackText" rows="3" placeholder="Tell us what you learned, what was clear, or what can be improved (required)..." style="width: 100%; padding: 10px 12px; border: 1.5px solid var(--glass-border-strong); border-radius: 12px; font-size: 16px; font-family: inherit; background: #ffffff; color: var(--ink); resize: vertical; box-sizing: border-box; outline: none;" oninput="onMandatoryFeedbackInput()"></textarea>
+      <textarea id="mandatoryFeedbackText" rows="3" placeholder="Tell us what you learned, what was clear, or what can be improved (required)..." style="width: 100%; padding: 10px 12px; border: 1.5px solid var(--glass-border-strong); border-radius: 10px; font-size: 16px; font-family: inherit; background: var(--glass-fill-sunken); color: var(--ink); resize: vertical; box-sizing: border-box; outline: none;" oninput="onMandatoryFeedbackInput()"></textarea>
       <div id="mandatoryFeedbackError" style="color: #f87171; font-size: 12px; font-weight: 700; margin-top: 4px; display: none;">
         Please type your feedback before submitting.
       </div>
@@ -1057,7 +1057,7 @@
   <div class="header">
     <div style="display:flex;align-items:center;gap:14px;">
       <div class="sql-mascot-badge" aria-hidden="true" title="Crack SQL">
-        <span class="d2d-monogram-badge">D2D</span>
+        <img src="public/logo.png" width="52" height="52" decoding="async" alt="Crack SQL Logo" class="header-vault-logo" />
       </div>
       <div>
         <div class="d2d-company-kicker">Data2Dashboard</div>
@@ -1132,34 +1132,6 @@
           </div>
         </div>
       </div>
-    </div>
-  </div>
-
-  <!-- Bento Dashboard Greeting Strip -->
-  <div class="bento-hero-strip" id="bentoHeroStrip">
-    <div class="bento-hero-left">
-      <div class="bento-count-circle" aria-hidden="true">420</div>
-      <div class="bento-date-meta">
-        <span class="bento-date-title">SQL Studio</span>
-        <span class="bento-date-sub">7 Domains • 3 Levels</span>
-      </div>
-      <button type="button" class="bento-coral-pill" onclick="document.getElementById('domainMissionsSection')?.scrollIntoView({behavior:'smooth'})">
-        <span>Explore Domains</span>
-        <span aria-hidden="true">→</span>
-      </button>
-      <button type="button" class="bento-circle-icon-btn" onclick="openMyProgress()" aria-label="My Progress" title="My Progress">
-        <span aria-hidden="true">📊</span>
-        <span class="bento-dot" aria-hidden="true"></span>
-      </button>
-    </div>
-    <div class="bento-hero-right">
-      <div class="bento-greeting-text">
-        <div class="bento-greeting-primary">Hey, Ready to crack SQL? 👋</div>
-        <div class="bento-greeting-secondary">Think first, then write PostgreSQL!</div>
-      </div>
-      <button type="button" class="bento-circle-icon-btn" onclick="openOnboarding()" aria-label="How it works" title="How it works">
-        <span aria-hidden="true">💡</span>
-      </button>
     </div>
   </div>
 
@@ -1931,7 +1903,7 @@
         <div style="font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.7px; color: var(--accent-cyan);">Reference PostgreSQL Query</div>
         <pre class="generated-sql-pre"><code id="generatedSqlCode"></code></pre>
       </div>
-      <div id="fiddleCopyConfirmation" class="small" role="status" aria-live="polite" style="margin-top: 10px; color: #0f766e; font-weight: 700; min-height: 18px;"></div>
+      <div id="fiddleCopyConfirmation" class="small" role="status" aria-live="polite" style="margin-top: 10px; color: #5eead4; font-weight: 700; min-height: 18px;"></div>
     </div>
 
     <!-- Empty Answer Warning Dialog (Check My Thinking) -->
