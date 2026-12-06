@@ -938,6 +938,31 @@ function getScenarioDataEngineerThinking(scenario) {
   return { step1, step2, step3 };
 }
 
+const UI_SVG_PATHS = {
+  user: '<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+  lock: '<rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+  trophy: '<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>',
+  lightbulb: '<path d="M9 18h6"/><path d="M10 22h4"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/>',
+  download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>',
+  bolt: '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>',
+  target: '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
+  edit: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>'
+};
+
+function uiSvgIcon(name, size = 15, extraStyle = '') {
+  const paths = UI_SVG_PATHS[name] || UI_SVG_PATHS.target;
+  const styleAttr = extraStyle ? ` style="${extraStyle}"` : '';
+  return `<svg class="ui-svg-icon" viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"${styleAttr}>${paths}</svg>`;
+}
+
+const GOOGLE_G_ICON_SVG = `<svg class="google-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="flex-shrink:0;"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/></svg>`;
+
+function renderDomainAppIconHtml(domain, extraClass = '') {
+  const slug = getDomainSlug(domain);
+  const cls = extraClass ? `domain-icon-wrap ${extraClass}` : 'domain-icon-wrap';
+  return `<div class="${cls}"><img src="public/icons/${escapeHtml(slug)}.png" alt="${escapeHtml(domain)}" loading="lazy" /></div>`;
+}
+
 function renderHowToThinkCard(scenario) {
   if (!scenario) return '';
 
@@ -950,7 +975,7 @@ function renderHowToThinkCard(scenario) {
   return `
     <div class="how-to-think-card-v2">
       <div class="how-to-think-header">
-        <span class="how-to-think-lightbulb">💡</span>
+        <span class="how-to-think-lightbulb">${uiSvgIcon('lightbulb', 16)}</span>
         <span class="how-to-think-heading">How to Think Like a Data Engineer</span>
       </div>
       <div class="how-to-think-steps-list">
@@ -2977,7 +3002,7 @@ function onLockedLevelClick(domain, level) {
   const msg = `Complete all 20 scenarios and submit feedback in ${domain} (${prevLevel}) to unlock ${level} Level.`;
   showChooseLevelNotice(msg, true);
   showProgressionNoticeModal({
-    title: `🔒 ${domain} • ${level} Locked`,
+    title: `${domain} • ${level} Locked`,
     message: msg,
     actionLabel: `Practice ${prevLevel} →`,
     onAction: () => {
@@ -3007,8 +3032,8 @@ function getAvailableDomains() {
 function openChooseLevelModal(domain) {
   const modal = $('chooseLevelModal');
   if (!modal) return;
-  const meta = DOMAIN_METAS[domain] || { icon: '📁', note: `${domain} (60)` };
-  if ($('chooseLevelDomainIcon')) $('chooseLevelDomainIcon').textContent = meta.icon;
+  const domainIconEl = $('chooseLevelDomainIcon');
+  if (domainIconEl) domainIconEl.innerHTML = renderDomainAppIconHtml(domain, 'domain-icon-wrap-sm');
   if ($('chooseLevelDomainName')) $('chooseLevelDomainName').textContent = domain;
   if ($('chooseLevelDomainDescName')) $('chooseLevelDomainDescName').textContent = domain;
 
@@ -3087,7 +3112,7 @@ function renderChooseLevelScenarios() {
     const isLocked = !completed && totalCompleted >= 5 && !isPaidUnlocked && !isCurrentUserAdmin;
     let statusBadge = `<span style="font-size:10.5px;font-weight:700;color:#94a3b8;background:rgba(148,163,184,0.12);padding:2px 7px;border-radius:999px;">Q${idx + 1}</span>`;
     if (isLocked) {
-      statusBadge = `<span style="font-size:10.5px;font-weight:800;color:#fbbf24;background:rgba(245,158,11,0.15);padding:2px 7px;border-radius:999px;">🔒 Premium</span>`;
+      statusBadge = `<span style="display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:800;color:#fbbf24;background:rgba(245,158,11,0.15);padding:2px 7px;border-radius:999px;">${uiSvgIcon('lock', 11)} Premium</span>`;
     } else if (completed) {
       statusBadge = `<span style="font-size:10.5px;font-weight:800;color:#34d399;background:rgba(16,185,129,0.16);padding:2px 7px;border-radius:999px;">✓ Solved</span>`;
     } else if (attempted) {
@@ -3164,9 +3189,7 @@ function renderDomainAndLevelPickers() {
            aria-checked="${isActive ? 'true' : 'false'}"
            tabindex="0" 
            aria-label="${escapeHtml(domain)} domain mission">
-        <div class="mission-icon-box">
-          ${meta.svg || `<span>${meta.icon}</span>`}
-        </div>
+        ${renderDomainAppIconHtml(domain)}
         <div class="mission-info">
           <div class="mission-title-row">
             <span class="mission-name">${escapeHtml(domain)}</span>
@@ -3240,7 +3263,7 @@ function renderDomainAndLevelPickers() {
              aria-checked="${isCurrent ? 'true' : 'false'}"
              aria-disabled="${isLocked ? 'true' : 'false'}">
           <div class="level-option-left">
-            <div class="level-option-name">${lvl} ${isLocked ? '🔒' : ''} ${isCurrent ? '<span class="selection-indicator-badge">✓ Selected</span>' : ''}</div>
+            <div class="level-option-name">${lvl} ${isLocked ? uiSvgIcon('lock', 14) : ''} ${isCurrent ? '<span class="selection-indicator-badge">✓ Selected</span>' : ''}</div>
             <div class="level-option-subtitle">${subtitle}</div>
           </div>
           <div class="level-option-right">
@@ -4349,9 +4372,9 @@ function openMotivationPopup(score) {
           const nextLabel = (selectedLevel === 'Expert')
             ? (nextTarget.type === 'domain' ? nextTarget.nextDomain : 'Final Domain')
             : nextTarget.nextLevel;
-          nextBtn.innerHTML = `<span>Submit Feedback to Unlock ${nextLabel}</span> <span class="btn-icon">📝</span>`;
+          nextBtn.innerHTML = `<span>Submit Feedback to Unlock ${nextLabel}</span> <span class="btn-icon">${uiSvgIcon('edit', 14)}</span>`;
         } else {
-          nextBtn.innerHTML = `<span>Complete Level & View Certificate</span> <span class="btn-icon">🏆</span>`;
+          nextBtn.innerHTML = `<span>Complete Level & View Certificate</span> <span class="btn-icon">${uiSvgIcon('trophy', 14)}</span>`;
         }
       } else {
         nextBtn.innerHTML = `<span>Next Scenario</span> <span class="btn-icon">→</span>`;
@@ -6068,7 +6091,7 @@ function renderScenarioCatalog() {
     let badgeText = 'Not started';
     if (isLocked) {
       badgeClass = 'status-pill warn';
-      badgeText = '🔒 Unlock (₹49)';
+      badgeText = `${uiSvgIcon('lock', 11, 'margin-right:3px;')}Unlock (₹49)`;
     } else if (completed) {
       badgeClass = 'status-pill verified';
       badgeText = '✓ Completed';
@@ -6077,7 +6100,7 @@ function renderScenarioCatalog() {
       badgeText = (typeof e.assessment?.score === 'number') ? `Attempted (${e.assessment.score}/10)` : 'In Progress';
     } else if (e.sql && String(e.sql).trim()) {
       badgeClass = 'status-pill draft';
-      badgeText = '📝 Draft';
+      badgeText = `${uiSvgIcon('edit', 11, 'margin-right:3px;')}Draft`;
     }
     return `
       <div class="catalog-item ${isCurrent ? 'active' : ''}" onclick="openScenario('${s.id}')">
@@ -6380,7 +6403,7 @@ function renderCertificatesSection() {
   if (filtered.length === 0) {
     grid.innerHTML = `
       <div style="grid-column: 1 / -1; text-align: center; padding: 32px 16px; color: var(--muted); background: rgba(9, 17, 34, 0.78); border: 1px dashed rgba(148, 163, 184, 0.28); border-radius: 16px;">
-        <div style="font-size: 28px; margin-bottom: 8px;">${currentCertFilter === 'earned' ? '🏆' : '🔒'}</div>
+        <div style="margin-bottom: 10px; color: ${currentCertFilter === 'earned' ? '#f59e0b' : '#94a3b8'};">${uiSvgIcon(currentCertFilter === 'earned' ? 'trophy' : 'lock', 28)}</div>
         <div style="font-weight: 700; font-size: 14px; color: var(--ink);">
           ${currentCertFilter === 'earned' ? 'No certificates earned yet.' : 'All 21 certificates earned!'}
         </div>
@@ -6400,28 +6423,28 @@ function renderCertificatesSection() {
     const isNotStarted = !isEarned && isUnlocked && c.completedCount === 0;
 
     let cardClass = 'cert-card-item';
-    let icon = '🎯';
+    let icon = uiSvgIcon('target', 16);
     let statusBadgeHtml = '';
     let statusText = '';
     let actions = '';
 
     if (isEarned) {
       cardClass = 'cert-card-item earned';
-      icon = '🏆';
+      icon = uiSvgIcon('trophy', 16, 'color:#f59e0b;');
       statusBadgeHtml = `<span style="font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: #dcfce7; color: #15803d; border: 1px solid #bbf7d0;">✓ Earned</span>`;
       statusText = `Completed 20/20 • Awarded ${c.completionDate}`;
       actions = `
         <button class="action primary sm" style="padding:6px 12px;font-size:12px;font-weight:700;" onclick="closeAllCertificatesModal(); viewCertificate('${c.domain}','${c.level}','${c.completionDate}')">
           View Certificate
         </button>
-        <button class="action secondary sm" style="padding:6px 10px;font-size:12px;" onclick="downloadCertificateDirect('${c.domain}','${c.level}','${c.completionDate}')" title="Download High-Res PNG">
-          📥 Download
+        <button class="action secondary sm" style="padding:6px 10px;font-size:12px;display:inline-flex;align-items:center;gap:4px;" onclick="downloadCertificateDirect('${c.domain}','${c.level}','${c.completionDate}')" title="Download High-Res PNG">
+          ${uiSvgIcon('download', 13)}<span>Download</span>
         </button>
       `;
     } else if (isLocked) {
       cardClass = 'cert-card-item locked';
-      icon = '🔒';
-      statusBadgeHtml = `<span style="font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: rgba(15, 23, 42, 0.85); color: #94a3b8; border: 1px solid rgba(148, 163, 184, 0.24);">🔒 Locked</span>`;
+      icon = uiSvgIcon('lock', 16, 'color:#94a3b8;');
+      statusBadgeHtml = `<span style="display:inline-flex;align-items:center;gap:4px;font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: rgba(15, 23, 42, 0.85); color: #94a3b8; border: 1px solid rgba(148, 163, 184, 0.24);">${uiSvgIcon('lock', 11)} Locked</span>`;
       if (c.level === 'Intermediate') {
         statusText = 'Complete Beginner (20/20) + Feedback to Unlock';
       } else if (c.level === 'Expert') {
@@ -6430,13 +6453,13 @@ function renderCertificatesSection() {
         statusText = 'Complete previous domain to unlock';
       }
       actions = `
-        <button class="ghost-btn-sm" style="padding:6px 12px;font-size:12px;color:#94a3b8;font-weight:700;border:1px solid rgba(148,163,184,0.24);background:rgba(9,17,34,0.75);" onclick="closeAllCertificatesModal(); practiceDomainAndLevel('${c.domain}','${c.level}')">
-          🔒 Locked • View Requirement
+        <button class="ghost-btn-sm" style="display:inline-flex;align-items:center;gap:5px;padding:6px 12px;font-size:12px;color:#94a3b8;font-weight:700;border:1px solid rgba(148,163,184,0.24);background:rgba(9,17,34,0.75);" onclick="closeAllCertificatesModal(); practiceDomainAndLevel('${c.domain}','${c.level}')">
+          ${uiSvgIcon('lock', 12)}<span>Locked • View Requirement</span>
         </button>
       `;
     } else if (isInProgress) {
       cardClass = 'cert-card-item in-progress';
-      icon = '⚡';
+      icon = uiSvgIcon('bolt', 16, 'color:#0ea5e9;');
       statusBadgeHtml = `<span style="font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: rgba(212, 175, 55, 0.18); color: #fbbf24; border: 1px solid rgba(212, 175, 55, 0.42);">In Progress (${c.completedCount}/20)</span>`;
       statusText = `${c.completedCount} / 20 Scenarios Solved`;
       actions = `
@@ -6446,7 +6469,7 @@ function renderCertificatesSection() {
       `;
     } else {
       cardClass = 'cert-card-item';
-      icon = '🎯';
+      icon = uiSvgIcon('target', 16, 'color:#9ca3af;');
       statusBadgeHtml = `<span style="font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: rgba(15, 23, 42, 0.85); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.24);">Not Started (0/20)</span>`;
       statusText = `0 / 20 Scenarios Solved • Unlocked`;
       actions = `
@@ -6693,8 +6716,9 @@ function renderAuth() {
           <div style="font-size: 12.5px; color: #9ca3af; margin-top: 2px;">Save your Thinking Scores across devices and claim verified SQL certificates.</div>
         </div>
         <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
-          <button type="button" class="action primary" onclick="requestGoogleLogin({ destination: 'practice' })" style="padding: 9px 16px; font-size: 13.5px; font-weight: 700; background: #ffffff; border: 1px solid #ffffff; color: #0b111e; border-radius: 10px; white-space: nowrap;">
-            Continue with Google
+          <button type="button" class="action primary" onclick="requestGoogleLogin({ destination: 'practice' })" style="padding: 9px 16px; font-size: 13.5px; font-weight: 700; background: #ffffff; border: 1px solid #ffffff; color: #0b111e; border-radius: 10px; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; gap: 8px;">
+            ${GOOGLE_G_ICON_SVG}
+            <span>Continue with Google</span>
           </button>
         </div>
       </div>
@@ -7775,7 +7799,7 @@ function renderProfileAvatar() {
     } else if (info.isLoggedIn) {
       avatarContent.innerHTML = `<span class="profile-avatar-initial">${escapeHtml(info.initial)}</span>`;
     } else {
-      avatarContent.innerHTML = `<span style="font-size:18px;">👤</span>`;
+      avatarContent.innerHTML = uiSvgIcon('user', 18);
     }
   });
 
@@ -7786,7 +7810,7 @@ function renderProfileAvatar() {
     } else if (info.isLoggedIn) {
       ddAvatar.textContent = info.initial;
     } else {
-      ddAvatar.innerHTML = '👤';
+      ddAvatar.innerHTML = uiSvgIcon('user', 18);
     }
   }
 
@@ -7888,7 +7912,7 @@ function openProfileModal() {
     } else if (info.isLoggedIn) {
       mAvatar.textContent = info.initial;
     } else {
-      mAvatar.innerHTML = '👤';
+      mAvatar.innerHTML = uiSvgIcon('user', 28);
     }
   }
 
@@ -8481,9 +8505,9 @@ function renderMissionMap(domain, level) {
       clickHandler = `openScenario('${s.id}')`;
       ariaLabel = `Scenario ${num}: Available. Click to start practice.`;
     } else {
-      badgeHtml = `<span class="map-node-badge locked-badge" aria-hidden="true">🔒</span>`;
+      badgeHtml = `<span class="map-node-badge locked-badge" aria-hidden="true">${uiSvgIcon('lock', 12)}</span>`;
       const prevNum = num - 1;
-      clickHandler = `showMapNotice('🔒 Complete Scenario ${prevNum} first to unlock Scenario ${num}')`;
+      clickHandler = `showMapNotice('Complete Scenario ${prevNum} first to unlock Scenario ${num}')`;
       ariaLabel = `Scenario ${num}: Locked. Complete Scenario ${prevNum} to unlock.`;
     }
 

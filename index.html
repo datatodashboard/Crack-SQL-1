@@ -114,17 +114,17 @@
   <div class="modal-dialog modal-large">
     <div class="modal-header">
       <div class="modal-badge">Reasoning Comparison</div>
-      <button class="modal-close-btn" onclick="closeCompare()">✕</button>
+      <button class="modal-close-btn" onclick="closeCompare()" aria-label="Close"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
     </div>
     <h2 style="margin: 8px 0 16px; font-size: 20px;">Your Thinking vs. Expert Data Engineer</h2>
     
     <div class="compare-columns">
       <div class="compare-card user-plan">
-        <div class="compare-col-header">👤 Your Plan</div>
+        <div class="compare-col-header"><svg class="ui-svg-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-right:6px;"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Your Plan</div>
         <div id="userThinkingCompare" class="compare-content"></div>
       </div>
       <div class="compare-card expert-plan">
-        <div class="compare-col-header">💡 Expert Data Engineer Reasoning</div>
+        <div class="compare-col-header"><svg class="ui-svg-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-right:6px;"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/></svg>Expert Data Engineer Reasoning</div>
         <div id="expertThinkingCompare" class="compare-content"></div>
       </div>
     </div>
@@ -150,11 +150,11 @@
   <div class="modal-dialog" style="max-width: 480px; text-align: center;">
     <div class="modal-header">
       <div class="modal-badge" style="background:#fef3c7;color:#92400e;font-weight:800;">⭐ Premium Unlock</div>
-      <button class="modal-close-btn" onclick="closePaywallModal()">✕</button>
+      <button class="modal-close-btn" onclick="closePaywallModal()" aria-label="Close"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
     </div>
 
     <div style="padding: 16px 6px 10px;">
-      <div style="font-size: 36px; margin-bottom: 8px;">🎉</div>
+      <div style="display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:14px;background:rgba(14,165,233,0.12);border:1px solid rgba(14,165,233,0.28);color:#0ea5e9;margin-bottom:12px;"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg></div>
       <h2 style="margin: 0 0 8px; font-size: 20px; font-weight: 900; color: var(--ink);">
         You've completed your 5 free SQL thinking challenges!
       </h2>
@@ -288,12 +288,12 @@
   <div class="modal-dialog" style="max-width: 460px;">
     <div class="modal-header">
       <div class="modal-badge">User Profile Settings</div>
-      <button class="modal-close-btn" onclick="closeProfileModal()">✕</button>
+      <button class="modal-close-btn" onclick="closeProfileModal()" aria-label="Close"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
     </div>
     
     <div style="text-align: center; padding: 12px 0 14px;">
       <div id="modalProfileAvatar" class="dropdown-user-avatar" style="width: 68px; height: 68px; font-size: 26px; margin: 0 auto 10px; box-shadow: 0 4px 14px rgba(13,148,136,0.25);">
-        👤
+        <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
       </div>
       <div id="modalProfileUsernameBadge" style="display:none; font-size: 14px; font-weight: 800; color: #5eead4; margin-bottom: 4px;"></div>
       <h2 id="modalProfileName" style="margin: 0 0 2px; font-size: 20px; overflow-wrap: anywhere;">Guest Learner</h2>
@@ -407,7 +407,7 @@
 
     <!-- Tip / Guidance Box -->
     <div id="motivationTipBox" class="thinking-popup-tip-box">
-      <span class="thinking-popup-tip-icon">💡</span>
+      <span class="thinking-popup-tip-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/></svg></span>
       <span id="motivationTipText"></span>
     </div>
 
@@ -466,7 +466,7 @@
   <div class="modal-dialog modal-large" style="max-width: 860px; max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px); display: flex; flex-direction: column;">
     <div class="modal-header" style="padding-bottom: 12px; border-bottom: 1px solid var(--line); margin-bottom: 12px;">
       <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap; flex: 1;">
-        <span style="font-size: 22px;">🏆</span>
+        <span aria-hidden="true" style="display:inline-flex;align-items:center;color:#f59e0b;"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></span>
         <div>
           <h2 style="margin: 0; font-size: 19px; font-weight: 900; color: var(--ink);">My Certificates of Completion</h2>
           <div style="font-size: 12px; color: var(--muted); margin-top: 2px;">21 Total Credentials • 7 Industry Domains × 3 Skill Levels</div>
@@ -475,15 +475,15 @@
           0 / 21 Earned
         </span>
       </div>
-      <button class="thinking-modal-close" onclick="closeAllCertificatesModal()" aria-label="Close" type="button" style="position: static; margin-left: 8px;">✕</button>
+      <button class="thinking-modal-close" onclick="closeAllCertificatesModal()" aria-label="Close" type="button" style="position: static; margin-left: 8px;"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
     </div>
 
     <!-- Modal Filter / Tab Bar -->
     <div style="display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; align-items: center; justify-content: space-between;">
       <div style="display: flex; gap: 6px;">
         <button class="track-pill active" id="certFilterAll" onclick="filterAllCertificatesModal('all')">All (21)</button>
-        <button class="track-pill" id="certFilterEarned" onclick="filterAllCertificatesModal('earned')">Earned 🏆</button>
-        <button class="track-pill" id="certFilterLocked" onclick="filterAllCertificatesModal('locked')">Locked / In Progress 🔒</button>
+        <button class="track-pill" id="certFilterEarned" onclick="filterAllCertificatesModal('earned')" style="display:inline-flex;align-items:center;gap:5px;"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>Earned</button>
+        <button class="track-pill" id="certFilterLocked" onclick="filterAllCertificatesModal('locked')" style="display:inline-flex;align-items:center;gap:5px;"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Locked / In Progress</button>
       </div>
       <div style="font-size: 12px; color: var(--muted);">Complete 20 scenarios per level to claim credential</div>
     </div>
@@ -727,12 +727,12 @@
 <!-- Level Completion Achievement Modal (Question 20 Complete) -->
 <div id="levelCompletionModal" class="modal-backdrop" hidden onclick="if(event.target===this)closeLevelCompletionModal()">
   <div class="modal-dialog level-completion-dialog" style="position: relative; overflow: hidden;">
-    <button class="thinking-modal-close" onclick="closeLevelCompletionModal()" aria-label="Close" type="button" style="z-index: 20;">✕</button>
+    <button class="thinking-modal-close" onclick="closeLevelCompletionModal()" aria-label="Close" type="button" style="z-index: 20;"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
     <div class="level-completion-body" style="position: relative; z-index: 2;">
       <!-- Celebration / Appreciation Sparks Animation Layer -->
       <div id="levelCompletionSparks" class="level-sparks-layer"></div>
 
-      <div class="level-completion-trophy">🏆</div>
+      <div class="level-completion-trophy" aria-hidden="true"><svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="#f59e0b" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></div>
       <div class="level-completion-badge" id="levelCompletionBadge">Level Complete</div>
       <h2 class="level-completion-title" id="levelCompletionTitle">[Level] Level Completed</h2>
       <p class="level-completion-subtitle" id="levelCompletionSubtitle">
@@ -741,8 +741,9 @@
 
       <!-- Clear Hyperlink-style "Collect Your Certificate" Button -->
       <div style="margin: 12px 0 16px;">
-        <a href="#" id="collectCertHyperlinkBtn" onclick="event.preventDefault(); handleViewCertificateFromAchievement();" class="collect-cert-hyperlink-btn">
-          🎓 Collect Your Certificate →
+        <a href="#" id="collectCertHyperlinkBtn" onclick="event.preventDefault(); handleViewCertificateFromAchievement();" class="collect-cert-hyperlink-btn" style="display:inline-flex;align-items:center;gap:6px;">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          <span>Collect Your Certificate →</span>
         </a>
       </div>
       
@@ -763,14 +764,17 @@
 
       <!-- Actions -->
       <div class="level-completion-actions">
-        <button class="action primary level-cert-btn" id="levelCompletionViewCertBtn" onclick="handleViewCertificateFromAchievement()" type="button">
-          <span>🏆 View Certificate</span>
+        <button class="action primary level-cert-btn" id="levelCompletionViewCertBtn" onclick="handleViewCertificateFromAchievement()" type="button" style="display:inline-flex;align-items:center;justify-content:center;gap:6px;">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+          <span>View Certificate</span>
         </button>
-        <button class="action secondary level-download-btn" id="levelCompletionDownloadCertBtn" onclick="handleDownloadCertificateFromAchievement()" type="button" style="padding: 11px; font-weight: 700;">
-          <span>📥 Download Certificate</span>
+        <button class="action secondary level-download-btn" id="levelCompletionDownloadCertBtn" onclick="handleDownloadCertificateFromAchievement()" type="button" style="padding: 11px; font-weight: 700; display:inline-flex;align-items:center;justify-content:center;gap:6px;">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>Download Certificate</span>
         </button>
-        <button class="action secondary level-instagram-btn" onclick="openInstagramShareModal()" type="button" style="padding: 11px; font-weight: 700; grid-column: span 2;">
-          <span>📸 Share on Instagram (Optional)</span>
+        <button class="action secondary level-instagram-btn" onclick="openInstagramShareModal()" type="button" style="padding: 11px; font-weight: 700; grid-column: span 2; display:inline-flex;align-items:center;justify-content:center;gap:6px;">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          <span>Share on Instagram (Optional)</span>
         </button>
       </div>
 
@@ -855,7 +859,7 @@
 <!-- Progression Lock Notice Modal -->
 <div id="progressionNoticeModal" class="modal-backdrop" hidden onclick="if(event.target===this)closeProgressionNoticeModal()">
   <div class="modal-dialog" style="max-width: 440px; width: 100%; padding: 24px 20px; text-align: center; border-radius: 20px; box-sizing: border-box; box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.25);">
-    <div style="font-size: 42px; margin-bottom: 8px;">🔒</div>
+    <div style="display:inline-flex;align-items:center;justify-content:center;width:54px;height:54px;border-radius:14px;background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.3);color:#f59e0b;margin-bottom:12px;" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
     <h2 style="margin: 0 0 8px; font-size: 19px; font-weight: 900; color: var(--ink);" id="progressionNoticeTitle">
       Level Locked
     </h2>
@@ -876,7 +880,7 @@
 <!-- Google Login Popup Modal (Shown on Practice / Protected Entry) -->
 <section id="loginScreen" class="login-gate-screen" hidden onclick="if(event.target===this)cancelGoogleLoginPopup()">
   <div class="login-card" role="dialog" aria-modal="true" aria-labelledby="loginPopupTitle">
-    <button type="button" class="modal-close-btn" id="closeLoginPopupBtn" onclick="cancelGoogleLoginPopup()" aria-label="Close" style="position:absolute;top:16px;right:16px;">✕</button>
+    <button type="button" class="modal-close-btn" id="closeLoginPopupBtn" onclick="cancelGoogleLoginPopup()" aria-label="Close" style="position:absolute;top:16px;right:16px;"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
     <div class="login-logo-badge"><img src="public/logo.png" width="58" height="58" loading="lazy" decoding="async" alt="Crack SQL" class="login-logo-img" /></div>
     <div class="login-kicker">Data2Dashboard</div>
     <h1 class="login-title" id="loginPopupTitle">Crack SQL</h1>
@@ -914,7 +918,7 @@
 <!-- Sandbox Auth Required Modal (Plain Panel - Restricted Action / Free Limit Reached) -->
 <div id="sandboxAuthRequiredModal" class="choose-level-backdrop" hidden onclick="if(event.target===this)closeSandboxAuthModal()">
   <div class="login-card" role="dialog" aria-modal="true" aria-labelledby="sandboxAuthTitle" style="max-width:440px;text-align:center;">
-    <button type="button" class="modal-close-btn" onclick="closeSandboxAuthModal()" aria-label="Close" style="position:absolute;top:16px;right:16px;">✕</button>
+    <button type="button" class="modal-close-btn" onclick="closeSandboxAuthModal()" aria-label="Close" style="position:absolute;top:16px;right:16px;"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
     <div class="login-logo-badge"><img src="public/logo.png" width="58" height="58" loading="lazy" decoding="async" alt="Crack SQL" class="login-logo-img" /></div>
     <div class="login-kicker">Data2Dashboard</div>
     <h2 class="login-title" id="sandboxAuthTitle" style="font-size:22px;margin-top:8px;">Sign In to Continue</h2>
@@ -943,14 +947,14 @@
   <div class="choose-level-dialog" role="dialog" aria-modal="true" aria-labelledby="chooseLevelTitle">
     <div class="choose-level-topbar">
       <div class="choose-level-domain-pill">
-        <span class="choose-level-domain-icon" id="chooseLevelDomainIcon">🏦</span>
+        <span class="choose-level-domain-icon" id="chooseLevelDomainIcon"><div class="domain-icon-wrap domain-icon-wrap-sm"><img src="public/icons/banking.png" alt="Banking" /></div></span>
         <span id="chooseLevelDomainName">Banking</span>
       </div>
       <div style="display:flex;align-items:center;gap:6px;">
         <button type="button" class="ghost-btn-sm" id="chooseLevelBackBtn" onclick="closeChooseLevelModal()" style="font-size:12px;font-weight:700;color:#94a3b8;padding:4px 8px;background:transparent;border:none;cursor:pointer;">
           ← Back
         </button>
-        <button type="button" class="modal-close-btn" id="chooseLevelCloseBtn" onclick="closeChooseLevelModal()" aria-label="Close" style="color:#94a3b8;">✕</button>
+        <button type="button" class="modal-close-btn" id="chooseLevelCloseBtn" onclick="closeChooseLevelModal()" aria-label="Close" style="color:#94a3b8;"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
       </div>
     </div>
 
@@ -1057,7 +1061,7 @@
   <div class="header">
     <div style="display:flex;align-items:center;gap:14px;">
       <div class="sql-mascot-badge" aria-hidden="true" title="Crack SQL">
-        <span class="d2d-monogram-badge">D2D</span>
+        <img src="d2d-logo.svg" alt="Data2Dashboard D2D" class="header-brand-logo" width="44" height="44" />
       </div>
       <div>
         <div class="d2d-company-kicker">Data2Dashboard</div>
@@ -1068,7 +1072,7 @@
     <div class="header-right-actions" style="display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-left:auto;">
       <span id="headerPremiumBadge" class="premium-badge" style="display:none;">⭐ PREMIUM</span>
       <button class="ghost-btn-sm" onclick="openOnboarding()" style="white-space:nowrap;">How it works</button>
-      <button id="headerAdminPortalBtn" class="action secondary sm" onclick="openAdminPortal()" hidden style="font-weight:700;display:none;align-items:center;gap:4px;white-space:nowrap;">🛠️ Admin Portal</button>
+      <button id="headerAdminPortalBtn" class="action secondary sm" onclick="openAdminPortal()" hidden style="font-weight:700;display:none;align-items:center;gap:6px;white-space:nowrap;"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg><span>Admin Portal</span></button>
       <button type="button" id="sandboxHeaderSignInBtn" class="action primary sm sandbox-header-signin-btn" onclick="handleSandboxSignInClick()" style="display:none;font-weight:700;white-space:nowrap;min-height:36px;">Sign in with Google</button>
 
       <!-- Notification Badge & Dropdown -->
@@ -1081,7 +1085,7 @@
         <div id="notificationsDropdown" class="notifications-dropdown" hidden>
           <div class="notifications-header">
             <div style="display:flex;align-items:center;gap:6px;">
-              <span style="font-size:16px;">🔔</span>
+              <span aria-hidden="true" style="display:inline-flex;align-items:center;color:var(--ink);"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></span>
               <span style="font-weight:800;font-size:14px;color:var(--ink);">Notifications</span>
               <span id="notificationsHeaderCount" class="badge" style="background:#dbeafe;color:#1e40af;font-size:12px;display:none;">0</span>
             </div>
@@ -1101,7 +1105,7 @@
 
         <div id="profileDropdown" class="profile-dropdown" hidden>
           <div class="profile-dropdown-user-card">
-            <div class="dropdown-user-avatar" id="dropdownAvatar">👤</div>
+            <div class="dropdown-user-avatar" id="dropdownAvatar"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
             <div class="dropdown-user-meta">
               <div class="dropdown-user-name" id="dropdownName">Guest Learner</div>
               <div class="dropdown-user-email" id="dropdownEmail">Practicing on this device</div>
@@ -1110,23 +1114,23 @@
           
           <div class="profile-dropdown-items">
             <button type="button" class="profile-dropdown-btn" id="profileGoogleSignInBtn" onclick="handleProfileGoogleSignIn()" hidden style="display:none;">
-              <span class="profile-btn-icon">🔐</span>
+              <span class="profile-btn-icon"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
               <span id="profileGoogleSignInLabel">Sign in with Google</span>
             </button>
             <button type="button" class="profile-dropdown-btn" id="profileMenuViewBtn" onclick="openProfileModal()">
-              <span class="profile-btn-icon">👤</span>
+              <span class="profile-btn-icon"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
               <span>Profile</span>
             </button>
             <button type="button" class="profile-dropdown-btn" id="profileMenuProgressBtn" onclick="openMyProgress()">
-              <span class="profile-btn-icon">📊</span>
+              <span class="profile-btn-icon"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span>
               <span>My Progress</span>
             </button>
             <button type="button" class="profile-dropdown-btn" id="adminPortalBtn" onclick="openAdminPortal()" hidden>
-              <span class="profile-btn-icon">🛠️</span>
+              <span class="profile-btn-icon"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span>
               <span>Admin Portal</span>
             </button>
             <button type="button" class="profile-dropdown-btn danger" id="profileSignOutBtn" onclick="handleProfileSignOut()">
-              <span class="profile-btn-icon">🚪</span>
+              <span class="profile-btn-icon"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></span>
               <span id="profileSignOutLabel">Sign Out</span>
             </button>
           </div>
@@ -1139,7 +1143,7 @@
   <div id="contestCardWrapper" style="display:none; margin-bottom:16px;"></div>
 
   <div class="install-banner" id="installBanner">
-    <div class="txt">📲 Install Think and Crack SQL as an app for quick access & offline practice.</div>
+    <div class="txt" style="display:flex;align-items:center;gap:8px;"><svg class="ui-svg-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg><span>Install Think and Crack SQL as an app for quick access &amp; offline practice.</span></div>
     <button onclick="installApp()">Install</button>
   </div>
   <div class="ios-hint" id="iosHint" style="display:none">On iPhone: tap the Share icon, then "Add to Home Screen" to install.</div>
@@ -1149,7 +1153,7 @@
   <!-- Domain Selection Warning Pop-up Modal -->
   <div id="domainSelectionWarning" class="domain-selection-toast" style="display:none;" role="alertdialog" aria-modal="true" aria-labelledby="domainSelectionWarningTitle" aria-describedby="domainSelectionWarningMsg" onclick="if(event.target===this)clearDomainSelectionWarning()">
     <div class="domain-selection-toast-inner domain-selection-modal-card" onmouseenter="if(window.pauseDomainWarningTimer)window.pauseDomainWarningTimer()" onmouseleave="if(window.resumeDomainWarningTimer)window.resumeDomainWarningTimer()" onclick="event.stopPropagation()">
-      <button type="button" class="domain-selection-modal-close" onclick="clearDomainSelectionWarning()" aria-label="Close">✕</button>
+      <button type="button" class="domain-selection-modal-close" onclick="clearDomainSelectionWarning()" aria-label="Close"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
       <div class="domain-selection-modal-icon-badge" aria-hidden="true">
         <span class="domain-selection-toast-icon">⚠</span>
       </div>
@@ -1179,7 +1183,7 @@
 
     <div class="domain-missions-grid" id="allDomainsGrid">
       <div class="domain-mission-card pick domain" data-domain="Banking" onclick="selectDomain('Banking',this)" role="button" tabindex="0">
-        <div class="mission-icon-box"><svg class="mission-domain-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M3 10h18"/><path d="M5 6l7-3 7 3"/><path d="M4 10v11"/><path d="M20 10v11"/><path d="M8 14v3"/><path d="M12 14v3"/><path d="M16 14v3"/></svg></div>
+        <div class="domain-icon-wrap"><img src="public/icons/banking.png" alt="Banking" loading="lazy" /></div>
         <div class="mission-info">
           <div class="mission-title-row"><span class="mission-name">Banking</span></div>
           <div class="mission-note mission-solved-count">0 / 60 solved</div>
@@ -1187,7 +1191,7 @@
         </div>
       </div>
       <div class="domain-mission-card pick domain" data-domain="Healthcare" onclick="selectDomain('Healthcare',this)" role="button" tabindex="0">
-        <div class="mission-icon-box"><svg class="mission-domain-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
+        <div class="domain-icon-wrap"><img src="public/icons/healthcare.png" alt="Healthcare" loading="lazy" /></div>
         <div class="mission-info">
           <div class="mission-title-row"><span class="mission-name">Healthcare</span></div>
           <div class="mission-note mission-solved-count">0 / 60 solved</div>
@@ -1195,7 +1199,7 @@
         </div>
       </div>
       <div class="domain-mission-card pick domain" data-domain="Insurance" onclick="selectDomain('Insurance',this)" role="button" tabindex="0">
-        <div class="mission-icon-box"><svg class="mission-domain-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div>
+        <div class="domain-icon-wrap"><img src="public/icons/insurance.png" alt="Insurance" loading="lazy" /></div>
         <div class="mission-info">
           <div class="mission-title-row"><span class="mission-name">Insurance</span></div>
           <div class="mission-note mission-solved-count">0 / 60 solved</div>
@@ -1203,7 +1207,7 @@
         </div>
       </div>
       <div class="domain-mission-card pick domain" data-domain="Retail" onclick="selectDomain('Retail',this)" role="button" tabindex="0">
-        <div class="mission-icon-box"><svg class="mission-domain-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg></div>
+        <div class="domain-icon-wrap"><img src="public/icons/retail.png" alt="Retail" loading="lazy" /></div>
         <div class="mission-info">
           <div class="mission-title-row"><span class="mission-name">Retail</span></div>
           <div class="mission-note mission-solved-count">0 / 60 solved</div>
@@ -1211,7 +1215,7 @@
         </div>
       </div>
       <div class="domain-mission-card pick domain" data-domain="Education" onclick="selectDomain('Education',this)" role="button" tabindex="0">
-        <div class="mission-icon-box"><svg class="mission-domain-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>
+        <div class="domain-icon-wrap"><img src="public/icons/education.png" alt="Education" loading="lazy" /></div>
         <div class="mission-info">
           <div class="mission-title-row"><span class="mission-name">Education</span></div>
           <div class="mission-note mission-solved-count">0 / 60 solved</div>
@@ -1219,7 +1223,7 @@
         </div>
       </div>
       <div class="domain-mission-card pick domain" data-domain="Semiconductor" onclick="selectDomain('Semiconductor',this)" role="button" tabindex="0">
-        <div class="mission-icon-box"><svg class="mission-domain-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg></div>
+        <div class="domain-icon-wrap"><img src="public/icons/semiconductor.png" alt="Semiconductor" loading="lazy" /></div>
         <div class="mission-info">
           <div class="mission-title-row"><span class="mission-name">Semiconductor</span></div>
           <div class="mission-note mission-solved-count">0 / 60 solved</div>
@@ -1227,7 +1231,7 @@
         </div>
       </div>
       <div class="domain-mission-card pick domain" data-domain="Capital Markets" onclick="selectDomain('Capital Markets',this)" role="button" tabindex="0">
-        <div class="mission-icon-box"><svg class="mission-domain-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></div>
+        <div class="domain-icon-wrap"><img src="public/icons/capital-markets.png" alt="Capital Markets" loading="lazy" /></div>
         <div class="mission-info">
           <div class="mission-title-row"><span class="mission-name">Capital Markets</span></div>
           <div class="mission-note mission-solved-count">0 / 60 solved</div>
@@ -1317,7 +1321,7 @@
       </div>
       <div class="profile-container" id="practiceProfileContainer">
         <button class="profile-avatar-btn" onclick="toggleProfileDropdown(event)" aria-haspopup="true" aria-expanded="false" title="User Profile">
-          <span class="profile-avatar-content">👤</span>
+          <span class="profile-avatar-content"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
         </button>
       </div>
     </div>
@@ -1328,7 +1332,7 @@
       <div class="scenario-head">
         <div>
           <div class="mission-briefing-kicker">
-            <span>🛰️</span>
+            <span aria-hidden="true" style="display:inline-flex;align-items:center;"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
             <span>SQL Mission Briefing</span>
           </div>
           <h2 id="title" hidden></h2>
@@ -1394,7 +1398,7 @@
                   <div class="visual-challenge-column" id="visualChallengeColumn" hidden aria-label="Visual Business Challenge">
                     <div class="visual-challenge-card">
                       <div class="visual-challenge-header">
-                        <span class="visual-challenge-badge">🎬 Visual Business Challenge</span>
+                        <span class="visual-challenge-badge"><svg class="ui-svg-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-right:5px;"><rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/></svg>Visual Business Challenge</span>
                         <span class="visual-challenge-meta" id="visualChallengeScenarioBadge">BAN_BEG_001</span>
                       </div>
                       <div class="visual-challenge-frame" id="visualChallengeFrame">
@@ -1418,7 +1422,7 @@
                           aria-label="Animated business scenario video"
                         ></video>
                         <div class="visual-challenge-error" id="visualChallengeError" hidden role="status" aria-live="polite">
-                          <div class="visual-challenge-error-icon" aria-hidden="true">🎬</div>
+                          <div class="visual-challenge-error-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/></svg></div>
                           <div class="visual-challenge-error-copy">
                             <strong>Visual briefing preview</strong>
                             <p id="visualChallengeErrorText">Video stream is currently a placeholder or unavailable. Read the written scenario on the right to continue.</p>
@@ -1995,7 +1999,7 @@
     <div class="domain-summary-card cert-compact-card" id="progressCertificatesCard" onclick="openAllCertificatesModal()" style="margin-top: 14px; cursor: pointer;">
       <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
         <div style="display: flex; align-items: center; gap: 10px;">
-          <span style="font-size: 24px;">🏆</span>
+          <span aria-hidden="true" style="display:inline-flex;align-items:center;color:#f59e0b;"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></span>
           <div>
             <h2 style="font-size: 16px; font-weight: 800; margin: 0; color: var(--ink);">
               My Certificates of Completion

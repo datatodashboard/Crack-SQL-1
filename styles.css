@@ -10262,7 +10262,45 @@ body {
     display: none !important;
   }
 
-  #home #allDomainsGrid .domain-mission-card .mission-icon-box {
+  .domain-icon-wrap {
+  width: 52px;
+  height: 52px;
+  border-radius: 13px;
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+  background: #0b111e;
+}
+
+.domain-icon-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform: scale(1.42);
+  transition: transform 0.25s ease;
+}
+
+.domain-mission-card:hover .domain-icon-wrap img {
+  transform: scale(1.48);
+}
+
+.domain-icon-wrap.domain-icon-wrap-sm {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+#chooseLevelDomainIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+#home #allDomainsGrid .domain-mission-card .mission-icon-box {
     width: 50px !important;
     height: 50px !important;
     border-radius: 14px !important;
@@ -11032,14 +11070,38 @@ body {
   width: 44px !important;
   height: 44px !important;
   border-radius: 999px !important;
-  background: #1f2937 !important;
-  border: 1px solid #374151 !important;
-  box-shadow: none !important;
+  background: #0b111e !important;
+  border: 1px solid #1f2937 !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35) !important;
   animation: none !important;
+  overflow: hidden !important;
+  padding: 0 !important;
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
   flex-shrink: 0;
+}
+
+.header-brand-logo {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.ui-svg-icon {
+  display: inline-block;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+
+.modal-close-btn,
+.thinking-modal-close,
+.domain-selection-modal-close,
+.contest-modal-close {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
 }
 
 .d2d-monogram-badge {
@@ -11218,6 +11280,44 @@ body {
 
 #home #allDomainsGrid .domain-mission-card.completed-domain {
   border-color: rgba(16, 185, 129, 0.45) !important;
+}
+
+.domain-icon-wrap {
+  width: 52px;
+  height: 52px;
+  border-radius: 13px;
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+  background: #0b111e;
+}
+
+.domain-icon-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform: scale(1.42);
+  transition: transform 0.25s ease;
+}
+
+.domain-mission-card:hover .domain-icon-wrap img {
+  transform: scale(1.48);
+}
+
+.domain-icon-wrap.domain-icon-wrap-sm {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+#chooseLevelDomainIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
 }
 
 #home #allDomainsGrid .domain-mission-card .mission-icon-box {
@@ -11523,5 +11623,19 @@ body {
     box-shadow: none !important;
     padding: 0 !important;
     margin-bottom: 16px !important;
+  }
+
+  .domain-mission-card .domain-icon-wrap {
+    width: 52px !important;
+    height: 52px !important;
+    min-width: 52px !important;
+    max-width: 52px !important;
+    border-radius: 13px !important;
+    margin: 0 !important;
+  }
+
+  .domain-mission-card:hover .domain-icon-wrap img,
+  .domain-mission-card:active .domain-icon-wrap img {
+    transform: scale(1.42);
   }
 }

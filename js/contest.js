@@ -348,31 +348,39 @@ export function renderContestCard() {
     }
   }
 
+const CONTEST_SVG_ICONS = {
+  trophy: '<svg class="ui-svg-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>',
+  lock: '<svg class="ui-svg-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
+  clock: '<svg class="ui-svg-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
+  target: '<svg class="ui-svg-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#0ea5e9" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>',
+  close: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>'
+};
+
   wrapper.style.display = 'block';
 
   let btnLabel = 'Join Contest';
-  let btnIcon = '🚀';
-  let badgeText = activeIsAdmin ? 'ADMIN ACCESS' : '🏆 Contest Eligible';
+  let btnIcon = '';
+  let badgeText = activeIsAdmin ? 'ADMIN ACCESS' : 'Contest Eligible';
   let badgeClass = 'contest-badge-live';
 
   if (currentAttempt?.status === 'SUBMITTED') {
-    btnLabel = currentContest.status === 'RESULTS_PUBLISHED' ? 'VIEW RESULTS & RANK 🏆' : 'VIEW OFFICIAL SUBMISSION';
-    btnIcon = '📋';
+    btnLabel = currentContest.status === 'RESULTS_PUBLISHED' ? 'VIEW RESULTS & RANK' : 'VIEW OFFICIAL SUBMISSION';
+    btnIcon = '';
     badgeText = 'SUBMITTED';
     badgeClass = 'contest-badge-submitted';
   } else if (currentAttempt?.status === 'IN_PROGRESS') {
-    btnLabel = 'RESUME CONTEST ⚡';
-    btnIcon = '⏱️';
+    btnLabel = 'RESUME CONTEST';
+    btnIcon = '';
     badgeText = 'IN PROGRESS';
     badgeClass = 'contest-badge-progress';
   } else if (activeIsAdmin || isPaymentVerified(currentPayment) || Number(currentContest.entry_fee) === 0) {
     btnLabel = 'Join Contest';
-    btnIcon = '🚪';
+    btnIcon = '';
     badgeText = activeIsAdmin ? 'ADMIN EXEMPT' : 'READY';
     badgeClass = 'contest-badge-ready';
   } else if (currentRegistration) {
     btnLabel = 'Join Contest';
-    btnIcon = '💳';
+    btnIcon = '';
     badgeText = 'PAYMENT PENDING';
     badgeClass = 'contest-badge-pending';
   }
@@ -815,20 +823,20 @@ function renderModalContent(stage) {
         <div class="contest-modal-header">
           <div>
             <div class="contest-badge-header">FINAL STEP</div>
-            <h2 class="contest-modal-title">🏆 YOU’RE IN!</h2>
+            <h2 class="contest-modal-title">${CONTEST_SVG_ICONS.trophy} You’re In</h2>
           </div>
-          <button class="contest-modal-close" onclick="window.closeContestModal()">✕</button>
+          <button class="contest-modal-close" onclick="window.closeContestModal()" aria-label="Close">${CONTEST_SVG_ICONS.close}</button>
         </div>
 
         <div class="contest-modal-body text-center" style="padding:30px 20px;">
-          <div class="ready-badge-icon">🎯</div>
+          <div class="ready-badge-icon">${CONTEST_SVG_ICONS.target}</div>
           <h3>Your Crack SQL Challenge is ready.</h3>
           <p class="text-muted" style="max-width:440px;margin:10px auto 20px;">
             You have satisfied all entry and verification requirements for <strong>${escapeHtml(currentContest.title)}</strong>.
           </p>
 
           <div class="contest-warning-card">
-            <span class="warning-icon">⚠️</span>
+            <span class="warning-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#f59e0b" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span>
             <div class="warning-text">
               <strong>Official Server Timer Warning:</strong> Your official timer starts the instant you click <strong>START CONTEST</strong> and cannot be paused or reset. Changing your device clock will not extend your attempt. If network disconnects, your draft is backed up locally on this device and auto-submitted when reconnected, subject to the server deadline and a 60-second grace window.
             </div>
@@ -837,7 +845,7 @@ function renderModalContent(stage) {
 
         <div class="contest-modal-footer" style="justify-content:center;gap:16px;">
           <button class="ghost-btn" onclick="window.closeContestModal()">I'll start later</button>
-          <button id="btnBeginContest" class="action primary btn-lg">START CONTEST NOW 🚀</button>
+          <button id="btnBeginContest" class="action primary btn-lg">START CONTEST NOW</button>
         </div>
       </div>
     `;
@@ -851,12 +859,12 @@ function renderModalContent(stage) {
         <div class="contest-active-topbar">
           <div class="contest-topbar-left">
             <span class="contest-live-dot"></span>
-            <strong>🏆 CRACK SQL THINKING CHALLENGE</strong>
+            <strong>CRACK SQL THINKING CHALLENGE</strong>
             <span class="text-muted" style="margin-left:8px;">| ${escapeHtml(testData.title)}</span>
           </div>
           <div class="contest-topbar-right">
-            <div class="contest-timer-pill" id="contestTimerDisplay">
-              ⏱️ <span id="timerDigits">00:00</span>
+            <div class="contest-timer-pill" id="contestTimerDisplay" style="display:inline-flex;align-items:center;gap:6px;">
+              ${CONTEST_SVG_ICONS.clock} <span id="timerDigits">00:00</span>
             </div>
             <span id="draftSaveIndicator" class="draft-indicator">Draft saved</span>
           </div>
@@ -973,9 +981,9 @@ function renderModalContent(stage) {
 
                 <div class="test-answer-footer">
                   <div class="test-footer-notes">
-                    <span>🔒 Single official attempt</span>
+                    <span style="display:inline-flex;align-items:center;gap:4px;">${CONTEST_SVG_ICONS.lock} Single official attempt</span>
                     <span class="footer-note-sep">•</span>
-                    <span>⏱️ Server deadline strictly enforced</span>
+                    <span style="display:inline-flex;align-items:center;gap:4px;">${CONTEST_SVG_ICONS.clock} Server deadline strictly enforced</span>
                     <span class="footer-note-sep">•</span>
                     <span>Auto-saved to cloud &amp; device</span>
                   </div>
@@ -984,7 +992,7 @@ function renderModalContent(stage) {
                   </button>
                 </div>
                 <div style="font-size:0.75rem;color:var(--muted);margin-top:6px;line-height:1.4;">
-                  ℹ️ <em>Official timer runs on the server and cannot be paused. If network disconnects, your draft is saved locally; when the deadline expires, your latest saved response will be automatically recorded.</em>
+                  <em>Official timer runs on the server and cannot be paused. If network disconnects, your draft is saved locally; when the deadline expires, your latest saved response will be automatically recorded.</em>
                 </div>
               </div>
             </div>
@@ -1004,9 +1012,9 @@ function renderModalContent(stage) {
         <div class="contest-modal-header">
           <div>
             <div class="contest-badge-header">COMPLETION STATUS</div>
-            <h2 class="contest-modal-title">🏆 CHALLENGE COMPLETED</h2>
+            <h2 class="contest-modal-title">${CONTEST_SVG_ICONS.trophy} CHALLENGE COMPLETED</h2>
           </div>
-          <button class="contest-modal-close" onclick="window.closeContestModal()">✕</button>
+          <button class="contest-modal-close" onclick="window.closeContestModal()" aria-label="Close">${CONTEST_SVG_ICONS.close}</button>
         </div>
 
         <div class="contest-modal-body">
@@ -1022,7 +1030,7 @@ function renderModalContent(stage) {
 
           ${hasResults ? `
             <div class="contest-section-block results-box">
-              <h4>🏆 Official Results</h4>
+              <h4>${CONTEST_SVG_ICONS.trophy} Official Results</h4>
               <div class="results-score-row">
                 <div class="score-card-big">
                   <span class="score-label">Final Score</span>

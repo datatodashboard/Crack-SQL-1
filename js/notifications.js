@@ -67,13 +67,13 @@ export function getNotifications({ scenarios, state, user, currentUsername, acti
             type: 'certificate',
             domain,
             level,
-            title: `🏆 ${level} Certificate Ready`,
+            title: `${level} Certificate Ready`,
             message: `Your ${level} certificate for ${domain} is ready to claim.`,
             completionDate: completion.completionDate || formatCompletionDate(Date.now()),
             timestamp: completion.completedTimestamp || Date.now(),
             isClaimed,
             isRead,
-            actionLabel: isClaimed ? 'View Certificate 🏆' : 'Claim Certificate 🎓'
+            actionLabel: isClaimed ? 'View Certificate' : 'Claim Certificate'
           });
         }
       }
@@ -88,12 +88,12 @@ export function getNotifications({ scenarios, state, user, currentUsername, acti
       id: notifId,
       type: 'contest',
       contestId: activeContest.id,
-      title: `🚀 Live Contest: ${activeContest.title || 'Crack SQL Thinking Challenge'}`,
+      title: `Live Contest: ${activeContest.title || 'Crack SQL Thinking Challenge'}`,
       message: `A new SQL thinking challenge is active! Test your data engineering problem solving.`,
       timestamp: activeContest.created_at ? new Date(activeContest.created_at).getTime() : Date.now(),
       isRead,
       isClaimed: false,
-      actionLabel: 'View Contest 🏆'
+      actionLabel: 'View Contest'
     });
   }
 
@@ -112,7 +112,7 @@ export function getNotifications({ scenarios, state, user, currentUsername, acti
         timestamp: adminNotif.created_at ? new Date(adminNotif.created_at).getTime() : Date.now(),
         isRead,
         isClaimed: false,
-        actionLabel: adminNotif.type === 'contest' ? 'View Contest 🏆' : (adminNotif.action_target === 'progress' ? 'View Certificates →' : 'View Update →')
+        actionLabel: adminNotif.type === 'contest' ? 'View Contest' : (adminNotif.action_target === 'progress' ? 'View Certificates →' : 'View Update →')
       });
     });
   }
@@ -216,19 +216,19 @@ export function renderNotificationsUI({ scenarios, state, user, currentUsername,
 
     listContainer.innerHTML = notifications.map(item => {
       const isUnread = !item.isRead && !item.isClaimed;
-      let icon = '🔔';
+      let icon = '<svg class="ui-svg-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>';
       let iconBg = 'rgba(20, 184, 166, 0.18)';
       let iconBorder = 'rgba(45, 212, 191, 0.35)';
       if (item.type === 'certificate') {
-        icon = '🏆';
+        icon = '<svg class="ui-svg-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>';
         iconBg = 'rgba(212, 175, 55, 0.18)';
         iconBorder = 'rgba(212, 175, 55, 0.42)';
       } else if (item.type === 'contest') {
-        icon = '🚀';
+        icon = '<svg class="ui-svg-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>';
         iconBg = 'rgba(16, 185, 129, 0.18)';
         iconBorder = 'rgba(52, 211, 153, 0.38)';
       } else if (item.type === 'announcement') {
-        icon = '📢';
+        icon = '<svg class="ui-svg-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>';
         iconBg = 'rgba(45, 212, 191, 0.16)';
         iconBorder = 'rgba(45, 212, 191, 0.35)';
       }

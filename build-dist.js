@@ -35,7 +35,14 @@ const topLevelFiles = [
 
 // 2. Public assets directory
 const publicFiles = [
-  'public/logo.png'
+  'public/logo.png',
+  'public/icons/banking.png',
+  'public/icons/capital-markets.png',
+  'public/icons/education.png',
+  'public/icons/healthcare.png',
+  'public/icons/insurance.png',
+  'public/icons/retail.png',
+  'public/icons/semiconductor.png'
 ];
 
 // 3. Browser runtime JS modules (excludes Node-only build-scenarios.mjs)
