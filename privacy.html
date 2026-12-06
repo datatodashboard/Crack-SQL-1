@@ -14,17 +14,17 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-deep: #070b18;
-      --bg-navy: #0b1226;
-      --surface-card: rgba(15, 23, 42, 0.84);
-      --surface-elevated: rgba(21, 36, 62, 0.9);
-      --ink: #f5f8ff;
-      --ink-secondary: #dbe7f8;
-      --muted: #a4b5d2;
-      --accent-cyan: #22d3ee;
-      --accent-blue: #3b82f6;
-      --border-subtle: rgba(0, 229, 255, 0.22);
-      --line: rgba(255, 255, 255, 0.1);
+      --bg-deep: #0b111e;
+      --bg-navy: #0b111e;
+      --surface-card: #111827;
+      --surface-elevated: #111827;
+      --ink: #f9fafb;
+      --ink-secondary: #d1d5db;
+      --muted: #9ca3af;
+      --accent-cyan: #0ea5e9;
+      --accent-blue: #0ea5e9;
+      --border-subtle: #1f2937;
+      --line: #1f2937;
     }
 
     * {
@@ -42,11 +42,6 @@
     body {
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background-color: var(--bg-deep);
-      background-image:
-        radial-gradient(circle at 16% 10%, rgba(56, 189, 248, 0.14) 0%, transparent 40%),
-        radial-gradient(circle at 84% 14%, rgba(139, 92, 246, 0.13) 0%, transparent 42%),
-        linear-gradient(180deg, var(--bg-deep) 0%, var(--bg-navy) 55%, #060a16 100%);
-      background-attachment: fixed;
       color: var(--ink);
       line-height: 1.68;
       min-height: 100vh;
@@ -56,16 +51,14 @@
     }
 
     .site-header {
-      background: rgba(11, 18, 38, 0.86);
-      border-bottom: 1px solid var(--line);
+      background: #111827;
+      border-bottom: 1px solid #1f2937;
       padding: max(12px, env(safe-area-inset-top, 12px)) 20px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
     }
 
     .brand-link {
@@ -77,11 +70,19 @@
       min-height: 44px;
     }
 
-    .brand-logo {
+    .brand-badge {
       width: 38px;
       height: 38px;
-      border-radius: 10px;
-      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 999px;
+      background: #1f2937;
+      border: 1px solid #374151;
+      color: #f9fafb;
+      font-weight: 800;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       flex-shrink: 0;
     }
 
@@ -94,7 +95,7 @@
 
     .brand-sub {
       font-size: 11.5px;
-      color: var(--accent-cyan);
+      color: var(--muted);
       text-transform: uppercase;
       letter-spacing: 0.5px;
       font-weight: 700;
@@ -103,22 +104,22 @@
     .back-link {
       font-size: 13.5px;
       font-weight: 700;
-      color: var(--accent-cyan);
+      color: #f9fafb;
       text-decoration: none;
       min-height: 40px;
       display: inline-flex;
       align-items: center;
       padding: 8px 14px;
       border-radius: 10px;
-      border: 1px solid rgba(34, 211, 238, 0.32);
-      background: rgba(16, 29, 53, 0.72);
+      border: 1px solid #1f2937;
+      background: #0b111e;
       transition: background-color 0.16s ease, border-color 0.16s ease;
     }
 
     .back-link:hover,
     .back-link:focus-visible {
-      background: rgba(34, 211, 238, 0.12);
-      border-color: var(--accent-cyan);
+      background: #161f33;
+      border-color: #0ea5e9;
       outline: none;
     }
 
@@ -131,17 +132,17 @@
     }
 
     .policy-card {
-      background: linear-gradient(165deg, var(--surface-elevated) 0%, var(--surface-card) 100%);
+      background: var(--surface-card);
       border: 1px solid var(--border-subtle);
-      border-radius: 20px;
-      box-shadow: 0 20px 50px rgba(2, 6, 23, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+      border-radius: 14px;
+      box-shadow: none;
       padding: 32px 30px;
     }
 
     .policy-kicker {
       display: inline-block;
       font-size: 12px;
-      font-weight: 800;
+      font-weight: 700;
       letter-spacing: 0.6px;
       text-transform: uppercase;
       color: var(--accent-cyan);
@@ -150,7 +151,7 @@
 
     h1 {
       font-size: clamp(1.65rem, 4vw, 2.1rem);
-      font-weight: 900;
+      font-weight: 800;
       letter-spacing: -0.4px;
       color: var(--ink);
       margin-bottom: 10px;
@@ -219,13 +220,13 @@
     }
 
     a:hover {
-      color: #67e8f9;
+      color: #38bdf8;
     }
 
     .highlight-box {
-      background: rgba(8, 15, 34, 0.72);
-      border: 1px solid rgba(34, 211, 238, 0.28);
-      border-radius: 14px;
+      background: #0b111e;
+      border: 1px solid #1f2937;
+      border-radius: 12px;
       padding: 16px 18px;
       margin: 12px 0 14px;
     }
@@ -236,9 +237,9 @@
     }
 
     .contact-card {
-      background: rgba(8, 15, 34, 0.78);
-      border: 1px solid var(--border-subtle);
-      border-radius: 14px;
+      background: #0b111e;
+      border: 1px solid #1f2937;
+      border-radius: 12px;
       padding: 18px 20px;
       margin-top: 10px;
     }
@@ -257,13 +258,13 @@
       font-size: 12.5px;
       color: var(--muted);
       border-top: 1px solid var(--line);
-      background: rgba(11, 18, 38, 0.84);
+      background: #111827;
     }
 
     @media (max-width: 600px) {
       .policy-card {
         padding: 22px 18px;
-        border-radius: 16px;
+        border-radius: 12px;
       }
     }
   </style>
@@ -271,7 +272,7 @@
 <body>
   <header class="site-header">
     <a href="/" class="brand-link">
-      <img src="/icon-512.png" alt="Crack SQL Logo" class="brand-logo" width="38" height="38" />
+      <span class="brand-badge" aria-hidden="true">D2D</span>
       <div>
         <div class="brand-name">Crack SQL</div>
         <div class="brand-sub">Data to Dashboard (D2D)</div>

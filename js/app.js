@@ -2883,7 +2883,7 @@ const DOMAIN_METAS = {
     glow: 'rgba(34, 211, 238, 0.36)',
     border: 'rgba(34, 211, 238, 0.62)',
     accent: '#22d3ee',
-    svg: '<svg class="mission-domain-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M3 10h18"/><path d="M5 6l7-3 7 3"/><path d="M4 10v11"/><path d="M20 10v11"/><path d="M8 14v3"/><path d="M12 14v3"/><path d="M16 14v3"/></svg>'
+    svg: '<svg class="mission-domain-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M3 10h18"/><path d="M5 6l7-3 7 3"/><path d="M4 10v11"/><path d="M20 10v11"/><path d="M8 14v3"/><path d="M12 14v3"/><path d="M16 14v3"/></svg>'
   },
   'Healthcare': {
     icon: '🏥',
@@ -2891,7 +2891,7 @@ const DOMAIN_METAS = {
     glow: 'rgba(52, 211, 153, 0.36)',
     border: 'rgba(52, 211, 153, 0.62)',
     accent: '#34d399',
-    svg: '<svg class="mission-domain-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>'
+    svg: '<svg class="mission-domain-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>'
   },
   'Insurance': {
     icon: '🛡️',
@@ -2899,7 +2899,7 @@ const DOMAIN_METAS = {
     glow: 'rgba(192, 132, 252, 0.36)',
     border: 'rgba(192, 132, 252, 0.62)',
     accent: '#c084fc',
-    svg: '<svg class="mission-domain-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>'
+    svg: '<svg class="mission-domain-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>'
   },
   'Retail': {
     icon: '🛒',
@@ -2907,7 +2907,7 @@ const DOMAIN_METAS = {
     glow: 'rgba(251, 191, 36, 0.34)',
     border: 'rgba(251, 191, 36, 0.62)',
     accent: '#fbbf24',
-    svg: '<svg class="mission-domain-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>'
+    svg: '<svg class="mission-domain-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>'
   },
   'Education': {
     icon: '🎓',
@@ -2915,7 +2915,7 @@ const DOMAIN_METAS = {
     glow: 'rgba(129, 140, 248, 0.36)',
     border: 'rgba(129, 140, 248, 0.62)',
     accent: '#818cf8',
-    svg: '<svg class="mission-domain-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>'
+    svg: '<svg class="mission-domain-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>'
   },
   'Semiconductor': {
     icon: '🔬',
@@ -2923,7 +2923,7 @@ const DOMAIN_METAS = {
     glow: 'rgba(45, 212, 191, 0.36)',
     border: 'rgba(45, 212, 191, 0.62)',
     accent: '#2dd4bf',
-    svg: '<svg class="mission-domain-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>'
+    svg: '<svg class="mission-domain-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>'
   },
   'Capital Markets': {
     icon: '📈',
@@ -2931,7 +2931,7 @@ const DOMAIN_METAS = {
     glow: 'rgba(251, 113, 133, 0.36)',
     border: 'rgba(251, 113, 133, 0.62)',
     accent: '#fb7185',
-    svg: '<svg class="mission-domain-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>'
+    svg: '<svg class="mission-domain-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>'
   }
 };
 
@@ -3148,20 +3148,23 @@ function renderDomainAndLevelPickers() {
   const coreDomainsList = domains.filter(d => CORE_DOMAINS.includes(d));
 
   function renderMissionDomainCard(domain) {
-    const meta = DOMAIN_METAS[domain] || { icon: '📁', note: `${domain} (60)`, glow: 'rgba(56, 189, 248, 0.32)', border: 'rgba(56, 189, 248, 0.55)', accent: '#38bdf8', svg: '' };
+    const meta = DOMAIN_METAS[domain] || { icon: '📁', note: `${domain} (60)`, glow: 'rgba(14, 165, 233, 0.25)', border: '#1f2937', accent: '#0ea5e9', svg: '' };
+    const domainScenarios = Array.isArray(scenarios) ? scenarios.filter(s => s && s.domain === domain) : [];
+    const totalInDomain = domainScenarios.length || 60;
+    const solvedInDomain = domainScenarios.filter(s => isCompleted(s, state.entries[s.id])).length;
+    const pct = Math.min(100, Math.round((solvedInDomain / totalInDomain) * 100));
     const completed = isDomainCompleted(domain, scenarios, state);
     const isActive = Boolean(selectedDomain && selectedDomain === domain);
 
     return `
       <div class="selection-card domain-mission-card pick domain ${completed ? 'completed-domain' : ''} ${isActive ? 'active selected' : ''}" 
            data-domain="${escapeHtml(domain)}"
-           style="--card-accent:${meta.accent || '#38bdf8'};--card-glow:${meta.glow || 'rgba(56,189,248,0.32)'};--card-border:${meta.border || 'rgba(56,189,248,0.55)'};"
            onclick="selectDomain('${domain}', this)" 
            role="radio" 
            aria-checked="${isActive ? 'true' : 'false'}"
            tabindex="0" 
            aria-label="${escapeHtml(domain)} domain mission">
-        <div class="mission-icon-box" style="--icon-glow:${meta.glow || 'rgba(56,189,248,0.32)'};--icon-accent:${meta.accent || '#38bdf8'};">
+        <div class="mission-icon-box">
           ${meta.svg || `<span>${meta.icon}</span>`}
         </div>
         <div class="mission-info">
@@ -3170,9 +3173,9 @@ function renderDomainAndLevelPickers() {
             ${completed ? '<span class="mission-badge-completed">✓ Completed</span>' : ''}
             ${isActive ? '<span class="selection-indicator-badge">✓ Selected</span>' : ''}
           </div>
-          <div class="mission-note">${escapeHtml(meta.note)}</div>
+          <div class="mission-note mission-solved-count">${solvedInDomain} / ${totalInDomain} solved</div>
+          <div class="mission-progress-track" aria-hidden="true"><div class="mission-progress-fill" style="width:${pct}%"></div></div>
         </div>
-        <span class="mission-pedestal" aria-hidden="true"></span>
       </div>
     `;
   }
@@ -6684,13 +6687,13 @@ function renderAuth() {
     $('authBox').innerHTML = '<div class="auth-row" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;"><span>Signed in as <strong>'+escapeHtml(displayHandle)+'</strong>'+emailSub+premiumBadge+'</span><div style="display:flex;align-items:center;gap:8px;"><button class="linkbtn" onclick="signOut()">Sign out</button></div></div>';
   } else {
     $('authBox').innerHTML = `
-      <div class="explore-login-card" style="background: linear-gradient(135deg, rgba(16, 29, 66, 0.92) 0%, rgba(10, 19, 44, 0.95) 100%); border: 1.5px solid rgba(56, 189, 248, 0.32); border-radius: 16px; padding: 16px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 12px; box-shadow: 0 8px 24px rgba(2, 6, 23, 0.45);">
+      <div class="explore-login-card" style="background: #111827; border: 1px solid #1f2937; border-radius: 14px; padding: 14px 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 12px;">
         <div>
-          <div style="font-size: 15px; font-weight: 800; color: #f8fafc;">Sign In to Save Progress &amp; Earn Certificates</div>
-          <div style="font-size: 13px; color: #94a3b8; margin-top: 2px;">Sign in with Google to save your Thinking Scores and earn SQL Certificates.</div>
+          <div style="font-size: 14.5px; font-weight: 700; color: #f9fafb;">Sign in to sync Thinking Scores &amp; certificates</div>
+          <div style="font-size: 12.5px; color: #9ca3af; margin-top: 2px;">Save your Thinking Scores across devices and claim verified SQL certificates.</div>
         </div>
         <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
-          <button type="button" class="action primary" onclick="requestGoogleLogin({ destination: 'practice' })" style="padding: 10px 18px; font-size: 13.5px; font-weight: 800; background: linear-gradient(135deg, #06b6d4 0%, #2563eb 55%, #8b5cf6 100%); border: none; color: #ffffff; border-radius: 12px; white-space: nowrap;">
+          <button type="button" class="action primary" onclick="requestGoogleLogin({ destination: 'practice' })" style="padding: 9px 16px; font-size: 13.5px; font-weight: 700; background: #ffffff; border: 1px solid #ffffff; color: #0b111e; border-radius: 10px; white-space: nowrap;">
             Continue with Google
           </button>
         </div>

@@ -1,95 +1,88 @@
 :root {
   /* ==========================================================================
-     CRACK SQL — PREMIUM GAMING UI DESIGN SYSTEM TOKENS
+     CRACK SQL — REFINED DARK ENGINEERING STUDIO DESIGN SYSTEM (CONCEPT A)
      ========================================================================== */
-  --game-bg: #080f22;
-  --game-surface: #101d35;
-  --game-card: #15243e;
-  --game-card-hover: #1b3151;
+  --game-bg: #0b111e;
+  --game-surface: #111827;
+  --game-card: #111827;
+  --game-card-hover: #161f33;
 
-  --game-cyan: #00e5ff;
-  --game-blue: #168bff;
-  --game-purple: #9655ff;
-  --game-pink: #ed45e9;
-  --game-green: #00e6aa;
-  --game-gold: #ffc857;
+  --game-cyan: #0ea5e9;
+  --game-blue: #0ea5e9;
+  --game-purple: #0ea5e9;
+  --game-pink: #0ea5e9;
+  --game-green: #10b981;
+  --game-gold: #f59e0b;
 
-  --game-text: #f5f8ff;
-  --game-muted: #a4b5d2;
+  --game-text: #f9fafb;
+  --game-muted: #9ca3af;
 
-  --game-border: rgba(0, 229, 255, 0.28);
+  --game-border: #1f2937;
 
-  --game-gradient: linear-gradient(
-    110deg,
-    #00c8ff,
-    #4875ff 50%,
-    #a13dff
-  );
+  --game-gradient: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
 
-  --game-radius: 16px;
-  --game-shadow: 0 8px 28px rgba(0, 0, 0, 0.28);
+  --game-radius: 14px;
+  --game-shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
 
-  /* ==========================================================================
-     CRACK SQL — UNIFIED DARK PREMIUM GLASS DASHBOARD DESIGN TOKENS
-     ========================================================================== */
+  /* 1. Core Canvas (Matte Dark Slate, Zero Radial Glow Blobs) */
+  --bg-deep: #0b111e;
+  --bg-navy: #0b111e;
+  --bg-elevated: #111827;
+  --bg-glow-blue: transparent;
+  --bg-glow-indigo: transparent;
+  --bg-glow-violet: transparent;
+  --bg-glow-warm: transparent;
 
-  /* 1. Core Canvas & Ambient Glows */
-  --bg-deep: #080f22;
-  --bg-navy: #101d35;
-  --bg-elevated: #15243e;
-  --bg-glow-blue: rgba(0, 229, 255, 0.14);
-  --bg-glow-indigo: rgba(22, 139, 255, 0.13);
-  --bg-glow-violet: rgba(150, 85, 255, 0.12);
-  --bg-glow-warm: rgba(255, 200, 87, 0.075);
+  /* 2. Flat Matte Surfaces & Crisp 1px Hairline Borders */
+  --glass-fill: #111827;
+  --glass-fill-elevated: #111827;
+  --glass-fill-sunken: #0b111e;
+  --glass-fill-interactive: #161f33;
+  --glass-fill-solid: #111827;
+  --glass-fill-strong: #161f33;
+  --glass-border: #1f2937;
+  --glass-border-strong: #374151;
+  --glass-border-cyan: #0ea5e9;
+  --glass-border-active: #0ea5e9;
+  --glass-highlight: none;
+  --glass-blur: 0px;
 
-  /* 2. Translucent Glass Surfaces & Borders */
-  --glass-fill: rgba(15, 23, 42, 0.68);
-  --glass-fill-elevated: rgba(22, 33, 62, 0.76);
-  --glass-fill-sunken: rgba(7, 11, 24, 0.84);
-  --glass-fill-interactive: rgba(30, 41, 59, 0.58);
-  --glass-fill-solid: #0f172a;
-  --glass-border: rgba(255, 255, 255, 0.08);
-  --glass-border-strong: rgba(255, 255, 255, 0.14);
-  --glass-border-cyan: rgba(34, 211, 238, 0.36);
-  --glass-border-active: #22d3ee;
-  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  --glass-blur: 14px;
+  /* 3. Brand Accent — Single Disciplined Steel Blue (#0EA5E9) */
+  --accent-blue: #0ea5e9;
+  --accent-indigo: #0ea5e9;
+  --accent-violet: #0ea5e9;
+  --accent-cyan: #0ea5e9;
+  --gradient-primary: #0ea5e9;
+  --gradient-primary-hover: #0284c7;
+  --gradient-ring: #0ea5e9;
+  --shadow-primary: 0 2px 8px rgba(14, 165, 233, 0.22);
 
-  /* 3. Brand Accents — Blue-to-Violet Primary & Teal Success */
-  --accent-blue: #3b82f6;
-  --accent-indigo: #6366f1;
-  --accent-violet: #8b5cf6;
-  --accent-cyan: #22d3ee;
-  --gradient-primary: linear-gradient(135deg, #3b82f6 0%, #6366f1 52%, #8b5cf6 100%);
-  --gradient-primary-hover: linear-gradient(135deg, #2563eb 0%, #4f46e5 52%, #7c3aed 100%);
-  --gradient-ring: linear-gradient(135deg, #38bdf8 0%, #6366f1 50%, #a855f7 100%);
-  --shadow-primary: 0 10px 26px rgba(99, 102, 241, 0.34);
-
-  /* 4. Semantic Status Tokens (Teal reserved for Success) */
-  --teal-success: #14b8a6;
-  --teal-primary: #14b8a6;
-  --teal-hover: #0d9488;
-  --teal-bright: #2dd4bf;
-  --teal-accent: #22d3ee;
-  --teal-soft: rgba(20, 184, 166, 0.15);
-  --teal-border: rgba(45, 212, 191, 0.36);
-  --good: #14b8a6;
+  /* 4. Semantic Status Tokens (Strictly Reserved for Meaning) */
+  --teal-success: #10b981;
+  --teal-primary: #10b981;
+  --teal-hover: #059669;
+  --teal-bright: #34d399;
+  --teal-accent: #0ea5e9;
+  --teal-soft: rgba(16, 185, 129, 0.14);
+  --teal-border: rgba(16, 185, 129, 0.35);
+  --good: #10b981;
   --warn: #f59e0b;
   --danger: #ef4444;
 
-  /* 5. Typography & High-Contrast Hierarchy (WCAG AA compliant on dark glass) */
+  /* 5. Typography & High-Contrast Hierarchy */
   --font-sans: 'Plus Jakarta Sans', Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  --text-on-navy: #f8fafc;
-  --text-secondary-on-navy: #cbd5e1;
-  --text-muted-on-navy: #94a3b8;
-  --ink: #f8fafc;
-  --muted: #94a3b8;
+  --text-on-navy: #f9fafb;
+  --text-secondary-on-navy: #d1d5db;
+  --text-muted-on-navy: #9ca3af;
+  --ink: #f9fafb;
+  --ink-secondary: #d1d5db;
+  --muted: #9ca3af;
 
   /* 6. Geometry, Spacing, Elevation & Focus */
-  --radius-card: 20px;
-  --radius-panel: 16px;
-  --radius-control: 12px;
+  --radius-card: 14px;
+  --radius-panel: 12px;
+  --radius-control: 10px;
   --radius-pill: 999px;
   --space-1: 4px;
   --space-2: 8px;
@@ -97,9 +90,9 @@
   --space-4: 16px;
   --space-5: 20px;
   --space-6: 24px;
-  --shadow-card: 0 16px 40px rgba(2, 6, 23, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-  --shadow-modal: 0 24px 64px rgba(2, 6, 23, 0.82), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  --focus-ring: 0 0 0 3px rgba(56, 189, 248, 0.42);
+  --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.24);
+  --shadow-modal: 0 20px 48px rgba(0, 0, 0, 0.65);
+  --focus-ring: 0 0 0 3px rgba(14, 165, 233, 0.35);
 
   /* 7. Shared Motion Durations & Easing */
   --motion-press: 120ms;
@@ -107,43 +100,43 @@
   --motion-base: 210ms;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 
-  /* 8. Legacy Token Aliases (Remapped from Cream/Gold to Dark Glass) */
-  --surface-navy: #0f172a;
-  --surface-navy-elevated: #16213e;
-  --surface-navy-sunken: #070b18;
-  --border-navy: rgba(255, 255, 255, 0.08);
-  --border-navy-subtle: rgba(255, 255, 255, 0.08);
-  --surface-cream: rgba(15, 23, 42, 0.78);
-  --surface-cream-elevated: rgba(22, 33, 62, 0.86);
-  --surface-cream-muted: rgba(11, 18, 38, 0.88);
-  --border-cream: rgba(255, 255, 255, 0.09);
-  --border-cream-strong: rgba(56, 189, 248, 0.28);
-  --ink-on-cream: #f8fafc;
-  --muted-on-cream: #94a3b8;
-  --gold-accent: #38bdf8;
-  --gold-hover: #6366f1;
-  --gold-bright: #67e8f9;
-  --gold-soft: rgba(56, 189, 248, 0.14);
-  --gold-border: rgba(56, 189, 248, 0.34);
-  --bg: var(--bg-deep);
-  --surface: var(--glass-fill);
-  --line: var(--glass-border);
-  --primary: var(--accent-indigo);
-  --primary2: var(--accent-violet);
-  --soft: rgba(99, 102, 241, 0.16);
-  --code: #060a17;
-  --codeText: #67e8f9;
-  --game-bg-deep: #070b18;
-  --game-bg-navy: #0b1226;
-  --game-panel: rgba(15, 23, 42, 0.72);
-  --game-panel-raised: rgba(22, 33, 62, 0.82);
-  --game-panel-inner: rgba(7, 11, 24, 0.84);
-  --game-border: rgba(255, 255, 255, 0.08);
-  --game-border-violet: rgba(139, 92, 246, 0.28);
-  --game-cyan: #22d3ee;
-  --game-violet: #8b5cf6;
-  --game-text: #f8fafc;
-  --game-muted: #94a3b8;
+  /* 8. Token Aliases */
+  --surface-navy: #111827;
+  --surface-navy-elevated: #161f33;
+  --surface-navy-sunken: #0b111e;
+  --border-navy: #1f2937;
+  --border-navy-subtle: #1f2937;
+  --surface-cream: #111827;
+  --surface-cream-elevated: #161f33;
+  --surface-cream-muted: #0f172a;
+  --border-cream: #1f2937;
+  --border-cream-strong: #374151;
+  --ink-on-cream: #f9fafb;
+  --muted-on-cream: #9ca3af;
+  --gold-accent: #f59e0b;
+  --gold-hover: #d97706;
+  --gold-bright: #fbbf24;
+  --gold-soft: rgba(245, 158, 11, 0.14);
+  --gold-border: rgba(245, 158, 11, 0.35);
+  --bg: #0b111e;
+  --surface: #111827;
+  --line: #1f2937;
+  --primary: #0ea5e9;
+  --primary2: #0284c7;
+  --soft: rgba(14, 165, 233, 0.12);
+  --code: #070b14;
+  --codeText: #e5e7eb;
+  --game-bg-deep: #0b111e;
+  --game-bg-navy: #0b111e;
+  --game-panel: #111827;
+  --game-panel-raised: #161f33;
+  --game-panel-inner: #0b111e;
+  --game-border: #1f2937;
+  --game-border-violet: #1f2937;
+  --game-cyan: #0ea5e9;
+  --game-violet: #0ea5e9;
+  --game-text: #f9fafb;
+  --game-muted: #9ca3af;
 }
 .premium-badge {
   display: inline-flex;
@@ -10972,7 +10965,7 @@ body {
   min-width: 44px;
   padding: 8px 10px;
   white-space: nowrap;
-  color: var(--game-cyan, #22d3ee);
+  color: #0ea5e9;
   font-weight: 700;
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -10981,6 +10974,540 @@ body {
 
 .footer-privacy-link:hover,
 .footer-privacy-link:focus-visible {
-  color: #67e8f9;
+  color: #38bdf8;
   outline: none;
+}
+
+/* ==========================================================================
+   10. CONCEPT A — REFINED DARK ENGINEERING STUDIO OVERRIDES
+   ========================================================================== */
+body {
+  background-color: #0b111e !important;
+  background-image: none !important;
+  color: #f9fafb !important;
+}
+
+.splash-screen {
+  background: #0b111e !important;
+}
+.splash-title {
+  background: none !important;
+  -webkit-text-fill-color: #f9fafb !important;
+  color: #f9fafb !important;
+}
+.splash-spinner {
+  border-color: #1f2937 !important;
+  border-top-color: #0ea5e9 !important;
+}
+
+/* Header & Monochrome D2D Badge (No neon glow, no bobbing) */
+.app > .screen > .header,
+#home .header,
+#practice .practice-StickyHeader,
+#progressScreen .header {
+  background: #111827 !important;
+  border: 1px solid #1f2937 !important;
+  border-radius: 14px !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+#home .header h1,
+#progressScreen .header h1,
+.header h1 {
+  color: #f9fafb !important;
+  text-shadow: none !important;
+  letter-spacing: -0.025em !important;
+}
+
+#home .header .sub,
+#home .d2d-company-kicker,
+.d2d-company-kicker {
+  color: #9ca3af !important;
+  text-shadow: none !important;
+}
+
+.sql-mascot-badge {
+  width: 44px !important;
+  height: 44px !important;
+  border-radius: 999px !important;
+  background: #1f2937 !important;
+  border: 1px solid #374151 !important;
+  box-shadow: none !important;
+  animation: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0;
+}
+
+.d2d-monogram-badge {
+  color: #f9fafb;
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  line-height: 1;
+}
+
+#home .ghost-btn-sm,
+.ghost-btn-sm,
+#practice .linkbtn {
+  background: #0b111e !important;
+  color: #d1d5db !important;
+  border: 1px solid #1f2937 !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+}
+
+#home .ghost-btn-sm:hover,
+.ghost-btn-sm:hover,
+#practice .linkbtn:hover {
+  background: #161f33 !important;
+  border-color: #374151 !important;
+  color: #f9fafb !important;
+  box-shadow: none !important;
+}
+
+.notification-avatar-btn,
+.profile-avatar-btn {
+  background: #111827 !important;
+  border: 1px solid #1f2937 !important;
+  color: #d1d5db !important;
+  box-shadow: none !important;
+}
+
+.notification-avatar-btn:hover,
+.profile-avatar-btn:hover {
+  border-color: #0ea5e9 !important;
+  color: #f9fafb !important;
+  box-shadow: none !important;
+}
+
+.notification-badge {
+  background: #0ea5e9 !important;
+  color: #ffffff !important;
+  box-shadow: none !important;
+}
+
+/* Auth Bar — Flat #111827 Card + Crisp White Continue with Google CTA */
+#home .auth-card {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin-bottom: 16px !important;
+}
+
+#home .explore-login-card,
+.explore-login-card,
+#home .auth-row {
+  background: #111827 !important;
+  border: 1px solid #1f2937 !important;
+  border-radius: 14px !important;
+  padding: 16px 18px !important;
+  box-shadow: none !important;
+  color: #f9fafb !important;
+}
+
+#home .explore-login-card button.action.primary {
+  background: #ffffff !important;
+  color: #0b111e !important;
+  border: 1px solid #ffffff !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+  font-weight: 700 !important;
+}
+
+#home .explore-login-card button.action.primary:hover {
+  background: #e5e7eb !important;
+  border-color: #e5e7eb !important;
+  transform: translateY(-1px);
+}
+
+/* Primary Buttons Across App */
+.action.primary,
+#chooseLevelModal #startPracticeBtn.choose-level-go-btn:not(:disabled),
+#practice #checkThinkingBtn,
+#practice #visualChallengePlayBtn.visual-challenge-play-btn {
+  background: #0ea5e9 !important;
+  color: #ffffff !important;
+  border: 1px solid #0ea5e9 !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+}
+
+.action.primary:hover:not(:disabled),
+#chooseLevelModal #startPracticeBtn.choose-level-go-btn:not(:disabled):hover,
+#practice #checkThinkingBtn:hover:not(:disabled),
+#practice #visualChallengePlayBtn.visual-challenge-play-btn:hover {
+  background: #0284c7 !important;
+  border-color: #0284c7 !important;
+  box-shadow: none !important;
+  filter: none !important;
+}
+
+.action.secondary {
+  background: #111827 !important;
+  color: #f9fafb !important;
+  border: 1px solid #1f2937 !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+}
+
+.action.secondary:hover:not(:disabled) {
+  background: #161f33 !important;
+  border-color: #374151 !important;
+}
+
+/* Domain Cards Section — Clean 1px #1F2937 Hairline Grid, 0/60 Solved & 4px Track */
+#home .domain-missions-section,
+.domain-missions-section {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 6px 0 12px !important;
+}
+
+#home .domain-missions-title {
+  color: #f9fafb !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.02em;
+}
+
+#home .domain-missions-subtitle {
+  color: #9ca3af !important;
+}
+
+#home #allDomainsGrid .domain-mission-card,
+.pick {
+  background: #111827 !important;
+  border: 1px solid #1f2937 !important;
+  border-radius: 14px !important;
+  box-shadow: none !important;
+  color: #f9fafb !important;
+  padding: 18px 16px !important;
+  align-items: flex-start !important;
+  text-align: left !important;
+  gap: 10px !important;
+  transition: border-color 150ms ease, background-color 150ms ease, transform 150ms ease !important;
+}
+
+#home #allDomainsGrid .domain-mission-card::before,
+#home #allDomainsGrid .domain-mission-card::after,
+#home #allDomainsGrid .domain-mission-card .mission-pedestal {
+  display: none !important;
+}
+
+#home #allDomainsGrid .domain-mission-card:hover,
+.pick:hover {
+  background: #161f33 !important;
+  border-color: #374151 !important;
+  box-shadow: none !important;
+  transform: translateY(-1px) !important;
+}
+
+#home #allDomainsGrid .domain-mission-card.active,
+#home #allDomainsGrid .domain-mission-card.selected,
+.pick.active,
+.pick[aria-checked="true"] {
+  background: #111827 !important;
+  border-color: #0ea5e9 !important;
+  box-shadow: inset 0 0 0 1px #0ea5e9 !important;
+}
+
+#home #allDomainsGrid .domain-mission-card.completed-domain {
+  border-color: rgba(16, 185, 129, 0.45) !important;
+}
+
+#home #allDomainsGrid .domain-mission-card .mission-icon-box {
+  background: #0b111e !important;
+  border: 1px solid #1f2937 !important;
+  border-radius: 10px !important;
+  width: 38px !important;
+  height: 38px !important;
+  color: #9ca3af !important;
+  box-shadow: none !important;
+  animation: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+#home #allDomainsGrid .domain-mission-card:hover .mission-icon-box {
+  color: #f9fafb !important;
+  border-color: #374151 !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+#home #allDomainsGrid .domain-mission-card.active .mission-icon-box,
+#home #allDomainsGrid .domain-mission-card.selected .mission-icon-box {
+  color: #0ea5e9 !important;
+  border-color: rgba(14, 165, 233, 0.45) !important;
+}
+
+#home #allDomainsGrid .domain-mission-card .mission-domain-svg {
+  width: 20px !important;
+  height: 20px !important;
+  filter: none !important;
+  color: inherit !important;
+}
+
+#home #allDomainsGrid .domain-mission-card .mission-info {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+#home #allDomainsGrid .domain-mission-card .mission-title-row {
+  justify-content: space-between !important;
+}
+
+#home #allDomainsGrid .domain-mission-card .mission-name {
+  color: #f9fafb !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+}
+
+#home #allDomainsGrid .domain-mission-card .mission-note {
+  color: #9ca3af !important;
+  font-size: 12.5px !important;
+  font-variant-numeric: tabular-nums;
+}
+
+.mission-progress-track {
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background: #1f2937;
+  overflow: hidden;
+  margin-top: 6px;
+}
+
+.mission-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: #0ea5e9;
+  transition: width 260ms ease;
+}
+
+.domain-mission-card.completed-domain .mission-progress-fill {
+  background: #10b981;
+}
+
+.mission-badge-completed {
+  background: rgba(16, 185, 129, 0.14) !important;
+  color: #10b981 !important;
+  border: 1px solid rgba(16, 185, 129, 0.35) !important;
+}
+
+/* Mobile Toggle Button */
+#home .more-domains-toggle-btn,
+.more-domains-toggle-btn {
+  background: #111827 !important;
+  color: #f9fafb !important;
+  border: 1px solid #1f2937 !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+}
+
+/* Modals, Choose Level, Dropdowns */
+.modal-backdrop,
+.domain-selection-toast {
+  background: rgba(5, 8, 16, 0.78) !important;
+}
+
+.modal-dialog,
+.domain-selection-modal-card,
+.login-card,
+.choose-level-dialog,
+.review-dialog-card,
+.empty-thinking-modal-dialog,
+#profileModal .modal-dialog,
+#profileSetupModal .modal-dialog,
+#profileDropdown.profile-dropdown,
+#notificationsDropdown.notifications-dropdown {
+  background: #111827 !important;
+  border: 1px solid #1f2937 !important;
+  border-radius: 14px !important;
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.65) !important;
+}
+
+#chooseLevelModal .level-option-btn,
+.level {
+  background: #0b111e !important;
+  border: 1px solid #1f2937 !important;
+  border-left: 1px solid #1f2937 !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+  color: #f9fafb !important;
+}
+
+#chooseLevelModal .level-option-btn:hover,
+.level:hover:not(.locked):not(.active) {
+  background: #161f33 !important;
+  border-color: #374151 !important;
+  box-shadow: none !important;
+}
+
+#chooseLevelModal .level-option-btn.active,
+.level.active,
+.level[aria-checked="true"] {
+  background: rgba(14, 165, 233, 0.12) !important;
+  border-color: #0ea5e9 !important;
+  box-shadow: none !important;
+}
+
+#profileModal #modalProfileAvatar,
+#profileDropdown .dropdown-user-avatar {
+  border: 1px solid #374151 !important;
+  box-shadow: none !important;
+  background: #1f2937 !important;
+}
+
+#profileModal #modalProfileContactInfoCard {
+  background: #0b111e !important;
+  border: 1px solid #1f2937 !important;
+  border-radius: 12px !important;
+}
+
+/* Practice Console & Schema — Clean Matte Surfaces, Semantic Accents Only */
+#practice .card,
+#practice .visual-challenge-card,
+#practice .thinking-workspace-card,
+#practice .optional-sql-card,
+#practice .practice-tabbed-window,
+#practice #practicePanelSchema .schema-card {
+  background: #111827 !important;
+  border: 1px solid #1f2937 !important;
+  border-radius: 14px !important;
+  box-shadow: none !important;
+}
+
+#practice .practice-workspace-tab.active {
+  border-color: #0ea5e9 !important;
+  color: #f9fafb !important;
+  background: #111827 !important;
+  box-shadow: inset 0 2px 0 #0ea5e9 !important;
+}
+
+#practice #managerRequestTurn,
+#practice #learnerClarificationTurn,
+#practice #managerReplyTurn,
+#practice #thinkingInstructionCard {
+  background: #0b111e !important;
+  border: 1px solid #1f2937 !important;
+  border-left: 3px solid #0ea5e9 !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+}
+#practice #learnerClarificationTurn {
+  border-left-color: #4b5563 !important;
+}
+#practice #managerReplyTurn {
+  border-left-color: #10b981 !important;
+}
+
+#practice #visualChallengeFrame.visual-challenge-frame {
+  border: 1px solid #1f2937 !important;
+  background: #070b14 !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+}
+
+#practice textarea#thinking {
+  background: #0b111e !important;
+  border: 1px solid #374151 !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+}
+#practice textarea#thinking:focus {
+  border-color: #0ea5e9 !important;
+  box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.25) !important;
+}
+
+#practice #practicePanelSchema .schema-cols-table thead th,
+#practice #practicePanelSchema .sample-table thead th {
+  background: #0b111e !important;
+  color: #9ca3af !important;
+  border-bottom: 1px solid #1f2937 !important;
+}
+#practice #practicePanelSchema .schema-sample-toggle {
+  background: #0b111e !important;
+  border: 1px solid #1f2937 !important;
+  color: #0ea5e9 !important;
+}
+#practice #practicePanelSchema .badge-pk {
+  background: rgba(245, 158, 11, 0.14) !important;
+  color: #f59e0b !important;
+  border-color: rgba(245, 158, 11, 0.35) !important;
+}
+#practice #practicePanelSchema .badge-fk {
+  background: rgba(14, 165, 233, 0.14) !important;
+  color: #0ea5e9 !important;
+  border-color: rgba(14, 165, 233, 0.35) !important;
+}
+
+/* Progress Screen */
+#progressScreen .progress-metric-card,
+#progressScreen .domain-summary-card,
+#progressScreen #progressCertificatesCard.cert-compact-card {
+  background: #111827 !important;
+  border: 1px solid #1f2937 !important;
+  border-radius: 14px !important;
+  box-shadow: none !important;
+}
+
+#progressScreen .progress-metric-card:hover,
+#progressScreen #progressCertificatesCard.cert-compact-card:hover {
+  border-color: #374151 !important;
+  box-shadow: none !important;
+  transform: translateY(-1px);
+}
+
+#progressScreen .progress-metric-card:nth-child(1) .metric-val,
+#progressScreen .progress-metric-card:nth-child(2) .metric-val,
+#progressScreen .progress-metric-card:nth-child(4) .metric-val {
+  color: #0ea5e9 !important;
+  text-shadow: none !important;
+}
+#progressScreen .progress-metric-card:nth-child(3) .metric-val {
+  color: #10b981 !important;
+  text-shadow: none !important;
+}
+#progressScreen #earnedCertificatesBadge {
+  color: #10b981 !important;
+  background: rgba(16, 185, 129, 0.14) !important;
+  border-color: rgba(16, 185, 129, 0.35) !important;
+}
+#progressScreen .domain-bar-fill,
+#progressScreen [class*="bar-fill"],
+#progressScreen [class*="progress-fill"] {
+  background: #0ea5e9 !important;
+}
+
+/* Bottom Floating Navigation Bar (Flat #111827 + #0EA5E9 active) */
+#bottomNav.bottom-nav {
+  background: rgba(17, 24, 39, 0.94) !important;
+  border: 1px solid #1f2937 !important;
+  border-radius: 14px !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45) !important;
+}
+
+#bottomNav.bottom-nav .nav-item {
+  border-radius: 10px !important;
+  color: #9ca3af !important;
+}
+
+#bottomNav.bottom-nav .nav-item:hover:not(.active) {
+  color: #f9fafb !important;
+  background: #161f33 !important;
+}
+
+#bottomNav.bottom-nav .nav-item.active {
+  background: rgba(14, 165, 233, 0.14) !important;
+  color: #0ea5e9 !important;
+  box-shadow: none !important;
 }
