@@ -11511,3 +11511,17 @@ body {
   color: #0ea5e9 !important;
   box-shadow: none !important;
 }
+
+@media (max-width: 768px) {
+  #home .explore-login-card,
+  #home .auth-row,
+  #home .domain-missions-section,
+  .domain-missions-section {
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin-bottom: 16px !important;
+  }
+}
