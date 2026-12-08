@@ -738,6 +738,7 @@ function updateProgress() {
     $('progressStages').textContent = `${completed} completed (score ≥ 7) · ${inProgress} in progress · ${activeScenarios.length - started} not started`;
   }
   if (current) {
+    updatePracticeHeaderProgress(current.domain, current.level);
     const e = entry();
     const isCurCompleted = isCompleted(current, e);
     const isCurAttempted = isAttempted(current, e);
@@ -1807,7 +1808,7 @@ function renderScenario() {
 
   $('home').classList.remove('active');$('progressScreen').classList.remove('active');$('practice').classList.add('active');
   if ($('navHome')) { $('navHome').classList.remove('active'); $('navProgress').classList.remove('active'); $('navPractice').classList.add('active'); }
-  $('meta').textContent=effective.domain+' • '+effective.level;
+  $('meta').textContent=effective.domain+' - '+effective.level;
   $('title').textContent = `${effective.domain} ${effective.level} Question ${effective.questionNo}`;
   $('scenarioId').textContent = `(${current.id})`;
 
@@ -1871,6 +1872,16 @@ function renderScenario() {
 
   const pool=scenarios.filter(s=>s.domain===effective.domain&&s.level===effective.level);
   $('qno').textContent='Exercise '+effective.questionNo+' / '+pool.length;
+  const doneInPool = typeof isCompleted === 'function'
+    ? pool.filter(s => isCompleted(s, state.entries[s.id])).length
+    : 0;
+  const totalInPool = pool.length || 20;
+  const completedLabelEl = $('practiceCompletedLabel');
+  if (completedLabelEl) completedLabelEl.textContent = `${doneInPool} of ${totalInPool} completed`;
+  const completedFillEl = $('practiceCompletedFill');
+  if (completedFillEl && completedFillEl.style) {
+    completedFillEl.style.width = `${Math.min(100, Math.round((doneInPool / totalInPool) * 100))}%`;
+  }
   $('tags').textContent = (effective.skill ? `${effective.skill} • ` : '') + 'Think → Write → Validate';
   const domainAsset = (typeof data !== 'undefined' && data && data.assets && data.assets[effective.domain])
     ? data.assets[effective.domain]
@@ -1972,18 +1983,79 @@ function getScenarioVideoUrl(scenarioId) {
   return (typeof url === 'string' && url.trim().length > 0) ? url.trim() : null;
 }
 
+function updateVideoPlayPauseIcon(isPlaying) {
+  const iconEl = $('videoPlayPauseIcon');
+  if (!iconEl) return;
+  iconEl.innerHTML = isPlaying
+    ? '<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>'
+    : '<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>';
+}
+
+function updateVideoScrubUi(currentTime, duration) {
+  const sliderEl = $('videoScrubSlider');
+  if (!sliderEl) return;
+  const pct = Number.isFinite(duration) && duration > 0
+    ? Math.max(0, Math.min(100, (currentTime / duration) * 100))
+    : 0;
+  sliderEl.value = pct.toFixed(1);
+  if (sliderEl.style && typeof sliderEl.style.setProperty === 'function') {
+    sliderEl.style.setProperty('--scrub-pct', `${pct.toFixed(1)}%`);
+  }
+}
+
+function syncVideoSpeedButtonUi(rate) {
+  const speedBtn = $('videoSpeedBtn');
+  if (!speedBtn || typeof speedBtn.querySelectorAll !== 'function') return;
+  const normalized = Number(rate) === 1.5 ? 1.5 : 1;
+  speedBtn.querySelectorAll('.speed-opt').forEach(opt => {
+    const optRate = Number(opt.getAttribute('data-rate'));
+    if (opt.classList && typeof opt.classList.toggle === 'function') {
+      opt.classList.toggle('active', optRate === normalized);
+    }
+  });
+}
+
+function toggleScenarioVideoPlayPause() {
+  const videoEl = $('scenarioChallengeVideo');
+  if (!videoEl) return false;
+  const src = (typeof videoEl.getAttribute === 'function' ? videoEl.getAttribute('src') : videoEl.src) || '';
+  if (!src) {
+    return playScenarioVideo();
+  }
+  if (videoEl.paused || videoEl.ended) {
+    if (typeof videoEl.play === 'function') {
+      const p = videoEl.play();
+      if (p && typeof p.catch === 'function') p.catch(() => {});
+    }
+  } else if (typeof videoEl.pause === 'function') {
+    videoEl.pause();
+  }
+  return true;
+}
+
+function toggleScenarioVideoSpeed() {
+  const videoEl = $('scenarioChallengeVideo');
+  if (!videoEl) return 1;
+  const nextRate = Number(videoEl.playbackRate) === 1.5 ? 1 : 1.5;
+  videoEl.playbackRate = nextRate;
+  syncVideoSpeedButtonUi(nextRate);
+  return nextRate;
+}
+
 function cleanupScenarioVideo() {
   activeVideoSessionToken++;
   const videoEl = $('scenarioChallengeVideo');
   const placeholderEl = $('visualChallengePlaceholder');
   const errorEl = $('visualChallengeError');
   const controlsBarEl = $('visualChallengeControlsBar');
+  const customControlsEl = $('videoCustomControls');
   if (videoEl) {
     try {
       if (typeof videoEl.pause === 'function') videoEl.pause();
     } catch (_) {}
     try {
       videoEl.currentTime = 0;
+      videoEl.playbackRate = 1;
     } catch (_) {}
     if (typeof videoEl.removeAttribute === 'function') {
       videoEl.removeAttribute('src');
@@ -1998,11 +2070,41 @@ function cleanupScenarioVideo() {
   if (placeholderEl) placeholderEl.hidden = false;
   if (errorEl) errorEl.hidden = true;
   if (controlsBarEl) controlsBarEl.hidden = true;
+  if (customControlsEl) customControlsEl.hidden = true;
+  updateVideoScrubUi(0, 0);
+  updateVideoPlayPauseIcon(false);
+  syncVideoSpeedButtonUi(1);
 }
 
 function attachScenarioVideoListeners(videoEl) {
   if (!videoEl || videoListenersAttached || typeof videoEl.addEventListener !== 'function') return;
   videoListenersAttached = true;
+
+  const sliderEl = $('videoScrubSlider');
+  if (sliderEl && typeof sliderEl.addEventListener === 'function') {
+    sliderEl.addEventListener('input', () => {
+      if (Number.isFinite(videoEl.duration) && videoEl.duration > 0) {
+        try {
+          videoEl.currentTime = (Number(sliderEl.value) / 100) * videoEl.duration;
+        } catch (_) {}
+      }
+      if (sliderEl.style && typeof sliderEl.style.setProperty === 'function') {
+        sliderEl.style.setProperty('--scrub-pct', `${Number(sliderEl.value).toFixed(1)}%`);
+      }
+    });
+  }
+
+  videoEl.addEventListener('click', () => {
+    toggleScenarioVideoPlayPause();
+  });
+
+  videoEl.addEventListener('timeupdate', () => {
+    updateVideoScrubUi(videoEl.currentTime || 0, videoEl.duration || 0);
+  });
+
+  videoEl.addEventListener('loadedmetadata', () => {
+    updateVideoScrubUi(videoEl.currentTime || 0, videoEl.duration || 0);
+  });
 
   videoEl.addEventListener('error', () => {
     const src = (typeof videoEl.getAttribute === 'function' ? videoEl.getAttribute('src') : videoEl.src) || '';
@@ -2011,10 +2113,12 @@ function attachScenarioVideoListeners(videoEl) {
     const placeholderEl = $('visualChallengePlaceholder');
     const statusTextEl = $('visualChallengeStatusText');
     const controlsBarEl = $('visualChallengeControlsBar');
+    const customControlsEl = $('videoCustomControls');
     videoEl.hidden = true;
     if (placeholderEl) placeholderEl.hidden = true;
     if (errorEl) errorEl.hidden = false;
     if (controlsBarEl) controlsBarEl.hidden = false;
+    if (customControlsEl) customControlsEl.hidden = true;
     if (statusTextEl) statusTextEl.textContent = 'Visual challenge preview ready • Use Replay to retry';
   });
 
@@ -2023,8 +2127,20 @@ function attachScenarioVideoListeners(videoEl) {
     if (!src) return;
     const statusTextEl = $('visualChallengeStatusText');
     const controlsBarEl = $('visualChallengeControlsBar');
+    updateVideoPlayPauseIcon(false);
+    updateVideoScrubUi(videoEl.duration || 100, videoEl.duration || 100);
     if (controlsBarEl) controlsBarEl.hidden = false;
     if (statusTextEl) statusTextEl.textContent = 'Video finished • Click Replay to watch again';
+  });
+
+  videoEl.addEventListener('pause', () => {
+    const src = (typeof videoEl.getAttribute === 'function' ? videoEl.getAttribute('src') : videoEl.src) || '';
+    if (!src) return;
+    updateVideoPlayPauseIcon(false);
+    if (!videoEl.ended) {
+      const statusTextEl = $('visualChallengeStatusText');
+      if (statusTextEl) statusTextEl.textContent = 'Paused • Click Play to resume';
+    }
   });
 
   videoEl.addEventListener('play', () => {
@@ -2034,10 +2150,13 @@ function attachScenarioVideoListeners(videoEl) {
     const placeholderEl = $('visualChallengePlaceholder');
     const statusTextEl = $('visualChallengeStatusText');
     const controlsBarEl = $('visualChallengeControlsBar');
+    const customControlsEl = $('videoCustomControls');
     if (errorEl) errorEl.hidden = true;
     if (placeholderEl) placeholderEl.hidden = true;
     videoEl.hidden = false;
     if (controlsBarEl) controlsBarEl.hidden = false;
+    if (customControlsEl) customControlsEl.hidden = false;
+    updateVideoPlayPauseIcon(true);
     if (statusTextEl) statusTextEl.textContent = 'Playing animated business challenge';
   });
 }
@@ -2083,6 +2202,7 @@ function playScenarioVideo() {
   const placeholderEl = $('visualChallengePlaceholder');
   const errorEl = $('visualChallengeError');
   const controlsBarEl = $('visualChallengeControlsBar');
+  const customControlsEl = $('videoCustomControls');
   const statusTextEl = $('visualChallengeStatusText');
 
   if (!videoEl) return false;
@@ -2094,7 +2214,9 @@ function playScenarioVideo() {
   if (errorEl) errorEl.hidden = true;
   videoEl.hidden = false;
   if (controlsBarEl) controlsBarEl.hidden = false;
-  if (statusTextEl) statusTextEl.textContent = 'Loading animated business challenge...';
+  if (customControlsEl) customControlsEl.hidden = false;
+  updateVideoPlayPauseIcon(true);
+  if (statusTextEl) statusTextEl.textContent = 'Playing animated business challenge';
 
   const currentSrc = (typeof videoEl.getAttribute === 'function' ? videoEl.getAttribute('src') : videoEl.src) || '';
   if (currentSrc !== videoUrl) {
@@ -2142,6 +2264,22 @@ function replayScenarioVideo() {
 }
 
 let authoritativeCompletedCount = 0;
+
+function updatePracticeHeaderProgress(domain, level) {
+  const labelEl = $('practiceCompletedLabel');
+  const fillEl = $('practiceCompletedFill');
+  if (!labelEl && !fillEl) return;
+  const targetDomain = domain || (current && current.domain) || '';
+  const targetLevel = level || (current && current.level) || '';
+  const pool = Array.isArray(scenarios) && targetDomain && targetLevel
+    ? scenarios.filter(s => s && s.domain === targetDomain && s.level === targetLevel)
+    : [];
+  const total = pool.length || 20;
+  const doneCount = pool.filter(s => isCompleted(s, state.entries[s.id])).length;
+  const pct = Math.min(100, Math.round((doneCount / total) * 100));
+  if (labelEl) labelEl.textContent = `${doneCount} of ${total} completed`;
+  if (fillEl && fillEl.style) fillEl.style.width = `${pct}%`;
+}
 
 function getGuestLifetimeCompletedCount() {
   try {
@@ -8691,6 +8829,8 @@ Object.assign(window,{
   syncScenarioVideoState,
   playScenarioVideo,
   replayScenarioVideo,
+  toggleScenarioVideoPlayPause,
+  toggleScenarioVideoSpeed,
   cleanupScenarioVideo,
   isSandboxSessionActive,
   getSandboxState,

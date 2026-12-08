@@ -1318,21 +1318,31 @@
 
 <section id="practice" class="screen">
   <div class="topbar">
-    <div style="display:flex;align-items:center;gap:10px;">
-      <button class="linkbtn" onclick="backFromPractice()">← Change</button>
+    <div class="practice-topbar-left">
+      <span class="practice-topbar-brand">Crack SQL</span>
+      <span class="practice-topbar-sep" aria-hidden="true">›</span>
+      <div class="practice-topbar-exercise">
+        <span class="qno" id="qno">Exercise 1 / 20</span>
+        <span class="meta" id="meta">Banking - Beginner</span>
+      </div>
     </div>
-    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-      <div class="meta" id="meta"></div>
+    <div class="practice-topbar-right">
+      <div class="practice-progress-widget" id="practiceProgressWidget">
+        <span class="practice-progress-label" id="practiceCompletedLabel">0 of 20 completed</span>
+        <div class="practice-progress-track" aria-hidden="true">
+          <div class="practice-progress-fill" id="practiceCompletedFill" style="width:0%"></div>
+        </div>
+      </div>
       <button type="button" id="practiceSandboxSignInBtn" class="action primary sm sandbox-header-signin-btn" onclick="handleSandboxSignInClick()" style="display:none;font-weight:700;white-space:nowrap;min-height:36px;">Sign in with Google</button>
       <div class="notifications-container" id="practiceNotificationsContainer">
         <button class="notification-avatar-btn" onclick="toggleNotificationsDropdown(event)" aria-haspopup="true" aria-expanded="false" title="Notifications">
-          <span class="notification-icon">🔔</span>
+          <span class="notification-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></span>
           <span class="notification-badge" style="display:none;">0</span>
         </button>
       </div>
       <div class="profile-container" id="practiceProfileContainer">
-        <button class="profile-avatar-btn" onclick="toggleProfileDropdown(event)" aria-haspopup="true" aria-expanded="false" title="User Profile">
-          <span class="profile-avatar-content"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+        <button class="profile-avatar-btn practice-d2d-avatar-btn" onclick="toggleProfileDropdown(event)" aria-haspopup="true" aria-expanded="false" title="User Profile">
+          <span class="practice-d2d-logo-wrap"><img src="d2d-logo.svg" alt="Data2Dashboard D2D" class="header-brand-logo" width="40" height="40" /></span>
         </button>
       </div>
     </div>
@@ -1354,7 +1364,6 @@
           </div>
         </div>
         <div class="scenario-head-right" style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;">
-          <div class="qno" id="qno"></div>
           <div class="done-tag" id="doneTag"></div>
         </div>
       </div>
@@ -1368,6 +1377,9 @@
       </div>
 
       <div class="practice-tabbed-shell">
+        <div class="practice-change-row">
+          <button class="linkbtn" onclick="backFromPractice()">← Change</button>
+        </div>
         <div class="practice-tabs-bar" role="tablist" aria-label="Practice scenario and schema tabs">
           <button
             type="button"
@@ -1407,11 +1419,8 @@
                 <h3 id="businessScenarioLabel" class="sr-only">Business Scenario</h3>
                 <div class="business-scenario-split-grid" id="businessScenarioSplitGrid" data-has-video="false">
                   <div class="visual-challenge-column" id="visualChallengeColumn" hidden aria-label="Visual Business Challenge">
+                    <span class="visual-challenge-meta" id="visualChallengeScenarioBadge" hidden>BAN_BEG_001</span>
                     <div class="visual-challenge-card">
-                      <div class="visual-challenge-header">
-                        <span class="visual-challenge-badge"><svg class="ui-svg-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-right:5px;"><rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/></svg>Visual Business Challenge</span>
-                        <span class="visual-challenge-meta" id="visualChallengeScenarioBadge">BAN_BEG_001</span>
-                      </div>
                       <div class="visual-challenge-frame" id="visualChallengeFrame">
                         <div class="visual-challenge-placeholder" id="visualChallengePlaceholder">
                           <div class="visual-challenge-placeholder-bg" aria-hidden="true"></div>
@@ -1427,7 +1436,6 @@
                           id="scenarioChallengeVideo"
                           class="scenario-challenge-video"
                           preload="none"
-                          controls
                           playsinline
                           hidden
                           aria-label="Animated business scenario video"
@@ -1441,32 +1449,66 @@
                           <button type="button" class="action secondary sm visual-challenge-retry-btn" id="visualChallengeReplayBtn" onclick="replayScenarioVideo()">Replay / Retry</button>
                         </div>
                       </div>
-                      <div class="visual-challenge-controls-bar" id="visualChallengeControlsBar" hidden>
-                        <span class="visual-challenge-status-text" id="visualChallengeStatusText">Playing animated business challenge</span>
-                        <button type="button" class="linkbtn visual-challenge-inline-replay" id="visualChallengeInlineReplayBtn" onclick="replayScenarioVideo()" aria-label="Replay video">↻ Replay</button>
+                      <div class="video-custom-controls" id="videoCustomControls" hidden>
+                        <button type="button" id="videoPlayPauseBtn" class="video-ctrl-play-btn" onclick="toggleScenarioVideoPlayPause()" aria-label="Play or pause video">
+                          <span id="videoPlayPauseIcon" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></span>
+                        </button>
+                        <div class="video-scrub-wrap">
+                          <input
+                            type="range"
+                            id="videoScrubSlider"
+                            class="video-scrub-slider"
+                            min="0"
+                            max="100"
+                            step="0.1"
+                            value="0"
+                            aria-label="Video progress"
+                          />
+                        </div>
+                        <div class="video-ctrl-right">
+                          <button type="button" id="videoSpeedBtn" class="video-ctrl-speed-btn" onclick="toggleScenarioVideoSpeed()" aria-label="Toggle playback speed">
+                            <span class="speed-opt active" data-rate="1">1x</span><span class="speed-sep" aria-hidden="true">&nbsp;/&nbsp;</span><span class="speed-opt" data-rate="1.5">1.5x</span>
+                          </button>
+                          <button type="button" id="videoReplayBtn" class="video-ctrl-replay-btn" onclick="replayScenarioVideo()" aria-label="Replay video" title="Replay">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+                          </button>
+                        </div>
                       </div>
+                    </div>
+                    <div class="visual-challenge-controls-bar" id="visualChallengeControlsBar" hidden>
+                      <span class="visual-challenge-status-text" id="visualChallengeStatusText">Playing animated business challenge</span>
                     </div>
                   </div>
 
                    <div class="written-scenario-column" id="writtenScenarioColumn">
                     <div class="scenario-conversation-layout" id="scenarioConversation">
                       <div id="conversationManagerAvatar" hidden style="display:none;"></div>
+                      <h3 class="scenario-dialogue-heading">Scenario Dialogue</h3>
                       <div class="conversation-thread">
                         <div class="conversation-turn manager-turn" id="managerRequestTurn">
+                          <div class="dialogue-avatar-badge manager-avatar" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                          </div>
                           <div class="conversation-bubble">
-                            <div class="conversation-speaker" id="conversationRequestSpeaker">Manager</div>
+                            <div class="conversation-speaker sr-only" id="conversationRequestSpeaker">Manager</div>
                             <div class="problem conversation-text" id="question"></div>
                           </div>
                         </div>
                         <div class="conversation-turn learner-turn" id="learnerClarificationTurn">
+                          <div class="dialogue-avatar-badge learner-avatar" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                          </div>
                           <div class="conversation-bubble">
-                            <div class="conversation-speaker" id="conversationLearnerName">You</div>
+                            <div class="conversation-speaker sr-only" id="conversationLearnerName">You</div>
                             <div class="conversation-text" id="learnerQuestion"></div>
                           </div>
                         </div>
                         <div class="conversation-turn manager-turn" id="managerReplyTurn">
+                          <div class="dialogue-avatar-badge manager-avatar" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                          </div>
                           <div class="conversation-bubble">
-                            <div class="conversation-speaker" id="conversationReplySpeaker">Manager</div>
+                            <div class="conversation-speaker sr-only" id="conversationReplySpeaker">Manager</div>
                             <div class="conversation-text" id="managerReply"></div>
                           </div>
                         </div>
@@ -1476,7 +1518,7 @@
                     <div class="scenario-thinking-inline" id="scenarioThinkingInline">
                       <div class="thinking-workspace-header">
                         <label for="thinking">Your Thinking<span class="sr-only"> — How would you prepare this information?</span></label>
-                        <p class="small thinking-helper-copy" id="thinkingHelperText">Explain your approach in your own words. You do not need to write SQL.<span class="sr-only"> Explain in your own words. No SQL needed yet.</span></p>
+                        <p class="sr-only" id="thinkingHelperText">Explain your approach in your own words. You do not need to write SQL.</p>
                       </div>
                       <div class="thinking-textarea-Slot" id="thinkingBusinessSlot"></div>
                       <div class="thinking-inline-actions" id="thinkingInlineActionsSlot"></div>
@@ -1614,11 +1656,6 @@
             const checkBtnEl = document.getElementById('checkThinkingBtn');
             if (btnSlotEl && checkBtnEl && checkBtnEl.parentElement !== btnSlotEl && typeof btnSlotEl.appendChild === 'function') {
               btnSlotEl.appendChild(checkBtnEl);
-            }
-            const metaEl = document.getElementById('meta');
-            const qnoEl = document.getElementById('qno');
-            if (metaEl && qnoEl && metaEl.parentElement && qnoEl.parentElement !== metaEl.parentElement && typeof metaEl.parentElement.insertBefore === 'function') {
-              metaEl.parentElement.insertBefore(qnoEl, metaEl.nextSibling);
             }
           }
 
@@ -1888,10 +1925,10 @@
     </div>
 
     <div class="card thinking-workspace-card" id="thinkingBottomBarCard">
-      <textarea id="thinking" aria-describedby="thinkingHelperText" maxlength="8000" placeholder="Explain your approach in your own words..."></textarea>
+      <textarea id="thinking" aria-describedby="thinkingHelperText" maxlength="8000" placeholder="Explain your approach in your own words. You do not need to write SQL..."></textarea>
       <script>(function(){if(typeof document!=='undefined'){var s=document.getElementById('thinkingBusinessSlot'),t=document.getElementById('thinking');if(s&&t&&typeof s.appendChild==='function')s.appendChild(t);}})();</script>
       <div class="actions thinking-workspace-actions" style="grid-template-columns: 1fr; margin-top: 0;">
-        <button class="action primary" id="checkThinkingBtn" onclick="evaluatePlan()">Check my thinking</button>
+        <button class="action primary" id="checkThinkingBtn" onclick="evaluatePlan()">Check My Thinking</button>
       </div>
       <div id="feedback" class="feedback" role="status" aria-live="polite" data-has-result="false">
         <div class="feedback-score-row">
