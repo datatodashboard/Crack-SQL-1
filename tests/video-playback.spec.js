@@ -3,9 +3,28 @@ import { test, expect } from '@playwright/test';
 const BASE_VIDEO_URL = 'https://qklnaqfspvmnlequqagf.supabase.co/storage/v1/object/public/crack-sql-videos';
 const VIDEO_IDS = Array.from({ length: 20 }, (_, i) => `BAN_BEG_${String(i + 1).padStart(3, '0')}`);
 
-test('Premium Compact Practice Page Redesign: Centered box container, 30%/70% Business Scenario + Thinking cards, and interactive Schema & Records explorer', async ({ page }) => {
+test('Premium Compact Practice Page Redesign: Centered box container, split video and scenario workspace, and interactive Schema & Records explorer', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/', { waitUntil: 'networkidle' });
+
+  // Use a tiny playable WebM fixture so external storage availability and
+  // Chromium's optional H.264 support cannot affect these UI assertions.
+  // Generated with ffmpeg -f lavfi -i color=black:s=32x32:r=1:d=5 -c:v libvpx -f webm pipe:1
+  const clip = Buffer.from(
+    'GkXfo59ChoEBQveBAULygQRC84EIQoKEd2VibUKHgQJChYECGFOAZwH/////////EU2bdKtNu4tTq4QVSalmU6yBoU27' +
+    'i1OrhBZUrmtTrIHLTbuMU6uEElTDZ1OsggEY7AEAAAAAAABoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' +
+    'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' +
+    'AAAVSalmpSrXsYMPQkBNgIxMYXZmNjEuNy4xMDNXQYxMYXZmNjEuNy4xMDMWVK5ryK4BAAAAAAAAP9eBAXPFiAIfjrcs' +
+    'yNlUnIEAIrWcg3VuZIiBAIaFVl9WUDiDgQEj44OEO5rKAOCQsIEguoEgmoECVbCEVbmBARJUw2fXc3OfY8CAZ8iZRaOH' +
+    'RU5DT0RFUkSHjExhdmY2MS43LjEwM3NzsmPAi2PFiAIfjrcsyNlUZ8ihRaOHRU5DT0RFUkSHlExhdmM2MS4xOS4xMDEg' +
+    'bGlidnB4H0O2dcTngQCjpIEAAIAwAgCdASogACAAAEcIhYWImYSIAgIAB5DzycD+/6tQgKOZgQPoANEBAAUQrAAYAB5X' +
+    '9AwAD5gA/va5AB9DtnW654IH0KOZgQAAANEBAAUQrAAYAB5X9AwAD5gA/va5AKOZgQPoANEBAAUQrAAYAB5X9AwAD5gA' +
+    '/va5AB9DtnWf54IPoKOZgQAAANEBAAUQrAAYAB5X9AwAD5gA/va5AA==',
+    'base64'
+  );
+  await page.route(`${BASE_VIDEO_URL}/*.mp4`, route =>
+    route.fulfill({ contentType: 'video/webm', body: clip })
+  );
 
   // Enter via Go Demo Mode so we can inspect Practice scenarios
   await page.evaluate(() => {
@@ -26,13 +45,17 @@ test('Premium Compact Practice Page Redesign: Centered box container, 30%/70% Bu
   await expect(mainTabs.nth(0)).toHaveAttribute('aria-selected', 'true');
   await expect(mainTabs.nth(1)).toHaveText('Schema & Records');
 
-  // 2. Verify Practice Header displays Change button, Banking • Beginner, and compact question progress indicator
-  await expect(page.locator('#practice .topbar .linkbtn')).toContainText('Change');
+  // 2. Verify the Change action and practice header independently of their layout
+  const practice = page.locator('#practice');
+  const changeButton = practice.getByRole('button', { name: /^(?:←\s*)?Change$/ });
+  await expect(changeButton).toBeVisible();
+  await expect(changeButton).toBeEnabled();
+  const videoControls = practice.locator('#videoCustomControls');
   await expect(page.locator('#practice #meta')).toContainText('Banking');
   await expect(page.locator('#practice #qno')).toBeVisible();
   await expect(page.locator('#practice #qno')).toContainText('Exercise');
 
-  // 3. Verify all 20 Banking Beginner videos (BAN_BEG_001-020) in 30% Left / 70% Right layout
+  // 3. Verify all 20 Banking Beginner videos (BAN_BEG_001-020) in desktop split layout
   for (const id of VIDEO_IDS) {
     await page.evaluate((scenarioId) => {
       window.openScenario(scenarioId);
@@ -59,7 +82,7 @@ test('Premium Compact Practice Page Redesign: Centered box container, 30%/70% Bu
     await expect(thinkingArea).toBeVisible();
     await expect(checkBtns).toHaveCount(1);
 
-    // Verify 30% Left Video / 70% Right Scenario+Thinking proportions and Card B directly below Card A
+    // Verify desktop video and written column proportions and Card B directly below Card A
     const visualBox = await visualCol.boundingBox();
     const writtenBox = await writtenCol.boundingBox();
     const cardABox = await scenarioCardA.boundingBox();
@@ -68,8 +91,9 @@ test('Premium Compact Practice Page Redesign: Centered box container, 30%/70% Bu
     const checkBtnBox = await checkBtns.first().boundingBox();
 
     expect(visualBox.x).toBeLessThan(writtenBox.x);
-    // Right column (~62%) is significantly wider than enlarged left video column (~38%)
-    expect(writtenBox.width).toBeGreaterThan(visualBox.width * 1.5);
+    // Desktop grid uses 1.12fr for the video and 0.94fr for the written column.
+    const videoShare = visualBox.width / (visualBox.width + writtenBox.width);
+    expect(videoShare).toBeCloseTo(1.12 / (1.12 + 0.94), 2);
     // Card B (Your Thinking) is directly below Card A (Business Scenario) inside the right column
     expect(Math.abs(cardABox.x - writtenBox.x)).toBeLessThan(12);
     expect(Math.abs(cardBBox.x - writtenBox.x)).toBeLessThan(12);
@@ -85,14 +109,19 @@ test('Premium Compact Practice Page Redesign: Centered box container, 30%/70% Bu
     const initialSrc = await videoEl.getAttribute('src');
     expect(initialSrc).toBeNull();
 
+    await expect(videoControls).toBeHidden();
+
     // Click Play button
     await page.locator('#visualChallengePlayBtn').click();
 
-    // Video becomes visible with exact Supabase storage URL and native controls
+    // Video becomes visible with exact Supabase storage URL and custom controls
     await expect(videoEl).toBeVisible();
     await expect(placeholder).toBeHidden();
     await expect(videoEl).toHaveAttribute('src', `${BASE_VIDEO_URL}/${id}.mp4`);
-    await expect(videoEl).toHaveAttribute('controls', '');
+    await expect(videoControls).toBeVisible();
+    const playPause = videoControls.getByRole('button', { name: 'Play or pause video', exact: true });
+    await expect(playPause).toBeVisible();
+    await expect(playPause).toBeEnabled();
   }
 
   // 4. Open BAN_BEG_001 and verify unsaved typing is preserved when switching between Business Scenario and Schema & Records tabs
