@@ -1572,6 +1572,8 @@
           let tabAnimTimer = null;
           let tabRafId = null;
           let activeTransitionEndHandler = null;
+          let activeAnimationEndHandler = null;
+          let activeAnimationPanel = null;
           const panelScrollState = {
             business: { top: 0, left: 0 },
             schema: { top: 0, left: 0, tableLefts: [] }
@@ -1618,12 +1620,20 @@
               stackEl.removeEventListener('transitionend', activeTransitionEndHandler);
               activeTransitionEndHandler = null;
             }
+            if (activeAnimationPanel && activeAnimationEndHandler) {
+              activeAnimationPanel.removeEventListener('animationend', activeAnimationEndHandler);
+              activeAnimationEndHandler = null;
+              activeAnimationPanel = null;
+            }
             if (stackEl && stackEl.style) {
               stackEl.style.height = '';
               stackEl.style.overflow = '';
             }
             if (winEl && winEl.classList) {
               winEl.classList.remove('is-animating');
+            }
+            if (winEl && typeof winEl.removeAttribute === 'function') {
+              winEl.removeAttribute('data-transition-dir');
             }
             if (panelBusiness && panelBusiness.classList) {
               panelBusiness.classList.remove('panel-entering');
@@ -1729,10 +1739,12 @@
               window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
             if (isTabChange && !isInstant && !prefersReducedMotion && winEl && stackEl && activePanel && startHeight > 0) {
+              if (typeof winEl.setAttribute === 'function') {
+                winEl.setAttribute('data-transition-dir', normalized === 'schema' ? 'forward' : 'backward');
+              }
               winEl.classList.add('is-animating');
               const targetHeight = activePanel.offsetHeight || 0;
               if (targetHeight > 0) {
-                activePanel.classList.add('panel-entering');
                 stackEl.style.height = startHeight + 'px';
                 stackEl.style.overflow = 'hidden';
                 void stackEl.offsetHeight;
@@ -1748,20 +1760,31 @@
                 };
                 stackEl.addEventListener('transitionend', activeTransitionEndHandler);
 
+                if (Math.abs(targetHeight - startHeight) < 1 && typeof activePanel.addEventListener === 'function') {
+                  activeAnimationPanel = activePanel;
+                  activeAnimationEndHandler = function (ev) {
+                    if (ev && ev.target === activePanel) {
+                      finishTransition();
+                    }
+                  };
+                  activePanel.addEventListener('animationend', activeAnimationEndHandler);
+                }
+
                 if (typeof requestAnimationFrame === 'function') {
                   tabRafId = requestAnimationFrame(function () {
                     tabRafId = null;
-                    activePanel.classList.remove('panel-entering');
                     stackEl.style.height = targetHeight + 'px';
                   });
                 } else {
-                  activePanel.classList.remove('panel-entering');
                   stackEl.style.height = targetHeight + 'px';
                 }
 
-                tabAnimTimer = setTimeout(finishTransition, 240);
+                tabAnimTimer = setTimeout(finishTransition, 580);
               } else {
                 winEl.classList.remove('is-animating');
+                if (typeof winEl.removeAttribute === 'function') {
+                  winEl.removeAttribute('data-transition-dir');
+                }
               }
             }
           }
