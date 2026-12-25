@@ -4,8 +4,8 @@ import fs from 'node:fs';
 import { EMPTY, readProgress, saveProgress, chooseNext, isCompleted } from '../js/progress.js';
 
 describe('Crack SQL – Move Google Login to Practice Entry Verification Suite', () => {
-  const indexHtml = fs.readFileSync('index.html', 'utf8');
-  const appJs = fs.readFileSync('js/app.js', 'utf8');
+  const indexHtml = fs.readFileSync('index.html', 'utf8').replace(/\r\n/g, '\n');
+  const appJs = fs.readFileSync('js/app.js', 'utf8').replace(/\r\n/g, '\n');
   const rawScenarios = JSON.parse(fs.readFileSync('data/Crack_SQL_420_Simple.json', 'utf8'));
   const scenarios = rawScenarios.map(s => ({
     ...s,

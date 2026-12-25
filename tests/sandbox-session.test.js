@@ -9,11 +9,12 @@ const __dirname = path.dirname(__filename);
 const rootDir = path.resolve(__dirname, '..');
 
 describe('Crack SQL – Sandbox Session / Go Demo Mode Verification Suite', () => {
-  const indexHtml = fs.readFileSync(path.join(rootDir, 'index.html'), 'utf8');
-  const stylesCss = fs.readFileSync(path.join(rootDir, 'styles.css'), 'utf8');
-  const appJs = fs.readFileSync(path.join(rootDir, 'js/app.js'), 'utf8');
-  const cloudJs = fs.readFileSync(path.join(rootDir, 'js/cloud.js'), 'utf8');
-  const swJs = fs.readFileSync(path.join(rootDir, 'sw.js'), 'utf8');
+  const readText = relPath => fs.readFileSync(path.join(rootDir, relPath), 'utf8').replace(/\r\n/g, '\n');
+  const indexHtml = readText('index.html');
+  const stylesCss = readText('styles.css');
+  const appJs = readText('js/app.js');
+  const cloudJs = readText('js/cloud.js');
+  const swJs = readText('sw.js');
 
   test('1. The one button: "Go Demo Mode" exists strictly on login screen in secondary style', () => {
     // Exactly one button with visible text "Go Demo Mode"

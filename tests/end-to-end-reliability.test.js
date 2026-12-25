@@ -4,13 +4,14 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 describe('End-to-End Reliability, Atomic Payments, RLS & Progress Verification', () => {
-  const migration009 = fs.readFileSync(path.resolve('migrations/009_end_to_end_reliability.sql'), 'utf-8');
-  const migration010 = fs.readFileSync(path.resolve('migrations/010_contest_lifecycle_and_error_hardening.sql'), 'utf-8');
-  const supabaseSetup = fs.readFileSync(path.resolve('supabase_setup.sql'), 'utf-8');
-  const adminJs = fs.readFileSync(path.resolve('js/admin.js'), 'utf-8');
-  const appJs = fs.readFileSync(path.resolve('js/app.js'), 'utf-8');
-  const indexHtml = fs.readFileSync(path.resolve('index.html'), 'utf-8');
-  const contestJs = fs.readFileSync(path.resolve('js/contest.js'), 'utf-8');
+  const readText = relPath => fs.readFileSync(path.resolve(relPath), 'utf-8').replace(/\r\n/g, '\n');
+  const migration009 = readText('migrations/009_end_to_end_reliability.sql');
+  const migration010 = readText('migrations/010_contest_lifecycle_and_error_hardening.sql');
+  const supabaseSetup = readText('supabase_setup.sql');
+  const adminJs = readText('js/admin.js');
+  const appJs = readText('js/app.js');
+  const indexHtml = readText('index.html');
+  const contestJs = readText('js/contest.js');
 
   describe('1. Database Migration 009 & Authoritative Security Controls', () => {
     test('Migration 009 drops older permissive policies to prevent policy combining bypass', () => {

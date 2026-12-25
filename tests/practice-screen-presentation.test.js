@@ -36,12 +36,13 @@ test('Practice screen HTML has required visual mission flow, thinking prompt, an
     'must use "How would you prepare this information?" label'
   );
   assert.ok(
-    practiceHtml.includes('Explain in your own words. No SQL needed yet.'),
-    'must use "Explain in your own words. No SQL needed yet." helper text'
+    practiceHtml.includes('id="thinkingHelperText">Explain your approach in your own words. You do not need to write SQL.</p>'),
+    'must use "Explain your approach in your own words. You do not need to write SQL." helper text'
   );
-  assert.ok(
-    practiceHtml.includes('id="checkThinkingBtn" onclick="evaluatePlan()">Check my thinking</button>'),
-    'must wire Check my thinking button to evaluatePlan()'
+  assert.match(
+    practiceHtml,
+    /id="checkThinkingBtn"\s+onclick="evaluatePlan\(\)">Check My Thinking<\/button>/i,
+    'must wire Check My Thinking button to evaluatePlan()'
   );
 
   // 3. Single thinking textarea & DB Fiddle export button (no extra Generate SQL button beside it)
@@ -181,7 +182,7 @@ test('production thinking evaluator enforces rubric and does not pass arbitrary 
 
 test('Practice results stay hidden until a real result exists (including 0/10) and clear across scenarios', () => {
   const css = fs.readFileSync(new URL('../styles.css', import.meta.url), 'utf8');
-  const appJs = fs.readFileSync(new URL('../js/app.js', import.meta.url), 'utf8');
+  const appJs = fs.readFileSync(new URL('../js/app.js', import.meta.url), 'utf8').replace(/\r\n/g, '\n');
   const html = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 
   // 1. Markup & aria-live preservation
@@ -373,7 +374,7 @@ test('Practice tabbed window collapses inactive panel height and releases tempor
 test('Check My Thinking shows empty-answer warning pop-up for empty or whitespace-only input and stops before scoring', () => {
   const html = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
   const css = fs.readFileSync(new URL('../styles.css', import.meta.url), 'utf8');
-  const appJs = fs.readFileSync(new URL('../js/app.js', import.meta.url), 'utf8');
+  const appJs = fs.readFileSync(new URL('../js/app.js', import.meta.url), 'utf8').replace(/\r\n/g, '\n');
 
   // 1. Markup & Accessibility verification
   assert.ok(
@@ -572,7 +573,7 @@ test('Check My Thinking shows empty-answer warning pop-up for empty or whitespac
 test('Practice Schema & Sample Data tabs default to Schema Overview, switch smoothly, and reset on scenario change', () => {
   const html = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
   const css = fs.readFileSync(new URL('../styles.css', import.meta.url), 'utf8');
-  const appJs = fs.readFileSync(new URL('../js/app.js', import.meta.url), 'utf8');
+  const appJs = fs.readFileSync(new URL('../js/app.js', import.meta.url), 'utf8').replace(/\r\n/g, '\n');
 
   // 1. Markup shows both Schema Overview and Sample Data tabs with Schema Overview active by default
   assert.ok(
@@ -616,7 +617,7 @@ test('Practice Schema & Sample Data tabs default to Schema Overview, switch smoo
 test('Full-Screen Responsive Layout & 50/50 Visual Business Challenge video lifecycle (BAN_BEG_001-020)', () => {
   const html = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
   const css = fs.readFileSync(new URL('../styles.css', import.meta.url), 'utf8');
-  const appJs = fs.readFileSync(new URL('../js/app.js', import.meta.url), 'utf8');
+  const appJs = fs.readFileSync(new URL('../js/app.js', import.meta.url), 'utf8').replace(/\r\n/g, '\n');
 
   // 1. Markup verification for 50/50 split & native HTML5 video with preload="none" and no initial src
   assert.ok(
@@ -631,10 +632,18 @@ test('Full-Screen Responsive Layout & 50/50 Visual Business Challenge video life
     html.includes('id="writtenScenarioColumn"'),
     'must include writtenScenarioColumn for Right 50% Written Business Scenario'
   );
-  const videoTagMatch = html.match(/<video\b[^>]*id="scenarioChallengeVideo"[^>]*>/);
+  const videoTagMatch = html.match(/<video\b[\s\S]*?id="scenarioChallengeVideo"[\s\S]*?>/);
   assert.ok(videoTagMatch, 'must use native HTML5 <video> element with id="scenarioChallengeVideo"');
   assert.ok(videoTagMatch[0].includes('preload="none"'), 'video element must have preload="none"');
-  assert.ok(videoTagMatch[0].includes('controls'), 'video element must expose native controls');
+  assert.ok(videoTagMatch[0].includes('playsinline'), 'video element must include playsinline');
+  assert.ok(
+    html.includes('id="videoCustomControls"') &&
+      html.includes('id="videoPlayPauseBtn"') &&
+      html.includes('id="videoScrubSlider"') &&
+      html.includes('id="videoSpeedBtn"') &&
+      html.includes('id="videoReplayBtn"'),
+    'video player must expose custom play/pause, scrub, speed, and replay controls'
+  );
   assert.ok(!/\bautoplay\b/i.test(videoTagMatch[0]), 'video element must not autoplay');
   assert.ok(!/\bsrc=/i.test(videoTagMatch[0]), 'video element must not have a static src attribute on page load');
 
