@@ -181,29 +181,29 @@ body {
   min-height: 100vh;
   min-height: 100dvh;
   margin:0 auto;
-  padding:16px 14px max(96px, calc(82px + env(safe-area-inset-bottom, 14px)));
+  padding:16px 14px max(108px, calc(96px + env(safe-area-inset-bottom, 14px)));
   box-sizing: border-box;
 }
 @media (min-width: 580px) and (max-width: 859px) {
   .app {
-    max-width: 780px;
-    padding: 18px 20px max(84px, calc(72px + env(safe-area-inset-bottom, 12px)));
+    max-width: 820px;
+    padding: 18px 20px max(108px, calc(96px + env(safe-area-inset-bottom, 14px)));
   }
 }
 body.landscape-layout .app {
-  max-width:1360px;
-  padding:18px 24px max(84px, calc(72px + env(safe-area-inset-bottom, 12px)));
+  max-width: min(1440px, 100%);
+  padding:18px 24px max(108px, calc(96px + env(safe-area-inset-bottom, 14px)));
 }
 @media (min-width: 860px) {
   .app {
-    max-width:1360px;
-    padding:18px 24px max(84px, calc(72px + env(safe-area-inset-bottom, 12px)));
+    max-width: min(1440px, 100%);
+    padding:18px 24px max(108px, calc(96px + env(safe-area-inset-bottom, 14px)));
   }
 }
 @media (orientation: landscape) and (min-width: 680px) {
   .app {
-    max-width:1360px;
-    padding:14px 20px max(84px, calc(72px + env(safe-area-inset-bottom, 12px)));
+    max-width: min(1440px, 100%);
+    padding:14px 20px max(108px, calc(96px + env(safe-area-inset-bottom, 14px)));
   }
 }
 .header {
@@ -7309,9 +7309,9 @@ textarea:focus,
 #missionMap.screen {
   display: none;
   width: 100%;
-  max-width: 960px;
+  max-width: 1200px;
   margin: 0 auto;
-  padding: 12px 16px 88px;
+  padding: 12px 16px 104px;
 }
 #missionMap.screen.active {
   display: block;
@@ -7460,39 +7460,26 @@ textarea:focus,
   letter-spacing: 0.5px;
 }
 
-/* Winding Map Viewport & Canvas */
+/* River Trail Map Viewport & Canvas */
 .mission-map-viewport {
   position: relative;
   width: 100%;
-  max-width: 520px;
+  max-width: 100%;
   margin: 0 auto;
-  min-height: 520px;
-  max-height: calc(100vh - 210px);
-  max-height: calc(100dvh - 210px);
-  overflow-y: auto;
-  overflow-x: hidden;
-  padding: 24px 12px 84px;
-  background: rgba(11, 18, 38, 0.52);
-  border: 1px solid var(--glass-border);
+  min-height: 0;
+  max-height: none;
+  overflow: visible;
+  padding: 18px 12px 24px;
+  background: rgba(11, 18, 38, 0.62);
+  border: 1px solid rgba(56, 189, 248, 0.16);
   border-radius: 24px;
   box-shadow: var(--shadow-card);
-  scroll-behavior: smooth;
-  scrollbar-width: thin;
-  scrollbar-color: #334155 transparent;
-}
-
-.mission-map-viewport::-webkit-scrollbar {
-  width: 6px;
-}
-.mission-map-viewport::-webkit-scrollbar-thumb {
-  background: #334155;
-  border-radius: 3px;
 }
 
 .mission-map-canvas {
   position: relative;
-  width: min(100%, 360px);
-  max-width: 100%;
+  width: 100%;
+  max-width: 1120px;
   margin: 0 auto;
 }
 
@@ -7500,10 +7487,11 @@ textarea:focus,
   position: absolute;
   top: 0;
   left: 0;
-  width: min(100%, 360px);
+  width: 100%;
   max-width: 100%;
   height: 100%;
   pointer-events: none;
+  overflow: visible;
   z-index: 1;
 }
 
@@ -7513,7 +7501,7 @@ textarea:focus,
   z-index: 2;
   width: 56px;
   height: 56px;
-  border-radius: 18px;
+  border-radius: 9999px;
   transform: translate(-50%, -50%);
   display: flex;
   align-items: center;
@@ -7523,7 +7511,10 @@ textarea:focus,
   font-weight: 800;
   font-variant-numeric: tabular-nums;
   cursor: pointer;
-  transition: transform var(--motion-base) var(--ease-out) 0s;
+  transition:
+    transform var(--motion-base) var(--ease-out) 0s,
+    box-shadow var(--motion-base) var(--ease-out) 0s,
+    border-color var(--motion-base) var(--ease-out) 0s;
   user-select: none;
   outline: none;
   border: none;
@@ -7539,40 +7530,53 @@ textarea:focus,
   transform: translate(-50%, -50%) scale(1.08);
 }
 
-/* Node States — Teal for Completed, Blue-Violet Gradient for Available, Dark Glass for Locked */
+/* Node States — Green Glow for Completed, Bright Cyan for Available, Muted Navy for Locked */
 .map-node.completed {
-  background: linear-gradient(145deg, rgba(20, 184, 166, 0.32) 0%, rgba(13, 148, 136, 0.85) 100%);
-  border: 2px solid #2dd4bf;
-  color: #f0fdfa;
-  box-shadow: 0 6px 18px rgba(4, 47, 46, 0.7), 0 0 14px rgba(20, 184, 166, 0.32);
+  background: linear-gradient(145deg, rgba(16, 185, 129, 0.28) 0%, rgba(5, 150, 105, 0.88) 100%);
+  border: 2px solid #34d399;
+  color: #ecfdf5;
+  box-shadow: 0 6px 18px rgba(6, 78, 59, 0.65), 0 0 18px rgba(16, 185, 129, 0.42);
 }
 
 .map-node.available {
-  background: var(--gradient-primary);
-  border: 2.5px solid #22d3ee;
+  background: linear-gradient(145deg, #06b6d4 0%, #0284c7 100%);
+  border: 2.5px solid #67e8f9;
   color: #ffffff;
-  box-shadow: 0 0 0 5px rgba(34, 211, 238, 0.22), 0 8px 24px rgba(99, 102, 241, 0.55);
+  box-shadow: 0 0 0 5px rgba(34, 211, 238, 0.22), 0 8px 24px rgba(6, 182, 212, 0.5);
   animation: pulseCurrentNode 2.4s infinite ease-in-out;
 }
 @keyframes pulseCurrentNode {
   0%, 100% {
     transform: translate(-50%, -50%) scale(1);
+    box-shadow: 0 0 0 5px rgba(34, 211, 238, 0.22), 0 8px 24px rgba(6, 182, 212, 0.5);
   }
   50% {
-    transform: translate(-50%, -50%) scale(1.05);
+    transform: translate(-50%, -50%) scale(1.06);
+    box-shadow: 0 0 0 8px rgba(34, 211, 238, 0.14), 0 10px 28px rgba(34, 211, 238, 0.62);
   }
 }
 
 .map-node.locked {
-  background: rgba(15, 23, 42, 0.82);
-  border: 1.5px solid rgba(148, 163, 184, 0.22);
-  color: #64748b;
+  background: rgba(15, 23, 42, 0.88);
+  border: 1.5px solid rgba(148, 163, 184, 0.24);
+  color: #94a3b8;
   box-shadow: 0 4px 12px rgba(2, 6, 23, 0.45);
   cursor: not-allowed;
 }
 .map-node.locked:hover {
-  border-color: rgba(148, 163, 184, 0.38);
-  color: #94a3b8;
+  border-color: rgba(148, 163, 184, 0.42);
+  color: #cbd5e1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #missionMap .map-node,
+  #missionMap .map-node.available {
+    animation: none !important;
+    transition: none !important;
+  }
+  #missionMap .map-node:hover {
+    transform: translate(-50%, -50%) !important;
+  }
 }
 
 /* Badges on Nodes */
@@ -7591,7 +7595,7 @@ textarea:focus,
   pointer-events: none;
 }
 .map-node-badge.completed-badge {
-  background: #14b8a6;
+  background: #10b981;
   color: #ffffff;
   border: 2px solid #070b18;
 }
@@ -7611,7 +7615,7 @@ textarea:focus,
 /* Map Notice/Toast */
 .mission-map-notice {
   margin: 0 auto 16px;
-  max-width: 520px;
+  max-width: 100%;
   padding: 11px 16px;
   border-radius: 14px;
   background: rgba(15, 23, 42, 0.92);
@@ -7751,10 +7755,6 @@ textarea:focus,
     padding-left: 10px !important;
     padding-right: 10px !important;
   }
-  .mission-map-canvas,
-  .mission-map-svg-trail {
-    width: 290px !important;
-  }
   #practice .feedback-score-row {
     flex-direction: column;
     align-items: flex-start;
@@ -7794,10 +7794,6 @@ textarea:focus,
   }
   .mission-map-heading {
     font-size: 18px !important;
-  }
-  .mission-map-viewport {
-    max-height: calc(100vh - 160px) !important;
-    max-height: calc(100dvh - 160px) !important;
   }
 }
 
@@ -8246,21 +8242,19 @@ body:has(.cert-page-overlay:not([hidden]):not([style*="display: none"]):not([sty
 
   /* Mission Map Fluid Trail & Viewport on Phones */
   .mission-map-viewport {
-    padding: 16px 8px 80px !important;
-    max-height: calc(100vh - 160px) !important;
-    max-height: calc(100dvh - 160px) !important;
+    padding: 14px 8px 18px !important;
   }
 
   .mission-map-canvas,
   .mission-map-svg-trail {
     width: 100% !important;
-    max-width: 360px !important;
+    max-width: 100% !important;
   }
 
   .map-node {
-    width: 48px !important;
-    height: 48px !important;
-    font-size: 16px !important;
+    width: 46px !important;
+    height: 46px !important;
+    font-size: 15px !important;
   }
 
   /* Practice Screen — Two-Tab Window, Conversation & Answer Box */
@@ -8839,12 +8833,12 @@ body.landscape-layout .app {
   body.landscape-layout .app {
     width: 100% !important;
     max-width: 100% !important;
-    padding: 12px 20px 76px 20px !important;
+    padding: 12px 20px max(108px, calc(96px + env(safe-area-inset-bottom, 14px))) 20px !important;
   }
 
   #missionMap.screen {
-    max-width: 100% !important;
-    padding: 8px 4px 76px 4px;
+    max-width: 1200px !important;
+    padding: 12px 20px 104px 20px;
   }
 
   #home #allDomainsGrid,
@@ -12488,8 +12482,6 @@ body {
 }
 
 @media (max-width: 768px) {
-  #home .explore-login-card,
-  #home .auth-row,
   #home .domain-missions-section,
   .domain-missions-section {
     background: transparent !important;
@@ -12497,6 +12489,15 @@ body {
     border-radius: 0 !important;
     box-shadow: none !important;
     padding: 0 !important;
+    margin-bottom: 16px !important;
+  }
+
+  #home .explore-login-card,
+  #home .auth-row {
+    background: #111827 !important;
+    border: 1px solid #1f2937 !important;
+    border-radius: 14px !important;
+    padding: 14px 16px !important;
     margin-bottom: 16px !important;
   }
 
@@ -12513,4 +12514,134 @@ body {
   .domain-mission-card:active .domain-icon-wrap img {
     transform: scale(1.42);
   }
+}
+
+/* =========================================================
+   FLUID RESPONSIVE REFINEMENTS (HOME, MODALS, PRACTICE, TABLES)
+   ========================================================= */
+#home .header-right-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+@media (max-width: 480px) {
+  #home .header-right-actions {
+    width: 100%;
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    gap: 8px;
+  }
+  #home .header-right-actions button,
+  #home .header-right-actions .ghost-btn-sm {
+    flex: 1 1 0% !important;
+    width: auto !important;
+    min-width: 0 !important;
+    min-height: 44px;
+    padding: 8px 10px !important;
+    font-size: clamp(11.5px, 3.2vw, 13px) !important;
+    white-space: nowrap;
+    justify-content: center;
+  }
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+  #chooseLevelModal .choose-level-dialog {
+    max-width: min(680px, 94vw) !important;
+    max-height: calc(100dvh - 16px) !important;
+    overflow-y: auto !important;
+    padding: 0 !important;
+  }
+  #chooseLevelModal .choose-level-banner {
+    height: 82px !important;
+    min-height: 82px !important;
+    padding: 10px 14px !important;
+  }
+  #chooseLevelModal .choose-level-body {
+    padding: 10px 16px 12px !important;
+  }
+  #chooseLevelModal .choose-level-header {
+    margin-bottom: 8px !important;
+  }
+  #chooseLevelModal #levelsPicker,
+  #chooseLevelModal .choose-level-stack {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+  #chooseLevelModal .choose-level-go-btn {
+    margin-top: 10px !important;
+  }
+}
+
+#practice .topbar #meta {
+  max-width: none !important;
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+}
+
+#practice .video-scrub-wrap {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+#practice .video-scrub-slider {
+  height: 6px;
+}
+
+#practice .video-scrub-slider::-webkit-slider-thumb {
+  width: 16px;
+  height: 16px;
+}
+
+#practice .video-scrub-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+}
+
+@media (max-width: 440px) {
+  #practice .video-custom-controls {
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    padding: 8px 10px;
+  }
+  #practice .video-scrub-wrap {
+    order: -1;
+    flex: 1 1 100%;
+    width: 100%;
+    min-height: 44px;
+  }
+  #practice .video-ctrl-right {
+    margin-left: auto;
+  }
+}
+
+.table-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(56, 189, 248, 0.35) rgba(15, 23, 42, 0.6);
+}
+.table-scroll::-webkit-scrollbar {
+  height: 8px;
+  width: 8px;
+}
+.table-scroll::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.6);
+  border-radius: 999px;
+}
+.table-scroll::-webkit-scrollbar-thumb {
+  background: rgba(56, 189, 248, 0.35);
+  border-radius: 999px;
+}
+.table-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(56, 189, 248, 0.55);
+}
+
+.modal-dialog {
+  max-height: calc(100dvh - 24px);
+  overflow-y: auto;
 }

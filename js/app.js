@@ -8450,6 +8450,10 @@ function showMapNotice(msg) {
   }, 4000);
 }
 
+let missionMapResizeBound = false;
+let missionMapResizeRaf = null;
+let missionMapWindowScrollBound = false;
+
 function openMissionMap(domain, level, restoreScroll = false) {
   if (domain) selectedDomain = domain;
   if (level) selectedLevel = level;
@@ -8467,17 +8471,54 @@ function openMissionMap(domain, level, restoreScroll = false) {
   showScreen('missionMap');
   renderMissionMap(selectedDomain, selectedLevel);
 
+  if (!missionMapResizeBound && typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
+    missionMapResizeBound = true;
+    window.addEventListener('resize', () => {
+      const mapScreen = $('missionMap');
+      if (!mapScreen || !mapScreen.classList.contains('active')) return;
+      if (missionMapResizeRaf && typeof cancelAnimationFrame === 'function') {
+        cancelAnimationFrame(missionMapResizeRaf);
+      }
+      if (typeof requestAnimationFrame === 'function') {
+        missionMapResizeRaf = requestAnimationFrame(() => {
+          missionMapResizeRaf = null;
+          renderMissionMap(selectedDomain, selectedLevel);
+        });
+      } else {
+        renderMissionMap(selectedDomain, selectedLevel);
+      }
+    });
+  }
+
   const viewport = $('missionMapViewport');
-  if (viewport) {
-    const key = `${selectedDomain}_${selectedLevel}`;
-    if (restoreScroll && typeof mapScrollPositions[key] === 'number') {
+  const key = `${selectedDomain}_${selectedLevel}`;
+  const isNestedScroller = Boolean(viewport && viewport.scrollHeight > viewport.clientHeight + 2);
+
+  if (restoreScroll && typeof mapScrollPositions[key] === 'number') {
+    if (isNestedScroller) {
       viewport.scrollTop = mapScrollPositions[key];
-    } else {
-      scrollToActiveMapNode();
+    } else if (typeof window !== 'undefined' && typeof window.scrollTo === 'function') {
+      requestAnimationFrame(() => window.scrollTo(0, mapScrollPositions[key]));
     }
+  } else {
+    scrollToActiveMapNode();
+  }
+
+  if (viewport) {
     viewport.onscroll = () => {
-      mapScrollPositions[`${selectedDomain}_${selectedLevel}`] = viewport.scrollTop;
+      if (viewport.scrollHeight > viewport.clientHeight + 2) {
+        mapScrollPositions[`${selectedDomain}_${selectedLevel}`] = viewport.scrollTop;
+      }
     };
+  }
+
+  if (!missionMapWindowScrollBound && typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
+    missionMapWindowScrollBound = true;
+    window.addEventListener('scroll', () => {
+      const mapScreen = $('missionMap');
+      if (!mapScreen || !mapScreen.classList.contains('active')) return;
+      mapScrollPositions[`${selectedDomain}_${selectedLevel}`] = window.scrollY || window.pageYOffset || 0;
+    }, { passive: true });
   }
 }
 
@@ -8489,13 +8530,21 @@ function scrollToActiveMapNode() {
                        viewport.querySelector('.map-node.completed:last-of-type') ||
                        viewport.querySelector('.map-node');
     if (activeNode) {
-      const viewportHeight = viewport.clientHeight;
-      const nodeTop = activeNode.offsetTop;
-      const nodeHeight = activeNode.clientHeight;
-      viewport.scrollTo({
-        top: Math.max(0, nodeTop - (viewportHeight / 2) + (nodeHeight / 2)),
-        behavior: 'smooth'
-      });
+      const reducedMotion = typeof window !== 'undefined' &&
+                            typeof window.matchMedia === 'function' &&
+                            window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const behavior = reducedMotion ? 'auto' : 'smooth';
+      if (viewport.scrollHeight > viewport.clientHeight + 2) {
+        const viewportHeight = viewport.clientHeight;
+        const nodeTop = activeNode.offsetTop;
+        const nodeHeight = activeNode.clientHeight;
+        viewport.scrollTo({
+          top: Math.max(0, nodeTop - (viewportHeight / 2) + (nodeHeight / 2)),
+          behavior
+        });
+      } else if (typeof activeNode.scrollIntoView === 'function') {
+        activeNode.scrollIntoView({ block: 'center', behavior });
+      }
     }
   });
 }
@@ -8566,15 +8615,29 @@ function renderMissionMap(domain, level) {
   const completedCount = pool.filter(s => isCompleted(s, state.entries[s.id])).length;
   if (countEl) countEl.textContent = `${completedCount}/${total}`;
 
-  const W = 360;
-  const Y0 = 50;
-  const DY = 92;
-  const H = Y0 + (total - 1) * DY + 80;
+  const viewportEl = $('missionMapViewport');
+  const canvasWidth = (canvas && canvas.clientWidth) || 0;
+  const rawWidth = canvasWidth ||
+                   (viewportEl && viewportEl.clientWidth ? viewportEl.clientWidth - 24 : 0) ||
+                   (typeof window !== 'undefined' && window.innerWidth ? Math.min(window.innerWidth - 56, 1120) : 1040) ||
+                   1040;
+  const W = Math.round(Math.min(1120, Math.max(220, rawWidth)));
+  const cols = W >= 840 ? 5 : W >= 560 ? 4 : W >= 280 ? 3 : 2;
+  const padX = Math.round(Math.max(36, Math.min(82, W * 0.08)));
+  const colStep = cols > 1 ? (W - 2 * padX) / (cols - 1) : 0;
+  const rows = Math.ceil(total / cols);
+  const rowHeight = cols >= 5 ? 104 : cols >= 4 ? 100 : 92;
+  const waveAmp = cols >= 5 ? 15 : cols >= 4 ? 11 : 7;
+  const Y0 = cols >= 5 ? 56 : 50;
+  const H = Y0 + Math.max(0, rows - 1) * rowHeight + 66;
 
   let firstAvailableFound = false;
   const nodeData = pool.map((s, i) => {
-    const xi = Math.round(180 + 95 * Math.sin(i * 0.95));
-    const yi = Y0 + i * DY;
+    const row = Math.floor(i / cols);
+    const colInRow = i % cols;
+    const visualCol = (row % 2 === 0) ? colInRow : (cols - 1 - colInRow);
+    const xi = Math.round(padX + visualCol * colStep);
+    const yi = Math.round(Y0 + row * rowHeight + Math.sin(i * 0.95) * waveAmp);
     const isDone = isCompleted(s, state.entries[s.id]);
 
     let isUnlocked = false;
@@ -8598,12 +8661,21 @@ function renderMissionMap(domain, level) {
     return { scenario: s, index: i, x: xi, y: yi, status, isDone, isUnlocked };
   });
 
+  function buildRiverTrailSegment(p1, p2) {
+    const row1 = Math.floor(p1.index / cols);
+    const row2 = Math.floor(p2.index / cols);
+    if (row1 === row2) {
+      const cx = (p1.x + p2.x) / 2;
+      return ` C ${cx} ${p1.y}, ${cx} ${p2.y}, ${p2.x} ${p2.y}`;
+    }
+    const turnDir = (row1 % 2 === 0) ? 1 : -1;
+    const turnOut = Math.round(Math.min(54, Math.max(26, padX * 0.78)));
+    return ` C ${p1.x + turnDir * turnOut} ${p1.y}, ${p2.x + turnDir * turnOut} ${p2.y}, ${p2.x} ${p2.y}`;
+  }
+
   let fullPathD = `M ${nodeData[0].x} ${nodeData[0].y}`;
   for (let i = 0; i < total - 1; i++) {
-    const p1 = nodeData[i];
-    const p2 = nodeData[i + 1];
-    const cy = (p1.y + p2.y) / 2;
-    fullPathD += ` C ${p1.x} ${cy}, ${p2.x} ${cy}, ${p2.x} ${p2.y}`;
+    fullPathD += buildRiverTrailSegment(nodeData[i], nodeData[i + 1]);
   }
 
   let activeIndex = nodeData.findIndex(n => n.status === 'available');
@@ -8614,25 +8686,22 @@ function renderMissionMap(domain, level) {
   if (activeIndex > 0) {
     activePathD = `M ${nodeData[0].x} ${nodeData[0].y}`;
     for (let i = 0; i < activeIndex; i++) {
-      const p1 = nodeData[i];
-      const p2 = nodeData[i + 1];
-      const cy = (p1.y + p2.y) / 2;
-      activePathD += ` C ${p1.x} ${cy}, ${p2.x} ${cy}, ${p2.x} ${p2.y}`;
+      activePathD += buildRiverTrailSegment(nodeData[i], nodeData[i + 1]);
     }
   }
 
   let svgHtml = `
-    <svg class="mission-map-svg-trail" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" preserveAspectRatio="none">
+    <svg class="mission-map-svg-trail" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" preserveAspectRatio="none" aria-hidden="true">
       <defs>
         <filter id="trailGlow" x="-20%" y="-20%" width="140%" height="140%">
-          <feDropShadow dx="0" dy="0" stdDeviation="4" flood-color="#0d9488" flood-opacity="0.6"/>
+          <feDropShadow dx="0" dy="0" stdDeviation="3.5" flood-color="#22d3ee" flood-opacity="0.55"/>
         </filter>
       </defs>
-      <path d="${fullPathD}" stroke="#1e293b" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-      <path d="${fullPathD}" stroke="#334155" stroke-width="2" stroke-dasharray="6,6" fill="none" />
+      <path d="${fullPathD}" stroke="rgba(30, 58, 95, 0.55)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+      <path d="${fullPathD}" stroke="rgba(34, 211, 238, 0.48)" stroke-width="2.5" stroke-dasharray="2 10" stroke-linecap="round" fill="none" filter="url(#trailGlow)" />
       ${activePathD ? `
-        <path d="${activePathD}" stroke="#0d9488" stroke-width="6" stroke-linecap="round" fill="none" filter="url(#trailGlow)" />
-        <path d="${activePathD}" stroke="#2dd4bf" stroke-width="2" fill="none" />
+        <path d="${activePathD}" stroke="rgba(13, 148, 136, 0.65)" stroke-width="8" stroke-linecap="round" fill="none" filter="url(#trailGlow)" />
+        <path d="${activePathD}" stroke="#67e8f9" stroke-width="2.5" stroke-dasharray="2 10" stroke-linecap="round" fill="none" />
       ` : ''}
     </svg>
   `;
